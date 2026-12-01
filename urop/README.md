@@ -44,4 +44,10 @@ urop/
 # 4. Run live pre-sowing Pareto + Conformal crop recommendation & counterfactual explanation
 .venv/bin/python src/recommend_crops_cli.py --scale tamilnadu --location DHARMAPURI --season Kharif --scenario drought
 .venv/bin/python src/recommend_crops_cli.py --scale national --location Punjab --season Kharif --scenario drought
+
+# 5. Launch the Interactive Streamlit Dashboard for UROP Faculty Review
+.venv/bin/streamlit run app.py
+
+# 6. Rebuild Submission-Ready IEEE PDF, Overleaf LaTeX ZIP, and Word DOCX
+.venv/bin/python src/build_submission_package.py
 ```
