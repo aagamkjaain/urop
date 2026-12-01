@@ -11,7 +11,19 @@ import SwiftUI
 struct modelsessionApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabView {
+                Tab("Barista", systemImage: "cup.and.saucer.fill") {
+                    ContentView()
+                }
+
+                Tab("Prolongation", systemImage: "waveform.and.mic") {
+                    ProlongedSpeechView()
+                }
+
+                Tab("PictureTalk", systemImage: "photo.on.rectangle.angled") {
+                    PictureTalkView()
+                }
+            }
         }
     }
 }

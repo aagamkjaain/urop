@@ -8,12 +8,18 @@
 
 /* Begin PBXFileReference section */
 		23F665E130AD7ED60037638E /* modelsession.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = modelsession.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		23F665F130AD7ED90037638E /* modelsessionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = modelsessionTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		23F665E330AD7ED60037638E /* modelsession */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = modelsession;
+			sourceTree = "<group>";
+		};
+		23F665F230AD7ED90037638E /* modelsessionTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = modelsessionTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +39,7 @@
 			isa = PBXGroup;
 			children = (
 				23F665E330AD7ED60037638E /* modelsession */,
+				23F665F230AD7ED90037638E /* modelsessionTests */,
 				23F665E230AD7ED60037638E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +48,7 @@
 			isa = PBXGroup;
 			children = (
 				23F665E130AD7ED60037638E /* modelsession.app */,
+				23F665F130AD7ED90037638E /* modelsessionTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -69,6 +77,27 @@
 			productName = modelsession;
 			productReference = 23F665E130AD7ED60037638E /* modelsession.app */;
 			productType = "com.apple.product-type.application";
+		};
+		23F665F030AD7ED90037638E /* modelsessionTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23F665F630AD7ED90037638E /* Build configuration list for PBXNativeTarget "modelsessionTests" */;
+			buildPhases = (
+				23F665F330AD7ED90037638E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				23F665F530AD7ED90037638E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				23F665F230AD7ED90037638E /* modelsessionTests */,
+			);
+			name = modelsessionTests;
+			packageProductDependencies = (
+			);
+			productName = modelsessionTests;
+			productReference = 23F665F130AD7ED90037638E /* modelsessionTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -100,9 +129,25 @@
 			projectRoot = "";
 			targets = (
 				23F665E030AD7ED60037638E /* modelsession */,
+				23F665F030AD7ED90037638E /* modelsessionTests */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXTargetDependency section */
+		23F665F430AD7ED90037638E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 23F665D930AD7ED60037638E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 23F665E030AD7ED60037638E;
+			remoteInfo = modelsession;
+		};
+		23F665F530AD7ED90037638E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 23F665E030AD7ED60037638E /* modelsession */;
+			targetProxy = 23F665F430AD7ED90037638E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXResourcesBuildPhase section */
 		23F665DF30AD7ED60037638E /* Resources */ = {
@@ -116,6 +161,13 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		23F665DD30AD7ED60037638E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		23F665F330AD7ED90037638E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +305,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hears your spoken orders, one-on-one with the barista.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns your voice into text so the barista can take your order.";
+				INFOPLIST_KEY_PEXELS_API_KEY = "$(PEXELS_API_KEY)";
+				INFOPLIST_KEY_UNSPLASH_ACCESS_KEY = "$(UNSPLASH_ACCESS_KEY)";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -284,6 +340,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Hears your spoken orders, one-on-one with the barista.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Turns your voice into text so the barista can take your order.";
+				INFOPLIST_KEY_PEXELS_API_KEY = "$(PEXELS_API_KEY)";
+				INFOPLIST_KEY_UNSPLASH_ACCESS_KEY = "$(UNSPLASH_ACCESS_KEY)";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -306,6 +366,44 @@
 			};
 			name = Release;
 		};
+		23F665F730AD7ED90037638E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = aagam.modelsessionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/modelsession.app/$(BUNDLE_EXECUTABLE_NAME)";
+			};
+			name = Debug;
+		};
+		23F665F830AD7ED90037638E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = aagam.modelsessionTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/modelsession.app/$(BUNDLE_EXECUTABLE_NAME)";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +421,15 @@
 			buildConfigurations = (
 				23F665ED30AD7ED90037638E /* Debug */,
 				23F665EE30AD7ED90037638E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23F665F630AD7ED90037638E /* Build configuration list for PBXNativeTarget "modelsessionTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23F665F730AD7ED90037638E /* Debug */,
+				23F665F830AD7ED90037638E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

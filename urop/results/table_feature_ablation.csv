@@ -1,0 +1,6 @@
+stage,num_features,log_r2,food_crop_r2,food_rmse_t_ha,within_crop_nrmse_pct,drought_rmse_t_ha
+Stage 1: Static Soil Only (Literature Baseline),8,0.9527,0.5621,1.0706,37.71,0.5767
+Stage 2: + Current Season Weather & Root Wetness,21,0.9535,0.6565,0.9481,35.92,0.5799
+"Stage 3: + Climate Normals, SPI & Warming Trends",25,0.9522,0.616,1.0025,36.32,0.6238
+"Stage 4: + CGWB Groundwater, Irrigation & Fertilizer",30,0.9563,0.7805,0.758,32.05,0.4052
+Stage 5: + Causal Historical Yield Prior (Full PCO),31,0.9718,0.9423,0.3887,21.85,0.286

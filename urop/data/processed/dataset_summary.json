@@ -1,0 +1,17 @@
+{
+  "national_rows": 7280,
+  "national_states": 19,
+  "national_crops": 15,
+  "national_years": [
+    1997,
+    2020
+  ],
+  "tn_rows": 5806,
+  "tn_districts": 30,
+  "tn_zones": 6,
+  "tn_crops": 15,
+  "tn_years": [
+    1997,
+    2013
+  ]
+}

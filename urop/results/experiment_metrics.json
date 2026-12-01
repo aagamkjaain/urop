@@ -1,0 +1,705 @@
+{
+  "leakage_audit": {
+    "kaggle_2200_random_split_acc": 99.55,
+    "kaggle_2200_climate_shock_acc": 71.59,
+    "national_random_80_20": {
+      "log_r2": 0.9633,
+      "food_crop_r2": 0.8397,
+      "within_crop_nrmse_pct": 31.68
+    },
+    "national_strict_temporal_2018_2020": {
+      "log_r2": 0.9526,
+      "food_crop_r2": 0.8666,
+      "within_crop_nrmse_pct": 30.92
+    },
+    "national_spatial_leave_state_out": {
+      "log_r2": 0.7895,
+      "food_crop_r2": 0.0678,
+      "within_crop_nrmse_pct": 66.97
+    }
+  },
+  "national_models": [
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Naive_3yr_Historical_Mean",
+      "log_r2": 0.9716,
+      "log_r2_ci95": "[0.9494, 0.9833]",
+      "food_crop_r2": 0.9348,
+      "food_rmse_t_ha": 0.4132,
+      "food_rmse_ci95": "[0.3473, 0.4862]",
+      "food_mae_t_ha": 0.2249,
+      "within_crop_nrmse_pct": 21.84,
+      "drought_slice_rmse_t_ha": 0.2907
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Linear_Ridge_Baseline",
+      "log_r2": 0.9144,
+      "log_r2_ci95": "[0.8883, 0.9305]",
+      "food_crop_r2": 0.5456,
+      "food_rmse_t_ha": 1.0905,
+      "food_rmse_ci95": "[0.7311, 1.4709]",
+      "food_mae_t_ha": 0.5243,
+      "within_crop_nrmse_pct": 48.68,
+      "drought_slice_rmse_t_ha": 0.8194
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Interpretable_RuleTree_Depth4",
+      "log_r2": 0.9632,
+      "log_r2_ci95": "[0.9378, 0.9766]",
+      "food_crop_r2": 0.8812,
+      "food_rmse_t_ha": 0.5575,
+      "food_rmse_ci95": "[0.4630, 0.6548]",
+      "food_mae_t_ha": 0.2963,
+      "within_crop_nrmse_pct": 26.37,
+      "drought_slice_rmse_t_ha": 0.4953
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Neural_Network_MLP",
+      "log_r2": 0.955,
+      "log_r2_ci95": "[0.9346, 0.9664]",
+      "food_crop_r2": 0.8779,
+      "food_rmse_t_ha": 0.5654,
+      "food_rmse_ci95": "[0.4921, 0.6451]",
+      "food_mae_t_ha": 0.3435,
+      "within_crop_nrmse_pct": 30.89,
+      "drought_slice_rmse_t_ha": 0.4297
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Random_Forest_250",
+      "log_r2": 0.9704,
+      "log_r2_ci95": "[0.9484, 0.9818]",
+      "food_crop_r2": 0.9248,
+      "food_rmse_t_ha": 0.4437,
+      "food_rmse_ci95": "[0.3491, 0.5472]",
+      "food_mae_t_ha": 0.23,
+      "within_crop_nrmse_pct": 23.09,
+      "drought_slice_rmse_t_ha": 0.2952
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Extra_Trees_250",
+      "log_r2": 0.9716,
+      "log_r2_ci95": "[0.9539, 0.9815]",
+      "food_crop_r2": 0.9299,
+      "food_rmse_t_ha": 0.4283,
+      "food_rmse_ci95": "[0.3490, 0.5136]",
+      "food_mae_t_ha": 0.2309,
+      "within_crop_nrmse_pct": 22.7,
+      "drought_slice_rmse_t_ha": 0.295
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "HistGradientBoosting_350",
+      "log_r2": 0.9674,
+      "log_r2_ci95": "[0.9474, 0.9783]",
+      "food_crop_r2": 0.9098,
+      "food_rmse_t_ha": 0.4858,
+      "food_rmse_ci95": "[0.3787, 0.5956]",
+      "food_mae_t_ha": 0.2491,
+      "within_crop_nrmse_pct": 24.3,
+      "drought_slice_rmse_t_ha": 0.2976
+    },
+    {
+      "panel": "All_India_2018_2020",
+      "model": "Proposed_PCO_RegimeEnsemble_CQR",
+      "log_r2": 0.9718,
+      "log_r2_ci95": "[0.9548, 0.9814]",
+      "food_crop_r2": 0.9423,
+      "food_rmse_t_ha": 0.3887,
+      "food_rmse_ci95": "[0.3342, 0.4436]",
+      "food_mae_t_ha": 0.2229,
+      "within_crop_nrmse_pct": 21.85,
+      "drought_slice_rmse_t_ha": 0.286,
+      "raw_quantile_coverage_pct": 84.93,
+      "conformal_90_coverage_pct": 93.84,
+      "conformal_mean_width_food_t_ha": 1.432
+    }
+  ],
+  "tamilnadu_models": [
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Naive_3yr_Historical_Mean",
+      "log_r2": 0.9235,
+      "log_r2_ci95": "[0.9081, 0.9346]",
+      "food_crop_r2": 0.5593,
+      "food_rmse_t_ha": 1.1597,
+      "food_rmse_ci95": "[1.0846, 1.2392]",
+      "food_mae_t_ha": 0.7699,
+      "within_crop_nrmse_pct": 39.9,
+      "drought_slice_rmse_t_ha": 0.9601
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Linear_Ridge_Baseline",
+      "log_r2": 0.8964,
+      "log_r2_ci95": "[0.8757, 0.9119]",
+      "food_crop_r2": 0.337,
+      "food_rmse_t_ha": 1.4224,
+      "food_rmse_ci95": "[1.3330, 1.5073]",
+      "food_mae_t_ha": 0.9433,
+      "within_crop_nrmse_pct": 40.69,
+      "drought_slice_rmse_t_ha": 1.3415
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Interpretable_RuleTree_Depth4",
+      "log_r2": 0.9096,
+      "log_r2_ci95": "[0.8921, 0.9244]",
+      "food_crop_r2": 0.4816,
+      "food_rmse_t_ha": 1.2577,
+      "food_rmse_ci95": "[1.1752, 1.3471]",
+      "food_mae_t_ha": 0.8211,
+      "within_crop_nrmse_pct": 45.04,
+      "drought_slice_rmse_t_ha": 1.0578
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Neural_Network_MLP",
+      "log_r2": 0.8294,
+      "log_r2_ci95": "[0.7936, 0.8556]",
+      "food_crop_r2": 0.1664,
+      "food_rmse_t_ha": 1.5949,
+      "food_rmse_ci95": "[1.4958, 1.6990]",
+      "food_mae_t_ha": 1.0457,
+      "within_crop_nrmse_pct": 51.74,
+      "drought_slice_rmse_t_ha": 1.4682
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Random_Forest_250",
+      "log_r2": 0.9101,
+      "log_r2_ci95": "[0.8923, 0.9243]",
+      "food_crop_r2": 0.4808,
+      "food_rmse_t_ha": 1.2587,
+      "food_rmse_ci95": "[1.1694, 1.3590]",
+      "food_mae_t_ha": 0.8135,
+      "within_crop_nrmse_pct": 41.79,
+      "drought_slice_rmse_t_ha": 1.0507
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Extra_Trees_250",
+      "log_r2": 0.9039,
+      "log_r2_ci95": "[0.8853, 0.9187]",
+      "food_crop_r2": 0.414,
+      "food_rmse_t_ha": 1.3372,
+      "food_rmse_ci95": "[1.2427, 1.4386]",
+      "food_mae_t_ha": 0.8491,
+      "within_crop_nrmse_pct": 40.9,
+      "drought_slice_rmse_t_ha": 1.1666
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "HistGradientBoosting_350",
+      "log_r2": 0.9091,
+      "log_r2_ci95": "[0.8910, 0.9231]",
+      "food_crop_r2": 0.4936,
+      "food_rmse_t_ha": 1.2431,
+      "food_rmse_ci95": "[1.1485, 1.3433]",
+      "food_mae_t_ha": 0.8004,
+      "within_crop_nrmse_pct": 43.83,
+      "drought_slice_rmse_t_ha": 1.0064
+    },
+    {
+      "panel": "Tamil_Nadu_2011_2013",
+      "model": "Proposed_PCO_RegimeEnsemble_CQR",
+      "log_r2": 0.9243,
+      "log_r2_ci95": "[0.9090, 0.9358]",
+      "food_crop_r2": 0.5218,
+      "food_rmse_t_ha": 1.208,
+      "food_rmse_ci95": "[1.1158, 1.3072]",
+      "food_mae_t_ha": 0.7422,
+      "within_crop_nrmse_pct": 42.56,
+      "drought_slice_rmse_t_ha": 1.0139,
+      "raw_quantile_coverage_pct": 52.4,
+      "conformal_90_coverage_pct": 76.9,
+      "conformal_mean_width_food_t_ha": 2.131
+    }
+  ],
+  "feature_ablation": [
+    {
+      "stage": "Stage 1: Static Soil Only (Literature Baseline)",
+      "num_features": 8,
+      "log_r2": 0.9527,
+      "food_crop_r2": 0.5621,
+      "food_rmse_t_ha": 1.0706,
+      "within_crop_nrmse_pct": 37.71,
+      "drought_rmse_t_ha": 0.5767
+    },
+    {
+      "stage": "Stage 2: + Current Season Weather & Root Wetness",
+      "num_features": 21,
+      "log_r2": 0.9535,
+      "food_crop_r2": 0.6565,
+      "food_rmse_t_ha": 0.9481,
+      "within_crop_nrmse_pct": 35.92,
+      "drought_rmse_t_ha": 0.5799
+    },
+    {
+      "stage": "Stage 3: + Climate Normals, SPI & Warming Trends",
+      "num_features": 25,
+      "log_r2": 0.9522,
+      "food_crop_r2": 0.616,
+      "food_rmse_t_ha": 1.0025,
+      "within_crop_nrmse_pct": 36.32,
+      "drought_rmse_t_ha": 0.6238
+    },
+    {
+      "stage": "Stage 4: + CGWB Groundwater, Irrigation & Fertilizer",
+      "num_features": 30,
+      "log_r2": 0.9563,
+      "food_crop_r2": 0.7805,
+      "food_rmse_t_ha": 0.758,
+      "within_crop_nrmse_pct": 32.05,
+      "drought_rmse_t_ha": 0.4052
+    },
+    {
+      "stage": "Stage 5: + Causal Historical Yield Prior (Full PCO)",
+      "num_features": 31,
+      "log_r2": 0.9718,
+      "food_crop_r2": 0.9423,
+      "food_rmse_t_ha": 0.3887,
+      "within_crop_nrmse_pct": 21.85,
+      "drought_rmse_t_ha": 0.286
+    }
+  ],
+  "tamilnadu_spatial_zone_cv": [
+    {
+      "held_out_agro_zone": "Cauvery_Delta",
+      "n_records": 956,
+      "n_districts": 6,
+      "log_r2": 0.964,
+      "food_crop_r2": 0.7464,
+      "within_crop_nrmse_pct": 43.45
+    },
+    {
+      "held_out_agro_zone": "High_Rainfall",
+      "n_records": 79,
+      "n_districts": 1,
+      "log_r2": 0.9196,
+      "food_crop_r2": 0.5918,
+      "within_crop_nrmse_pct": 44.92
+    },
+    {
+      "held_out_agro_zone": "North_Eastern",
+      "n_records": 1259,
+      "n_districts": 6,
+      "log_r2": 0.9623,
+      "food_crop_r2": 0.7176,
+      "within_crop_nrmse_pct": 42.13
+    },
+    {
+      "held_out_agro_zone": "North_Western",
+      "n_records": 1066,
+      "n_districts": 5,
+      "log_r2": 0.9653,
+      "food_crop_r2": 0.7764,
+      "within_crop_nrmse_pct": 39.08
+    },
+    {
+      "held_out_agro_zone": "Southern",
+      "n_records": 1496,
+      "n_districts": 7,
+      "log_r2": 0.9431,
+      "food_crop_r2": 0.6232,
+      "within_crop_nrmse_pct": 47.24
+    },
+    {
+      "held_out_agro_zone": "Western",
+      "n_records": 950,
+      "n_districts": 5,
+      "log_r2": 0.95,
+      "food_crop_r2": 0.7253,
+      "within_crop_nrmse_pct": 43.29
+    }
+  ],
+  "national_pareto_optimization": {
+    "summary": {
+      "1_Greedy_Point_ML": {
+        "n_contexts": 87,
+        "mean_realized_net_inr_ha": 96353.0,
+        "mean_blue_water_mm": 378.5,
+        "stressed_ctx_blue_water_mm": 356.1,
+        "stressed_ctx_realized_net_inr_ha": 95565.0,
+        "mean_n_fertilizer_kg_ha": 62.1,
+        "ndcg_at_3": 0.9545,
+        "top3_oracle_hit_pct": 98.85,
+        "climate_smart_crop_share_pct": 65.52
+      },
+      "2_Conformal_RiskAverse_ML": {
+        "n_contexts": 87,
+        "mean_realized_net_inr_ha": 87879.0,
+        "mean_blue_water_mm": 225.6,
+        "stressed_ctx_blue_water_mm": 346.9,
+        "stressed_ctx_realized_net_inr_ha": 95049.0,
+        "mean_n_fertilizer_kg_ha": 45.6,
+        "ndcg_at_3": 0.8968,
+        "top3_oracle_hit_pct": 87.36,
+        "climate_smart_crop_share_pct": 77.01
+      },
+      "3_Proposed_Pareto_PCO": {
+        "n_contexts": 87,
+        "mean_realized_net_inr_ha": 78747.0,
+        "mean_blue_water_mm": 184.1,
+        "stressed_ctx_blue_water_mm": 233.8,
+        "stressed_ctx_realized_net_inr_ha": 66372.0,
+        "mean_n_fertilizer_kg_ha": 36.7,
+        "ndcg_at_3": 0.8102,
+        "top3_oracle_hit_pct": 73.56,
+        "climate_smart_crop_share_pct": 89.66
+      }
+    },
+    "sample_counterfactuals": []
+  },
+  "tamilnadu_pareto_optimization": {
+    "summary": {
+      "1_Greedy_Point_ML": {
+        "n_contexts": 167,
+        "mean_realized_net_inr_ha": 150961.0,
+        "mean_blue_water_mm": 1103.8,
+        "stressed_ctx_blue_water_mm": 1173.2,
+        "stressed_ctx_realized_net_inr_ha": 146882.0,
+        "mean_n_fertilizer_kg_ha": 82.9,
+        "ndcg_at_3": 0.94,
+        "top3_oracle_hit_pct": 97.01,
+        "climate_smart_crop_share_pct": 49.1
+      },
+      "2_Conformal_RiskAverse_ML": {
+        "n_contexts": 167,
+        "mean_realized_net_inr_ha": 146778.0,
+        "mean_blue_water_mm": 989.2,
+        "stressed_ctx_blue_water_mm": 1043.1,
+        "stressed_ctx_realized_net_inr_ha": 142099.0,
+        "mean_n_fertilizer_kg_ha": 69.3,
+        "ndcg_at_3": 0.9005,
+        "top3_oracle_hit_pct": 88.62,
+        "climate_smart_crop_share_pct": 68.86
+      },
+      "3_Proposed_Pareto_PCO": {
+        "n_contexts": 167,
+        "mean_realized_net_inr_ha": 112270.0,
+        "mean_blue_water_mm": 410.6,
+        "stressed_ctx_blue_water_mm": 339.0,
+        "stressed_ctx_realized_net_inr_ha": 101365.0,
+        "mean_n_fertilizer_kg_ha": 44.8,
+        "ndcg_at_3": 0.7023,
+        "top3_oracle_hit_pct": 61.08,
+        "climate_smart_crop_share_pct": 90.42
+      }
+    },
+    "sample_counterfactuals": [
+      {
+        "context": "('ARIYALUR', 2011, 'Rabi')",
+        "cgwb_sge_pct": 72.0,
+        "spi_season": -0.16,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 513.0,
+        "greedy_realized_net_inr": 136271.0,
+        "pco_crop": "Ragi",
+        "pco_blue_mm": 57.1,
+        "pco_realized_net_inr": 89380.0,
+        "water_saved_mm": 455.8
+      },
+      {
+        "context": "('ARIYALUR', 2011, 'Whole Year')",
+        "cgwb_sge_pct": 72.0,
+        "spi_season": 0.12,
+        "greedy_crop": "Sugarcane",
+        "greedy_blue_mm": 4894.2,
+        "greedy_realized_net_inr": 223038.0,
+        "pco_crop": "Moong(Green Gram)",
+        "pco_blue_mm": 0.0,
+        "pco_realized_net_inr": 34053.0,
+        "water_saved_mm": 4894.2
+      },
+      {
+        "context": "('ARIYALUR', 2013, 'Rabi')",
+        "cgwb_sge_pct": 72.0,
+        "spi_season": -0.77,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 594.6,
+        "greedy_realized_net_inr": 112836.0,
+        "pco_crop": "Ragi",
+        "pco_blue_mm": 132.5,
+        "pco_realized_net_inr": 127840.0,
+        "water_saved_mm": 462.2
+      },
+      {
+        "context": "('COIMBATORE', 2011, 'Kharif')",
+        "cgwb_sge_pct": 112.0,
+        "spi_season": -0.19,
+        "greedy_crop": "Groundnut",
+        "greedy_blue_mm": 0.0,
+        "greedy_realized_net_inr": 122154.0,
+        "pco_crop": "Ragi",
+        "pco_blue_mm": 0.0,
+        "pco_realized_net_inr": 75211.0,
+        "water_saved_mm": 0.0
+      },
+      {
+        "context": "('COIMBATORE', 2011, 'Whole Year')",
+        "cgwb_sge_pct": 112.0,
+        "spi_season": 0.15,
+        "greedy_crop": "Sugarcane",
+        "greedy_blue_mm": 4296.5,
+        "greedy_realized_net_inr": 283449.0,
+        "pco_crop": "Gram",
+        "pco_blue_mm": 180.3,
+        "pco_realized_net_inr": 7966.0,
+        "water_saved_mm": 4116.2
+      },
+      {
+        "context": "('COIMBATORE', 2012, 'Kharif')",
+        "cgwb_sge_pct": 112.0,
+        "spi_season": -1.68,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 270.5,
+        "greedy_realized_net_inr": 70147.0,
+        "pco_crop": "Ragi",
+        "pco_blue_mm": 0.0,
+        "pco_realized_net_inr": 46305.0,
+        "water_saved_mm": 270.5
+      },
+      {
+        "context": "('COIMBATORE', 2013, 'Kharif')",
+        "cgwb_sge_pct": 112.0,
+        "spi_season": 0.03,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 4.2,
+        "greedy_realized_net_inr": 105314.0,
+        "pco_crop": "Groundnut",
+        "pco_blue_mm": 0.0,
+        "pco_realized_net_inr": 120477.0,
+        "water_saved_mm": 4.2
+      },
+      {
+        "context": "('COIMBATORE', 2013, 'Rabi')",
+        "cgwb_sge_pct": 112.0,
+        "spi_season": -0.88,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 896.2,
+        "greedy_realized_net_inr": 113983.0,
+        "pco_crop": "Bajra",
+        "pco_blue_mm": 217.9,
+        "pco_realized_net_inr": 28000.0,
+        "water_saved_mm": 678.4
+      },
+      {
+        "context": "('DHARMAPURI', 2011, 'Kharif')",
+        "cgwb_sge_pct": 114.0,
+        "spi_season": -0.3,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 479.7,
+        "greedy_realized_net_inr": 167048.0,
+        "pco_crop": "Groundnut",
+        "pco_blue_mm": 69.0,
+        "pco_realized_net_inr": 173476.0,
+        "water_saved_mm": 410.7
+      },
+      {
+        "context": "('DHARMAPURI', 2011, 'Rabi')",
+        "cgwb_sge_pct": 114.0,
+        "spi_season": -0.57,
+        "greedy_crop": "Groundnut",
+        "greedy_blue_mm": 386.5,
+        "greedy_realized_net_inr": 139793.0,
+        "pco_crop": "Ragi",
+        "pco_blue_mm": 311.0,
+        "pco_realized_net_inr": 99009.0,
+        "water_saved_mm": 75.5
+      },
+      {
+        "context": "('DHARMAPURI', 2011, 'Whole Year')",
+        "cgwb_sge_pct": 114.0,
+        "spi_season": -0.44,
+        "greedy_crop": "Sugarcane",
+        "greedy_blue_mm": 5214.7,
+        "greedy_realized_net_inr": 229534.0,
+        "pco_crop": "Moong(Green Gram)",
+        "pco_blue_mm": 93.6,
+        "pco_realized_net_inr": 37368.0,
+        "water_saved_mm": 5121.1
+      },
+      {
+        "context": "('DHARMAPURI', 2013, 'Kharif')",
+        "cgwb_sge_pct": 114.0,
+        "spi_season": 0.26,
+        "greedy_crop": "Cotton(lint)",
+        "greedy_blue_mm": 346.8,
+        "greedy_realized_net_inr": 149302.0,
+        "pco_crop": "Groundnut",
+        "pco_blue_mm": 0.0,
+        "pco_realized_net_inr": 122756.0,
+        "water_saved_mm": 346.8
+      }
+    ]
+  },
+  "top_features": [
+    {
+      "clean_feature": "Crop_Sugarcane",
+      "importance": 0.7239848336352482
+    },
+    {
+      "clean_feature": "crop_group_Cereal",
+      "importance": 0.08441298566264484
+    },
+    {
+      "clean_feature": "irrig_pct",
+      "importance": 0.023732588162537857
+    },
+    {
+      "clean_feature": "cgwb_sge_pct",
+      "importance": 0.012504191557019163
+    },
+    {
+      "clean_feature": "Crop_Sesamum",
+      "importance": 0.012034504286140403
+    },
+    {
+      "clean_feature": "Crop_Bajra",
+      "importance": 0.009528160680490576
+    },
+    {
+      "clean_feature": "crop_group_Pulse",
+      "importance": 0.008385088129414383
+    },
+    {
+      "clean_feature": "season_gdd",
+      "importance": 0.008194507518351208
+    },
+    {
+      "clean_feature": "season_t2m_min",
+      "importance": 0.008123500310485837
+    },
+    {
+      "clean_feature": "season_et0_mm",
+      "importance": 0.007438036832747114
+    },
+    {
+      "clean_feature": "soil_p_idx",
+      "importance": 0.007259920795086164
+    },
+    {
+      "clean_feature": "fert_kg_ha",
+      "importance": 0.007147157977123577
+    },
+    {
+      "clean_feature": "prior5y_t2m_mean",
+      "importance": 0.0063313844213174104
+    },
+    {
+      "clean_feature": "soil_ph",
+      "importance": 0.005562872375370054
+    },
+    {
+      "clean_feature": "blue_water_mm",
+      "importance": 0.005131902311702939
+    },
+    {
+      "clean_feature": "prior5y_precip_mean",
+      "importance": 0.004383818925841699
+    },
+    {
+      "clean_feature": "soil_oc_pct",
+      "importance": 0.004028469639019722
+    },
+    {
+      "clean_feature": "soil_k_idx",
+      "importance": 0.004009303952617977
+    },
+    {
+      "clean_feature": "season_rh_mean",
+      "importance": 0.0037068006253378892
+    },
+    {
+      "clean_feature": "season_vpd_kpa",
+      "importance": 0.0033853808149035425
+    }
+  ],
+  "top_features_with_prior": [
+    {
+      "clean_feature": "hist3y_crop_yield",
+      "importance": 0.74754845991303
+    },
+    {
+      "clean_feature": "Crop_Sugarcane",
+      "importance": 0.1811415814520283
+    },
+    {
+      "clean_feature": "crop_group_Cereal",
+      "importance": 0.02601923289988914
+    },
+    {
+      "clean_feature": "irrig_pct",
+      "importance": 0.0032307140952575995
+    },
+    {
+      "clean_feature": "fert_kg_ha",
+      "importance": 0.002657933271993762
+    },
+    {
+      "clean_feature": "spi_season",
+      "importance": 0.0024836023215621945
+    },
+    {
+      "clean_feature": "season_et0_mm",
+      "importance": 0.002113511551389718
+    },
+    {
+      "clean_feature": "season_t2m_min",
+      "importance": 0.0020761274227865077
+    },
+    {
+      "clean_feature": "blue_water_mm",
+      "importance": 0.0019612243190008636
+    },
+    {
+      "clean_feature": "soil_p_idx",
+      "importance": 0.0018539500973864895
+    },
+    {
+      "clean_feature": "prior5y_precip_mean",
+      "importance": 0.0016732430106675376
+    },
+    {
+      "clean_feature": "season_solar_mean",
+      "importance": 0.0016609489192226355
+    },
+    {
+      "clean_feature": "Crop_Sesamum",
+      "importance": 0.001592999748461427
+    },
+    {
+      "clean_feature": "prior5y_t2m_mean",
+      "importance": 0.001577966708070907
+    },
+    {
+      "clean_feature": "crop_group_Pulse",
+      "importance": 0.0015473217905760527
+    },
+    {
+      "clean_feature": "temp_anomaly_c",
+      "importance": 0.0014432971807322734
+    },
+    {
+      "clean_feature": "season_soil_wetness",
+      "importance": 0.0012617107779426234
+    },
+    {
+      "clean_feature": "cgwb_sge_pct",
+      "importance": 0.0012429297582970858
+    },
+    {
+      "clean_feature": "soil_k_idx",
+      "importance": 0.0012412405931864175
+    },
+    {
+      "clean_feature": "season_t2m_max",
+      "importance": 0.0011420806967847013
+    }
+  ]
+}
