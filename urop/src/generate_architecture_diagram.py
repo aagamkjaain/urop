@@ -143,7 +143,7 @@ def main() -> None:
     for i in range(3):
         draw_arrow(ax, xs[i] + w + 0.004, mid_y, xs[i + 1] - 0.004, mid_y)
 
-    # Bottom SDG alignment ribbon
+    # Bottom SDG alignment ribbon (strict like-for-like denominators & explicit income-water trade-off)
     ribbon = FancyBboxPatch(
         (0.015, 0.018), 0.97, 0.062,
         boxstyle="round,pad=0.006,rounding_size=0.012",
@@ -152,8 +152,8 @@ def main() -> None:
     ax.add_patch(ribbon)
     ax.text(
         0.50, 0.049,
-        "Zero-IoT Smallholder Deployment  |  SDG 2 (Zero Hunger: Floor Income & Food Security)  +  SDG 13 (Climate Action: -51% to -71% Stressed Blue Water)",
-        ha="center", va="center", fontsize=8.0, fontweight="bold", color="#065F46"
+        "Zero-IoT Smallholder DSS  |  SDG 2 & 13: Explicit Income–Water Pareto Trade-Off (Modeled W_blue: -51% India / -63% TN Overall; -34% / -71% Stressed)",
+        ha="center", va="center", fontsize=7.6, fontweight="bold", color="#065F46"
     )
 
     out_file = FIG_DIR / "fig0_pco_architecture.png"

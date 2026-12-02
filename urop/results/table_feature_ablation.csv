@@ -1,6 +1,8 @@
-stage,num_features,log_r2,food_crop_r2,food_rmse_t_ha,within_crop_nrmse_pct,drought_rmse_t_ha
-Stage 1: Static Soil Only (Literature Baseline),8,0.9527,0.5621,1.0706,37.71,0.5767
-Stage 2: + Current Season Weather & Root Wetness,21,0.9535,0.6565,0.9481,35.92,0.5799
-"Stage 3: + Climate Normals, SPI & Warming Trends",25,0.9522,0.616,1.0025,36.32,0.6238
-"Stage 4: + CGWB Groundwater, Irrigation & Fertilizer",30,0.9563,0.7805,0.758,32.05,0.4052
-Stage 5: + Causal Historical Yield Prior (Full PCO),31,0.9718,0.9423,0.3887,21.85,0.286
+code,track,stage,num_features,log_r2,food_crop_r2,food_rmse_t_ha,food_rmse_ci95,within_crop_nrmse_pct,drought_rmse_t_ha,delta_r2_vs_A1_pp,delta_r2_vs_prev_pp,pct_drought_rmse_vs_A1
+A1,No_Prior,A1: Static Soil Only,8,0.96,0.6204,0.9967,"[0.469, 1.417]",34.84,0.526,0.0,,0.0
+A2,No_Prior,A2: Soil + Current Weather & Wetness,21,0.9603,0.8252,0.6764,"[0.469, 0.889]",30.01,0.5279,20.48,20.48,0.36
+A3,No_Prior,A3: Soil + Weather + Climate Trends/SPI,25,0.9597,0.7032,0.8813,"[0.481, 1.220]",32.99,0.552,8.28,-12.2,4.94
+A4,No_Prior,A4: All Biophysical + CGWB Water/Fert (No Prior),30,0.965,0.8498,0.627,"[0.407, 0.866]",28.21,0.3191,22.94,14.66,-39.33
+B1,With_Prior,B1: Historical 3-Yr Prior Only,4,0.9718,0.9312,0.4243,"[0.351, 0.506]",23.02,0.3257,31.08,,-38.08
+B2,With_Prior,B2: Historical Prior + Weather/Climate,21,0.9714,0.9429,0.3866,"[0.336, 0.438]",21.67,0.2844,32.25,1.17,-45.93
+B3,With_Prior,"B3: Full PCO (Prior + All Soil, Climate & Water)",31,0.9722,0.9474,0.3711,"[0.323, 0.418]",21.22,0.2767,32.7,0.45,-47.4

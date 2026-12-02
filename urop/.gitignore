@@ -1,0 +1,11 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Temporary local scratch files
+.txt
+paper/ieee_two_column.html

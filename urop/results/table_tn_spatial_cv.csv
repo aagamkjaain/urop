@@ -1,7 +1,7 @@
 held_out_agro_zone,n_records,n_districts,log_r2,food_crop_r2,within_crop_nrmse_pct
-Cauvery_Delta,956,6,0.964,0.7464,43.45
-High_Rainfall,79,1,0.9196,0.5918,44.92
-North_Eastern,1259,6,0.9623,0.7176,42.13
-North_Western,1066,5,0.9653,0.7764,39.08
-Southern,1496,7,0.9431,0.6232,47.24
+Cauvery_Delta,956,6,0.9634,0.7428,44.34
+High_Rainfall,79,1,0.9196,0.5917,44.92
+North_Eastern,1259,6,0.9617,0.7236,42.79
+North_Western,1066,5,0.9653,0.7722,39.89
+Southern,1496,7,0.9431,0.6231,47.24
 Western,950,5,0.95,0.7253,43.29

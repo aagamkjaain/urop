@@ -10,14 +10,16 @@ Usage examples:
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
 
-# Import PCOYieldEnsemble class definition so joblib can unpickle cleanly
+# Import PCOYieldEnsemble and ensure __main__ binding for universal joblib unpickling
 from train_and_evaluate_pco import PCOYieldEnsemble, pareto_front_indices  # noqa: F401
 from build_agriplan_dataset import CROP_AGRONOMY
+setattr(sys.modules["__main__"], "PCOYieldEnsemble", PCOYieldEnsemble)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROC_DIR = BASE_DIR / "data" / "processed"

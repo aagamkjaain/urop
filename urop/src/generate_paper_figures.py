@@ -1,6 +1,6 @@
 """
-Generate 6 publication-quality (300 DPI) IEEE/Elsevier-style figures from the real
-experimental results in results/experiment_metrics.json and results/*.csv.
+Generate 6 peer-review-hardened, publication-quality (300 DPI) figures directly
+from the single source of truth: results/experiment_metrics.json.
 """
 
 from __future__ import annotations
@@ -9,11 +9,11 @@ import os
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_urop_cache")
 
 import json
+import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = BASE_DIR / "results"
@@ -22,13 +22,13 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.size": 10,
-    "axes.titlesize": 11,
+    "font.size": 9.5,
+    "axes.titlesize": 10.8,
     "axes.titleweight": "bold",
-    "axes.labelsize": 10,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
-    "legend.fontsize": 8.5,
+    "axes.labelsize": 9.5,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 8.0,
     "figure.dpi": 300,
     "savefig.dpi": 300,
     "axes.spines.top": False,
@@ -37,7 +37,7 @@ plt.rcParams.update({
 
 PALETTE = {
     "navy": "#1B365D",
-    "teal": "#008080",
+    "teal": "#0F766E",
     "amber": "#D97706",
     "crimson": "#B91C1C",
     "emerald": "#059669",
@@ -46,24 +46,27 @@ PALETTE = {
 }
 
 
+def parse_ci(ci_str: str) -> tuple[float, float]:
+    nums = [float(x) for x in re.findall(r"[-+]?\d*\.\d+|\d+", ci_str)]
+    return (nums[0], nums[1]) if len(nums) >= 2 else (0.0, 0.0)
+
+
 def plot_fig1_leakage_audit(metrics: dict) -> None:
     audit = metrics["leakage_audit"]
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.2))
 
-    # Panel A: Static Kaggle Toy Dataset (Random Split vs Realistic Perturbation)
     ax = axes[0]
     labels_a = ["Random 80/20 Split\n(Reported in Literature)", "Under Realistic Field &\nClimate Perturbation"]
-    vals_a = [audit.get("kaggle_2200_random_split_acc", 99.3), audit.get("kaggle_2200_climate_shock_acc", 68.0)]
-    bars = ax.bar(labels_a, vals_a, color=[PALETTE["crimson"], PALETTE["amber"]], width=0.52, edgecolor="black", linewidth=0.6)
-    ax.set_ylim(0, 108)
+    vals_a = [audit.get("kaggle_2200_random_split_acc", 99.55), audit.get("kaggle_2200_climate_shock_acc", 71.59)]
+    bars = ax.bar(labels_a, vals_a, color=[PALETTE["crimson"], PALETTE["amber"]], width=0.50, edgecolor="black", linewidth=0.6)
+    ax.set_ylim(0, 109)
     ax.set_ylabel("Classification Accuracy (%)")
     ax.set_title("(a) Static Kaggle Dataset (n = 2,200): Fragility Audit")
-    ax.axhline(95, ls="--", color=PALETTE["slate"], lw=1.0, label="Suspicious >95% Literature Claim")
+    ax.axhline(95, ls="--", color=PALETTE["slate"], lw=1.0, label=">95% Literature Claim")
     for b, v in zip(bars, vals_a):
-        ax.text(b.get_x() + b.get_width() / 2, v + 2.0, f"{v:.1f}%", ha="center", fontweight="bold", fontsize=9.5)
+        ax.text(b.get_x() + b.get_width() / 2, v + 2.0, f"{v:.1f}%", ha="center", fontweight="bold", fontsize=9.2)
     ax.legend(loc="lower left", frameon=True)
 
-    # Panel B: Real India Multi-Factor Panel across Validation Protocols
     ax2 = axes[1]
     splits = [
         ("Random 80/20\n(Spatio-Temporal Leak)", audit["national_random_80_20"]),
@@ -78,9 +81,9 @@ def plot_fig1_leakage_audit(metrics: dict) -> None:
     b2 = ax2.bar(x + w / 2, food_r2, width=w, color=PALETTE["teal"], label="Food-Crop Yield $R^2$ (t/ha)", edgecolor="black", linewidth=0.6)
     ax2.set_xticks(x)
     ax2.set_xticklabels([s[0] for s in splits])
-    ax2.set_ylim(0, 1.05)
-    ax2.set_ylabel("Out-of-Sample $R^2$ (Env + Soil + Water Only)")
-    ax2.set_title("(b) Real Indian Panel: Leakage vs. Honest Generalization")
+    ax2.set_ylim(0, 1.08)
+    ax2.set_ylabel("Out-of-Sample $R^2$ (Biophysical + Water Only)")
+    ax2.set_title("(b) Real Indian Panel: Leakage vs. Spatial Generalization")
     for b in list(b1) + list(b2):
         h = b.get_height()
         ax2.text(b.get_x() + b.get_width() / 2, max(0.02, h) + 0.02, f"{h:.2f}", ha="center", fontsize=8.5, fontweight="bold")
@@ -97,45 +100,65 @@ def plot_fig2_complexity_ladder(metrics: dict) -> None:
 
     short_names = {
         "Naive_3yr_Historical_Mean": "3-Yr Hist. Mean",
+        "Per_Loc_Crop_Linear_Trend": "Loc×Crop Trend",
+        "Panel_Fixed_Effects_Climate": "Panel Fixed Effects",
         "Linear_Ridge_Baseline": "Linear Ridge",
         "Interpretable_RuleTree_Depth4": "RuleTree (d=4)",
         "Neural_Network_MLP": "Neural Net (MLP)",
         "Random_Forest_250": "Random Forest",
         "Extra_Trees_250": "Extra Trees",
         "HistGradientBoosting_350": "Hist-GBDT",
-        "Proposed_PCO_RegimeEnsemble_CQR": "Proposed PCO\nEnsemble",
+        "CatBoost_450": "CatBoost",
+        "Proposed_PCO_RegimeEnsemble_CQR": "Proposed PCO",
     }
     nat["short"] = nat["model"].map(short_names)
     tn["short"] = tn["model"].map(short_names)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.0))
 
-    # Panel A: Food-Crop RMSE (t/ha) on Strict Unseen Years (All-India 2018-2020 & TN 2011-2013)
+    # Panel A: Food-Crop RMSE on All-India & Tamil Nadu with 95% Bootstrap Error Bars
     ax = axes[0]
     y_pos = np.arange(len(nat))
-    h = 0.36
-    ax.barh(y_pos - h / 2, nat["food_rmse_t_ha"], height=h, color=PALETTE["navy"], label="All-India Test (2018–2020)", edgecolor="black", linewidth=0.5)
-    ax.barh(y_pos + h / 2, tn["food_rmse_t_ha"], height=h, color=PALETTE["teal"], label="Tamil Nadu Test (2011–2013)", edgecolor="black", linewidth=0.5)
+    h = 0.37
+    nat_ci = np.array([parse_ci(s) for s in nat["food_rmse_ci95"]])
+    tn_ci = np.array([parse_ci(s) for s in tn["food_rmse_ci95"]])
+    nat_err = np.vstack([nat["food_rmse_t_ha"] - nat_ci[:, 0], nat_ci[:, 1] - nat["food_rmse_t_ha"]])
+    tn_err = np.vstack([tn["food_rmse_t_ha"] - tn_ci[:, 0], tn_ci[:, 1] - tn["food_rmse_t_ha"]])
+
+    ax.barh(y_pos - h / 2, nat["food_rmse_t_ha"], xerr=nat_err, height=h, color=PALETTE["navy"], capsize=2, error_kw=dict(lw=0.8), label="All-India (2018–2020)", edgecolor="black", linewidth=0.5)
+    ax.barh(y_pos + h / 2, tn["food_rmse_t_ha"], xerr=tn_err, height=h, color=PALETTE["teal"], capsize=2, error_kw=dict(lw=0.8), label="Tamil Nadu (2011–2013)", edgecolor="black", linewidth=0.5)
     ax.set_yticks(y_pos)
     ax.set_yticklabels(nat["short"])
     ax.invert_yaxis()
-    ax.set_xlim(0, 1.95)
-    ax.set_xlabel("Out-of-Sample Food-Crop RMSE (t/ha) [Lower is Better]")
-    ax.set_title("(a) Complexity Ladder: Strict Temporal Forecast Error")
-    ax.legend(loc="upper right", frameon=True)
+    ax.set_xlim(0, 2.05)
+    ax.set_xlabel("Out-of-Sample Food-Crop RMSE (t/ha, ±95% Bootstrap CI)")
+    ax.set_title("(a) Strengthened Baselines & GBDT Complexity Ladder")
+    ax.legend(loc="lower right", frameon=True)
 
-    # Panel B: Drought-Slice RMSE vs Overall Within-Crop NRMSE (%) on All-India
+    # Panel B: Paired Delta-RMSE (PCO minus Baseline) on All-India with 95% Paired CI & DM p-value
     ax2 = axes[1]
-    colors = [PALETTE["slate"]] * (len(nat) - 1) + [PALETTE["emerald"]]
-    bars = ax2.barh(y_pos, nat["drought_slice_rmse_t_ha"], height=0.56, color=colors, edgecolor="black", linewidth=0.6)
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels(nat["short"])
+    base_only = nat[nat["model"] != "Proposed_PCO_RegimeEnsemble_CQR"].copy().reset_index(drop=True)
+    yb = np.arange(len(base_only))
+    d_ci = np.array([parse_ci(s) for s in base_only["paired_delta_food_ci95"]])
+    d_pt = base_only["paired_delta_food_rmse_vs_pco"].values
+    d_err = np.vstack([d_pt - d_ci[:, 0], d_ci[:, 1] - d_pt])
+
+    sig_colors = [PALETTE["emerald"] if (p is not None and p < 0.05 and d < 0) else PALETTE["slate"] for d, p in zip(d_pt, base_only["dm_food_p_value"])]
+    ax2.barh(yb, d_pt, xerr=d_err, height=0.55, color=sig_colors, capsize=2.5, error_kw=dict(lw=0.9), edgecolor="black", linewidth=0.5)
+    ax2.axvline(0.0, color=PALETTE["crimson"], ls="--", lw=1.2, label="Zero Difference")
+    ax2.set_yticks(yb)
+    ax2.set_yticklabels(base_only["short"])
     ax2.invert_yaxis()
-    ax2.set_xlabel("Monsoon-Deficit / Drought Slice RMSE (t/ha, SPI $\\leq -0.75$)")
-    ax2.set_title("(b) Non-Stationary Drought Stress-Test Performance")
-    for b, v in zip(bars, nat["drought_slice_rmse_t_ha"]):
-        ax2.text(v + 0.012, b.get_y() + b.get_height() / 2, f"{v:.3f} t/ha", va="center", fontsize=8.5, fontweight="bold")
-    ax2.set_xlim(0, max(nat["drought_slice_rmse_t_ha"]) * 1.22)
+    ax2.set_xlabel("$\\Delta$RMSE = RMSE(PCO) $-$ RMSE(Baseline) [Negative Favors PCO]")
+    ax2.set_title("(b) Paired Error Differences & Diebold–Mariano Tests (India)")
+    for i, (val, pval) in enumerate(zip(d_pt, base_only["dm_food_p_value"])):
+        p_txt = f"p={pval:.3f}" if pval >= 0.001 else "p<0.001"
+        if val < -0.15:
+            ax2.text(val + 0.02, i, f"{val:+.3f} ({p_txt})", va="center", ha="left", fontsize=7.3, fontweight="bold", color="white")
+        else:
+            ax2.text(0.02, i, f"{val:+.3f} ({p_txt})", va="center", ha="left", fontsize=7.4, fontweight="bold", color="#0F172A")
+    ax2.set_xlim(min(d_ci[:, 0]) - 0.08, 0.36)
+    ax2.legend(loc="lower left", frameon=True)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig2_model_complexity_ladder.png", bbox_inches="tight")
@@ -159,49 +182,62 @@ def plot_fig3_ablation_and_importance(metrics: dict) -> None:
         "fert_kg_ha": "Fertilizer Rate (kg/ha)",
         "prior5y_t2m_mean": "5-Yr Temp Normal (°C)",
         "soil_ph": "Soil pH",
-        "blue_water_mm": "Blue Irrigation Demand (mm)",
+        "blue_water_mm": "Modeled Blue Water (mm)",
         "prior5y_precip_mean": "5-Yr Rainfall Normal (mm)",
         "soil_oc_pct": "Soil Organic Carbon (%)",
         "soil_k_idx": "Soil Potassium Index",
         "season_rh_mean": "Relative Humidity (%)",
         "season_vpd_kpa": "Vapor Pressure Deficit (kPa)",
+        "soil_n_idx": "Soil Nitrogen Index",
+        "pest_kg_ha": "Pesticide Rate (kg/ha)",
+        "season_precip_mm": "Seasonal Rainfall (mm)",
+        "aridity_ratio": "Aridity Ratio (P/ET0)",
+        "season_solar_mean": "Solar Radiation (MJ/m²/d)",
     }
     imp_env["label"] = imp_env["clean_feature"].map(lambda x: pretty_feat.get(x, x))
-    imp = imp_env.head(12)
+    imp = imp_env.head(11)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 4.7))
 
-    # Panel A: 5-Stage Feature Ablation
+    # Panel A: Two-Track Factorial Ablation (Track A: No Prior vs Track B: With Historical Prior)
     ax = axes[0]
-    short_st = [
-        "S1: Static Soil\nOnly",
-        "S2: + Current\nWeather & ET0",
-        "S3: + Climate\nNormals & SPI",
-        "S4: + CGWB Water\n& Fertilizer",
-        "S5: Full PCO\n(+Hist. Prior)",
+    short_labels = [
+        "A1:\nSoil",
+        "A2:\n+Weath.",
+        "A3:\n+Trends",
+        "A4:\n+Water",
+        "B1:\nPrior",
+        "B2:\n+Clim.",
+        "B3:\nFull PCO",
     ]
     x = np.arange(len(ab))
-    ax.plot(x, ab["food_rmse_t_ha"], marker="o", lw=2.2, ms=7, color=PALETTE["navy"], label="All Test Years RMSE (2018–2020)")
-    ax.plot(x, ab["drought_rmse_t_ha"], marker="s", lw=2.2, ms=7, ls="--", color=PALETTE["crimson"], label="Drought Slice RMSE (SPI $\\leq -0.75$)")
-    for xi, yi in zip(x, ab["food_rmse_t_ha"]):
-        ax.annotate(f"{yi:.3f}", (xi, yi), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.5, fontweight="bold")
-    ax.set_xticks(x)
-    ax.set_xticklabels(short_st, fontsize=8.5)
-    ax.set_ylim(0.20, 1.22)
-    ax.set_ylabel("Food-Crop Yield RMSE (t/ha)")
-    ax.set_title("(a) Multi-Factor Feature Ablation Study")
-    ax.grid(axis="y", alpha=0.25)
-    ax.legend(loc="upper right", frameon=True)
+    bar_colors = [PALETTE["slate"], PALETTE["slate"], PALETTE["slate"], PALETTE["teal"], PALETTE["amber"], PALETTE["amber"], PALETTE["navy"]]
+    w = 0.38
+    b1 = ax.bar(x - w / 2, ab["food_rmse_t_ha"], width=w, color=bar_colors, edgecolor="black", linewidth=0.6, label="All Test Years Food RMSE (t/ha)")
+    b2 = ax.bar(x + w / 2, ab["drought_rmse_t_ha"], width=w, color=PALETTE["crimson"], alpha=0.82, edgecolor="black", linewidth=0.6, label="Drought Slice RMSE (SPI $\\leq -0.75$)")
+    ax.axvline(3.5, color="#334155", ls=":", lw=1.3)
+    ax.text(1.5, 1.13, "Track A: Biophysical & Water\n(Without Historical Prior)", ha="center", fontsize=8.0, fontweight="bold", color="#334155")
+    ax.text(5.0, 0.72, "Track B: With 3-Yr\nHistorical Prior", ha="center", fontsize=8.0, fontweight="bold", color=PALETTE["navy"])
 
-    # Panel B: Top Hydro-Agronomic & Environmental Features
+    for b in b1:
+        v = b.get_height()
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}", ha="center", fontsize=7.5, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(short_labels, fontsize=8.0)
+    ax.set_ylim(0, 1.28)
+    ax.set_ylabel("Food-Crop Forecast RMSE (t/ha)")
+    ax.set_title("(a) Two-Track Factorial Ablation: Prior vs. Biophysical Arms")
+    ax.legend(loc="upper right", frameon=True, fontsize=7.6)
+
+    # Panel B: Top Non-Prior Environmental & Hydro-Agronomic Predictors
     ax2 = axes[1]
     imp_sorted = imp.iloc[::-1]
     bars = ax2.barh(imp_sorted["label"], imp_sorted["rel_pct"], color=PALETTE["teal"], edgecolor="black", linewidth=0.5)
     for b, v in zip(bars, imp_sorted["rel_pct"]):
-        ax2.text(v + 0.4, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontsize=8, fontweight="bold")
+        ax2.text(v + 0.35, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontsize=8.0, fontweight="bold")
     ax2.set_xlim(0, max(imp_sorted["rel_pct"]) * 1.18)
-    ax2.set_xlabel("Relative Environmental & Agronomic Importance (%)")
-    ax2.set_title("(b) Top Hydro-Climatic, Water & Soil Predictors")
+    ax2.set_xlabel("Relative Non-Prior Biophysical & Resource Importance (%)")
+    ax2.set_title("(b) Top Predictors in Track A4 (Without Yield Prior)")
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig3_feature_ablation_and_importance.png", bbox_inches="tight")
@@ -213,9 +249,8 @@ def plot_fig4_conformal_intervals(metrics: dict) -> None:
     tn_pco = [r for r in metrics["tamilnadu_models"] if "Proposed_PCO" in r["model"]][0]
     nat_preds = pd.read_csv(RESULTS_DIR / "national_test_predictions_2018_2020.csv")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.3))
 
-    # Panel A: Uncalibrated Quantile vs Conformalized 90% Coverage
     ax = axes[0]
     panels = ["All-India Unseen\n(2018–2020)", "Tamil Nadu Unseen\n(2011–2013 Drought)"]
     raw_cov = [nat_pco["raw_quantile_coverage_pct"], tn_pco["raw_quantile_coverage_pct"]]
@@ -235,7 +270,6 @@ def plot_fig4_conformal_intervals(metrics: dict) -> None:
         ax.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", fontsize=8.8, fontweight="bold")
     ax.legend(loc="upper right", frameon=True)
 
-    # Panel B: Sorted Prediction Intervals on Food Crops (Sample of 90 Unseen Records)
     ax2 = axes[1]
     sub = nat_preds[nat_preds["Crop"] != "Sugarcane"].copy()
     sub = sub.sample(n=min(90, len(sub)), random_state=42).sort_values("pred_yield").reset_index(drop=True)
@@ -255,122 +289,121 @@ def plot_fig4_conformal_intervals(metrics: dict) -> None:
     plt.close()
 
 
-def plot_fig5_pareto_optimization(metrics: dict) -> None:
-    nat_pol = metrics["national_pareto_optimization"]["summary"]
-    tn_pol = metrics["tamilnadu_pareto_optimization"]["summary"]
-    tn_preds = pd.read_csv(RESULTS_DIR / "tamilnadu_test_predictions_2011_2013.csv")
+def plot_fig5_pareto_frontier_and_tradeoffs(metrics: dict) -> None:
+    nat_opt = metrics["national_pareto_optimization"]
+    tn_opt = metrics["tamilnadu_pareto_optimization"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.6))
+    nat_curve = pd.DataFrame(nat_opt["policy_pareto_frontier_curve"])
+    tn_curve = pd.DataFrame(tn_opt["policy_pareto_frontier_curve"])
+    nat_sum = nat_opt["summary"]
+    tn_sum = tn_opt["summary"]
 
-    # Panel A: Seasonal Crop Pareto Trade-off in Over-Exploited Tamil Nadu Districts
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6))
+
+    # Panel A: Full Empirical Policy Pareto Frontier (Modeled Blue Water vs Observed Net Return)
     ax = axes[0]
-    over_tn = tn_preds[(tn_preds["cgwb_sge_pct"] >= 95.0) & (tn_preds["Crop"] != "Sugarcane")].copy()
-    over_tn["conf_net_k"] = (over_tn["conf_low_yield"] * over_tn["msp_inr_ton"] - over_tn["cult_cost_inr_ha"]) / 1000.0
-    crop_agg = over_tn.groupby(["Crop", "crop_group"]).agg(
-        blue_mm=("blue_water_mm", "mean"),
-        net_k=("conf_net_k", "mean"),
-    ).reset_index()
+    ax.plot(tn_curve["overall_wblue_mm"], tn_curve["overall_net_inr"] / 1000.0, "-o", color=PALETTE["teal"], lw=2.0, ms=5.5, label="Tamil Nadu Policy Frontier ($n=167$, $\\lambda_w \\in [0, 0.85]$)")
+    ax.plot(nat_curve["overall_wblue_mm"], nat_curve["overall_net_inr"] / 1000.0, "-s", color=PALETTE["navy"], lw=2.0, ms=5.5, label="All-India Policy Frontier ($n=87$, $\\lambda_w \\in [0, 0.85]$)")
 
-    short_crop = {
-        "Moong(Green Gram)": "Moong",
-        "Cotton(lint)": "Cotton",
-        "Rapeseed &Mustard": "Mustard",
-    }
-    grp_colors = {
-        "Millet": PALETTE["emerald"],
-        "Pulse": PALETTE["teal"],
-        "Oilseed": PALETTE["amber"],
-        "Cereal": PALETTE["navy"],
-        "Cash": PALETTE["crimson"],
-    }
-    offsets = {
-        "Moong": (6, 5),
-        "Jowar": (6, -8),
-        "Urad": (6, -10),
-        "Bajra": (6, 4),
-    }
-    for grp, g in crop_agg.groupby("crop_group"):
-        ax.scatter(g["blue_mm"], g["net_k"], s=85, color=grp_colors.get(grp, PALETTE["slate"]), label=grp, edgecolor="black", linewidth=0.7, zorder=4)
-        for _, r in g.iterrows():
-            cname = short_crop.get(r["Crop"], r["Crop"])
-            dx, dy = offsets.get(cname, (6, 4))
-            ax.annotate(cname, (r["blue_mm"], r["net_k"]), xytext=(dx, dy), textcoords="offset points", fontsize=8.0, fontweight="medium")
+    # Highlight Greedy vs PCO operating points on both frontiers
+    for lbl, sdict, mk, col in [
+        ("TN Greedy", tn_sum["1_Greedy_Point_ML"], "^", PALETTE["crimson"]),
+        ("TN PCO", tn_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
+        ("India Greedy", nat_sum["1_Greedy_Point_ML"], "^", PALETTE["crimson"]),
+        ("India PCO", nat_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
+    ]:
+        wx = sdict["overall_modeled_wblue_mm"]
+        ny = sdict["overall_net_inr_ha"] / 1000.0
+        ax.scatter([wx], [ny], marker=mk, s=130 if mk == "*" else 85, color=col, edgecolor="black", zorder=6)
+        offset = (-8, 7) if "PCO" in lbl else (-12, -13)
+        ax.annotate(lbl, (wx, ny), xytext=offset, textcoords="offset points", fontsize=8.0, fontweight="bold")
 
-    ax.axvline(700, color=PALETTE["crimson"], ls="--", lw=1.3, label="CGWB Aquifer Gate (700 mm)")
-    ax.set_xlim(-30, 960)
-    ax.text(0.97, 0.95, "Note: Perennial Sugarcane (5,380 mm)\nexcluded by CGWB Aquifer Gate", transform=ax.transAxes, ha="right", va="top", fontsize=7.6, bbox=dict(boxstyle="round,pad=0.3", fc="#FEF2F2", ec=PALETTE["crimson"], lw=0.6))
-    ax.set_xlabel("Seasonal Blue Irrigation Water Demand $W_{blue}$ (mm/ha)")
-    ax.set_ylabel("90% Conformal Floor Net Return (Thousand INR/ha)")
-    ax.set_title("(a) Seasonal Crop Trade-Off in Over-Exploited TN Aquifers")
+    ax.set_xlabel("Mean Modeled Blue Water Demand $W_{blue}$ (mm/ha)")
+    ax.set_ylabel("Mean Observed Net Return (Thousand INR/ha)")
+    ax.set_title("(a) Empirical Policy Pareto Frontier: Water vs. Income Cost")
     ax.grid(alpha=0.25)
-    ax.legend(loc="lower right", frameon=True, fontsize=8)
+    ax.legend(loc="lower right", frameon=True, fontsize=7.8)
 
-    # Panel B: Policy Comparison on Water-Stressed Contexts (Blue Water Demand vs Realized Return)
+    # Panel B: Strict Like-for-Like % Changes (PCO vs Greedy: Water Saved vs Income Cost)
     ax2 = axes[1]
-    pol_keys = ["1_Greedy_Point_ML", "2_Conformal_RiskAverse_ML", "3_Proposed_Pareto_PCO"]
-    pol_labels = ["Greedy Point ML\n(Accuracy/Yield Only)", "Conformal Floor ML\n(Risk-Only, No Water Cap)", "Proposed Pareto PCO\n(Aquifer + Risk Optimal)"]
-
-    nat_wat = [nat_pol[k]["stressed_ctx_blue_water_mm"] for k in pol_keys]
-    tn_wat = [tn_pol[k]["stressed_ctx_blue_water_mm"] for k in pol_keys]
-
-    x = np.arange(3)
+    categories = [
+        f"India Overall\n(n={nat_sum['3_Proposed_Pareto_PCO']['n_overall']})",
+        f"India Stressed\n(n={nat_sum['3_Proposed_Pareto_PCO']['n_stressed']})",
+        f"TN Overall\n(n={tn_sum['3_Proposed_Pareto_PCO']['n_overall']})",
+        f"TN Stressed\n(n={tn_sum['3_Proposed_Pareto_PCO']['n_stressed']})",
+    ]
+    w_chg = [
+        nat_sum["3_Proposed_Pareto_PCO"]["overall_pct_wblue_vs_greedy"],
+        nat_sum["3_Proposed_Pareto_PCO"]["stressed_pct_wblue_vs_greedy"],
+        tn_sum["3_Proposed_Pareto_PCO"]["overall_pct_wblue_vs_greedy"],
+        tn_sum["3_Proposed_Pareto_PCO"]["stressed_pct_wblue_vs_greedy"],
+    ]
+    r_chg = [
+        nat_sum["3_Proposed_Pareto_PCO"]["overall_pct_net_vs_greedy"],
+        nat_sum["3_Proposed_Pareto_PCO"]["stressed_pct_net_vs_greedy"],
+        tn_sum["3_Proposed_Pareto_PCO"]["overall_pct_net_vs_greedy"],
+        tn_sum["3_Proposed_Pareto_PCO"]["stressed_pct_net_vs_greedy"],
+    ]
+    x = np.arange(4)
     w = 0.35
-    b1 = ax2.bar(x - w / 2, nat_wat, width=w, color=PALETTE["navy"], label="All-India Stressed Aquifers", edgecolor="black", linewidth=0.6)
-    b2 = ax2.bar(x + w / 2, tn_wat, width=w, color=PALETTE["teal"], label="Tamil Nadu Stressed Districts", edgecolor="black", linewidth=0.6)
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(pol_labels, fontsize=8.5)
-    ax2.set_ylabel("Blue Irrigation Water Demand (mm/ha) [Lower Saves Water]")
-    ax2.set_title("(b) Blue-Water Savings Under Proposed Pareto PCO")
+    b1 = ax2.bar(x - w / 2, w_chg, width=w, color=PALETTE["teal"], edgecolor="black", linewidth=0.6, label="Modeled Blue Water $W_{blue}$ Change (%)")
+    b2 = ax2.bar(x + w / 2, r_chg, width=w, color=PALETTE["amber"], edgecolor="black", linewidth=0.6, label="Observed Net Return Change (%) [Opportunity Cost]")
+    ax2.axhline(0, color="black", lw=0.8)
     for b in list(b1) + list(b2):
         v = b.get_height()
-        ax2.text(b.get_x() + b.get_width() / 2, v + 18, f"{v:.0f}", ha="center", fontsize=8.5, fontweight="bold")
-    ax2.set_ylim(0, max(nat_wat + tn_wat) * 1.18)
-    ax2.legend(loc="upper right", frameon=True)
+        y_txt = v - 4.8 if v < 0 else v + 1.5
+        ax2.text(b.get_x() + b.get_width() / 2, y_txt, f"{v:+.1f}%", ha="center", fontsize=8.0, fontweight="bold")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(categories, fontsize=8.3)
+    ax2.set_ylim(-85, 12)
+    ax2.set_ylabel("Percentage Change vs. Greedy Point ML (%)")
+    ax2.set_title("(b) Like-for-Like Water Savings vs. Income Opportunity Cost")
+    ax2.legend(loc="lower left", frameon=True, fontsize=7.8)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig5_pareto_water_yield_tradeoff.png", bbox_inches="tight")
     plt.close()
 
 
-def plot_fig6_tn_spatial_zones(metrics: dict) -> None:
+def plot_fig6_tn_spatial_and_context_outcomes(metrics: dict) -> None:
     z_df = pd.DataFrame(metrics["tamilnadu_spatial_zone_cv"]).sort_values("log_r2", ascending=True)
-    pol_df = pd.read_csv(RESULTS_DIR / "pareto_policy_decisions.csv")
-    tn_pol_df = pol_df[pol_df["panel"] == "Tamil_Nadu"]
+    nat_dist = metrics["national_pareto_optimization"]["context_outcome_distribution"]
+    tn_dist = metrics["tamilnadu_pareto_optimization"]["context_outcome_distribution"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.4))
 
-    # Panel A: Spatial Leave-Agro-Zone-Out R2 across Tamil Nadu's 6 Zones
     ax = axes[0]
     bars = ax.barh(z_df["held_out_agro_zone"].str.replace("_", " "), z_df["log_r2"], color=PALETTE["navy"], edgecolor="black", linewidth=0.6, height=0.55)
-    ax.set_xlim(0, 1.0)
+    ax.set_xlim(0, 1.08)
     ax.set_xlabel("Zero-Shot Spatial Holdout Log-Yield $R^2$")
     ax.set_title("(a) Tamil Nadu Leave-Agro-Climatic-Zone-Out CV")
     for b, v in zip(bars, z_df["log_r2"]):
-        ax.text(v + 0.02, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontweight="bold", fontsize=8.8)
+        ax.text(v + 0.02, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontweight="bold", fontsize=8.6)
 
-    # Panel B: Crop Group Shift (Greedy ML vs Proposed Pareto PCO in Tamil Nadu)
+    # Panel B: Systematic Multi-District / Multi-State Context Outcome Breakdown
     ax2 = axes[1]
-    ctab = (
-        tn_pol_df[tn_pol_df["policy"].isin(["1_Greedy_Point_ML", "3_Proposed_Pareto_PCO"])]
-        .groupby(["policy", "picked_group"])
-        .size()
-        .unstack(fill_value=0)
+    outcome_df = pd.DataFrame(
+        {
+            "Unchanged Crop": [nat_dist["pct_unchanged_crop"], tn_dist["pct_unchanged_crop"]],
+            "Win–Win (Less Water & >= Return)": [nat_dist["pct_win_win_water_and_return"], tn_dist["pct_win_win_water_and_return"]],
+            "Trade-Off (Less Water at Income Cost)": [nat_dist["pct_tradeoff_water_saved_at_income_cost"], tn_dist["pct_tradeoff_water_saved_at_income_cost"]],
+            "Other / Forecast Miss": [nat_dist["pct_other"], tn_dist["pct_other"]],
+        },
+        index=[f"All-India\n({nat_dist['n_total_contexts']} ctx, {nat_dist['n_unique_locations']} states)", f"Tamil Nadu\n({tn_dist['n_total_contexts']} ctx, {tn_dist['n_unique_locations']} dists)"],
     )
-    ctab_pct = ctab.div(ctab.sum(axis=1), axis=0) * 100.0
-    ctab_pct.index = ["Greedy ML\n(Baseline)", "Proposed Pareto\nPCO"]
-    ctab_pct.plot(
+    outcome_df.plot(
         kind="bar",
         stacked=True,
         ax=ax2,
-        color=[PALETTE["crimson"], PALETTE["navy"], PALETTE["emerald"], PALETTE["amber"], PALETTE["teal"]],
+        color=[PALETTE["slate"], PALETTE["emerald"], PALETTE["amber"], PALETTE["crimson"]],
         edgecolor="black",
         linewidth=0.5,
-        width=0.48,
+        width=0.46,
     )
-    ax2.set_ylabel("Share of Top-1 Recommendations (%)")
-    ax2.set_title("(b) Crop Portfolio Shift in Tamil Nadu (2011–2013)")
+    ax2.set_ylabel("Share of Held-Out Contexts (%)")
+    ax2.set_title("(b) Multi-District Policy Outcome Breakdown (PCO vs. Greedy)")
     ax2.tick_params(axis="x", rotation=0)
-    ax2.legend(title="Crop Group", bbox_to_anchor=(1.01, 1.0), loc="upper left", frameon=True)
+    ax2.legend(loc="upper right", bbox_to_anchor=(1.02, 1.0), frameon=True, fontsize=7.6)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig6_tamilnadu_agrozone_spatial_transfer.png", bbox_inches="tight")
@@ -383,8 +416,6 @@ if __name__ == "__main__":
     plot_fig2_complexity_ladder(metrics)
     plot_fig3_ablation_and_importance(metrics)
     plot_fig4_conformal_intervals(metrics)
-    plot_fig5_pareto_optimization(metrics)
-    plot_fig6_tn_spatial_zones(metrics)
-    print("Generated 6 publication-ready 300-DPI figures in figures/:")
-    for p in sorted(FIG_DIR.glob("*.png")):
-        print(f"  - {p.name} ({p.stat().st_size / 1e3:.1f} KB)")
+    plot_fig5_pareto_frontier_and_tradeoffs(metrics)
+    plot_fig6_tn_spatial_and_context_outcomes(metrics)
+    print("Generated 6 peer-review-hardened 300-DPI figures in figures/!")

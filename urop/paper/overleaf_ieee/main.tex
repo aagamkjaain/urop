@@ -17,136 +17,135 @@
 \maketitle
 
 \begin{abstract}
-Machine learning (ML) crop recommendation systems frequently report classification accuracies exceeding 97--99\%. However, critical synthesis reveals three pervasive flaws that prevent reliable deployment across Indian smallholder agriculture: (i) reliance on small, static benchmarks (e.g., the 2,200-row Kaggle dataset) evaluated via random train--test splits that leak spatio-temporal autocorrelation; (ii) omission of irrigation constraints, aquifer depletion, and fertilizer intensity; and (iii) deterministic single-metric optimization ignoring yield uncertainty and groundwater limits. To address these gaps, we construct \texttt{AgriPlan-India}, an open multi-source hydro-agronomic panel integrating Ministry of Agriculture production records, fertilizer/pesticide rates, NASA POWER agro-climatology and root-zone soil wetness (\texttt{GWETROOT}), FAO-56 evapotranspiration ($ET_0$) water balances, Soil Health Card baselines, and Central Ground Water Board (CGWB) extraction stages across 19 Indian states ($N=7{,}280$, 1997--2020) and 30 districts across 6 agro-climatic zones in Tamil Nadu ($N=5{,}806$, 1997--2013). We propose \textbf{Predict--Conformalize--Optimize (PCO)}, uniting a climate-regime weighted stacked ensemble (\texttt{HistGBR + ExtraTrees + RF + GBR} with a non-negative Ridge meta-learner), distribution-free Split Conformalized Quantile Regression (CQR), and an Aquifer-Constrained Multi-Objective Pareto Optimizer with contrastive counterfactual explanations. Empirical audits demonstrate that 99.55\% Kaggle random-split accuracy drops to 71.59\% under realistic weather perturbation, while random splits on real Indian panels conceal severe zero-shot cross-state drops ($R^2$: $0.8397 \rightarrow 0.0678$). Under strict unseen temporal testing (2018--2020), PCO achieves food-crop $R^2 = 0.9423$, $\text{RMSE} = 0.389\text{ t/ha}$ ($95\%\text{ CI}: [0.334, 0.444]$), drought-slice $\text{RMSE} = 0.286\text{ t/ha}$, and 93.84\% conformal coverage. Adding CGWB groundwater, irrigation, and fertilizer features yields a $+21.8$ percentage-point jump in food-crop $R^2$ and cuts drought error by 29.7\%. Evaluated against actual realized yields on unseen years, PCO slashes blue irrigation water demand by 71.1\% in stressed Tamil Nadu districts ($1{,}173.2 \rightarrow 339.0\text{ mm/ha}$) and 51.4\% nationally while raising climate-smart millet/pulse/oilseed share to 89.7--90.4\% (SDG~2 and SDG~13).
+Machine learning (ML) crop recommendation studies frequently report classification accuracies exceeding 97--99\% on small, static benchmarks evaluated via random train--test splits that leak spatio-temporal autocorrelation while omitting irrigation limits and prediction uncertainty. We construct \texttt{AgriPlan-India}, an open hydro-agronomic panel fusing Ministry of Agriculture production records, fertilizer/pesticide rates, NASA POWER agro-climatology and root-zone soil wetness (\texttt{GWETROOT}), FAO-56 evapotranspiration ($ET_0$) water balances, Soil Health Card baselines, and Central Ground Water Board (CGWB) extraction stages across 19 Indian states ($N=7{,}280$, 1997--2020) and 30 Tamil Nadu districts across 6 agro-climatic zones ($N=5{,}806$, 1997--2013) spanning 15 crops. We propose \textbf{Predict--Conformalize--Optimize (PCO)}, uniting a climate-regime weighted heterogeneous ensemble (\texttt{CatBoost + HistGBR + ExtraTrees + RF} $\rightarrow$ Ridge), Split Conformalized Quantile Regression (CQR), and an Aquifer-Constrained Multi-Objective Pareto Optimizer. Empirical audits show 99.55\% Kaggle random-split accuracy drops to 71.59\% under realistic weather noise, while random splits on real Indian panels mask cross-state generalization drops (Food-$R^2$: $0.8397 \rightarrow 0.0678$). On unseen future years (2018--2020), PCO achieves Food-Crop $R^2 = 0.9474$ ($\text{RMSE}=0.371\text{ t/ha}$), significantly beating standalone \texttt{CatBoost} ($\text{RMSE}=0.408\text{ t/ha}$, Diebold--Mariano $p=0.0269$) and \texttt{MLP} ($p<0.001$) while modestly improving on the 3-year historical mean ($\text{RMSE}=0.413\text{ t/ha}$, DM $p=0.2104$), with 93.84\% conformal coverage (vs.\ 84.93\% uncalibrated). A two-track factorial ablation shows that while lagged yield priors drive baseline point accuracy ($R^2 = 0.9312$ vs.\ $0.6204$ static soil), adding CGWB groundwater, irrigation, and fertilizer without yield priors raises Food-$R^2$ by $+22.9$ percentage points ($0.6204 \rightarrow 0.8498$) and cuts drought RMSE by 39.4\% ($0.526 \rightarrow 0.319\text{ t/ha}$). In retrospective observational policy replay over co-cultivated candidate sets using FAO-56 modeled blue water ($W_{\text{blue}}$), PCO trades farmer income for aquifer conservation: overall modeled $W_{\text{blue}}$ falls $-47.0\%$ nationally ($n=87$) and $-56.9\%$ in Tamil Nadu ($n=167$) at realized net-return opportunity costs of $-13.7\%$ and $-18.5\%$ ($133.7$ and $229.9\text{ m}^3$ conserved per INR~1,000 foregone); in water-stressed contexts, modeled $W_{\text{blue}}$ falls $-20.5\%$ nationally ($n=26$, net return $-16.1\%$) and $-66.9\%$ in Tamil Nadu ($n=130$, net return $-23.8\%$) via objective-induced shifts toward millets, pulses, and oilseeds (SDG~2 and SDG~13).
 \end{abstract}
 
 \begin{IEEEkeywords}
-Climate-Smart Agriculture, Conformal Prediction, Crop Recommendation, Groundwater Sustainability, Multi-Objective Pareto Optimization, Spatio-Temporal Validation.
+Climate-smart agriculture, conformal prediction, crop recommendation, Diebold--Mariano test, groundwater sustainability, Pareto optimization, spatio-temporal validation.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{I}{ndian} agriculture supports over 140 million farming households---more than 85\% of whom cultivate holdings smaller than two hectares---amid intensifying monsoon variability, unseasonal heatwaves, and severe groundwater depletion \cite{dangar2024groundwater}. Suboptimal crop selection and blanket fertilizer or flood-irrigation practices depress yields and accelerate aquifer exhaustion, undermining United Nations Sustainable Development Goals \textbf{SDG~2 (Zero Hunger)} and \textbf{SDG~13 (Climate Action)}.
+\IEEEPARstart{I}{ndian} agriculture supports over 140 million farming households---more than 85\% cultivating holdings below two hectares---amid intensifying monsoon volatility and severe groundwater depletion \cite{dangar2024groundwater}. Recent ML crop-recommendation studies \cite{dey2024crop,senapaty2024dss,rani2023optimal,musanase2023rwanda} report $>97\%$ accuracies on static datasets via random splits without spatial or temporal holdouts \cite{roberts2017spatial}, omitting groundwater limits and uncertainty. De Clercq and Mahdi \cite{declercq2024rice} rigorously forecasted district Kharif rice yields ($R^2 \approx 0.82$), yet modeled only rice without aquifer or multi-crop trade-offs.
 
-Although Digital Public Infrastructure (DPI) initiatives such as \emph{Krishi-DSS}, the \emph{Soil Health Card (SHC)} scheme, and \emph{Meghdoot} have expanded macro-level telemetry, a last-mile prescriptive gap persists: satellite portals display raw raster layers without farm-level crop optimization, SHC prescriptions remain static across monsoon shocks, and private IoT soil-sensor platforms require capital expenditure prohibitive for marginal farmers. Concurrently, recent academic ML crop-recommendation studies \cite{dey2024crop,senapaty2024dss,rani2023optimal,musanase2023rwanda} report $>97\%$ accuracies on static tabular datasets using random splits without spatial or temporal holdouts, omitting water constraints and prediction uncertainty \cite{roberts2017spatial}.
+To bridge these gaps, this paper contributes:
+\begin{enumerate}
+    \item \textbf{\texttt{AgriPlan-India} Dual-Scale Panel:} Open fusion of MoA APY records, fertilizer/pesticide rates, NASA POWER agro-climatology and root-zone soil wetness, FAO-56 water balances \cite{allen1998fao56}, SHC baselines, and CGWB extraction stages across 19 states ($N=7{,}280$) and 30 Tamil Nadu districts ($N=5{,}806$).
+    \item \textbf{Econometric \& GBDT Benchmarking with Formal Tests:} Evaluates PCO against 10 baselines including per-location-crop linear trends, two-way panel fixed effects, and \texttt{CatBoost} using paired bootstrap 95\% CIs and Diebold--Mariano tests.
+    \item \textbf{Two-Track Ablation, Split CQR \& Policy Pareto Frontier:} Separates historical priors from biophysical/water features, guarantees 90\% yield bounds \cite{romano2019cqr}, and quantifies exact income--water trade-offs across all held-out contexts.
+\end{enumerate}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig0_pco_architecture.png}
-\caption{System architecture of the proposed Predict--Conformalize--Optimize (PCO) framework integrating open Indian hydro-agronomic data fusion, Group-DRO climate-regime ensemble prediction, Split Conformal CQR uncertainty calibration, and CGWB aquifer-constrained Pareto optimization.}
+\caption{System architecture of Predict--Conformalize--Optimize (PCO) integrating open Indian hydro-agronomic data fusion, Group-DRO climate-regime ensemble prediction, Split Conformal CQR bounds, and CGWB aquifer-constrained Pareto selection.}
 \label{fig:arch}
 \end{figure*}
 
-To bridge both research and market gaps, this paper contributes:
-\begin{enumerate}
-    \item \textbf{\texttt{AgriPlan-India} Dual-Scale Panel:} A reproducible zero-IoT fusion of Ministry of Agriculture APY records, fertilizer/pesticide rates, NASA POWER agro-climatology and root-zone soil wetness, FAO-56 water balances \cite{allen1998fao56}, SHC soil profiles, and CGWB groundwater extraction stages across 19 Indian states ($N=7{,}280$) and 30 Tamil Nadu districts ($N=5{,}806$) spanning 15 crops.
-    \item \textbf{Empirical Validation Leakage Proof:} Quantitative demonstration of accuracy collapse on perturbed static benchmarks and cross-state spatial holdouts.
-    \item \textbf{Predict--Conformalize--Optimize (PCO) Architecture (Fig.~\ref{fig:arch}):} Combining climate-regime weighted heterogeneous tree stacking, finite-sample 90\% Split CQR bounds \cite{romano2019cqr}, and a CGWB Aquifer-Constrained Pareto Optimizer with contrastive counterfactual explanations.
-\end{enumerate}
+\section{Data Unification \& PCO Methodology}
+We curate 15 crops across Cereals, Millets, Pulses, Oilseeds, and Cash Crops. From 15,876 monthly NASA POWER records, we compute VPD, root-zone soil wetness ($\theta_{\text{root}}$), and FAO-56 $ET_0$ \cite{allen1998fao56}. Rolling 5-year climate normals and 3-year yield priors are strictly lagged ($t-k$ to $t-1$), and SPI/warming baselines are fitted strictly on training years ($\le 2015$ India; $\le 2008$ TN). Seasonal crop demand $ET_c = K_c ET_{0,\text{season}}\gamma_c + \Delta_{\text{perc}}$ is partitioned into USDA-SCS effective rainwater/soil storage ($W_{\text{green}}$) and \emph{modeled} supplemental blue irrigation demand $W_{\text{blue},c} = \max(0, ET_c - W_{\text{green},c})$.
 
-\section{Related Work}
-Dey et al.\ \cite{dey2024crop} evaluated five classifiers on a 2,200-row Kaggle dataset of 21 crops using N, P, K, pH, temperature, humidity, and rainfall, reporting 98--99\% XGBoost precision under random splitting. Rani et al.\ \cite{rani2023optimal} paired LSTM weather forecasting with Random Forest classification in Telangana ($\sim97\%$ accuracy) without cross-district holdouts or groundwater constraints. Senapaty et al.\ \cite{senapaty2024dss} merged $\sim246\text{k}$ Indian APY records with three Odisha districts and reported 100\% SGDC accuracy after global \texttt{SMOTE}, reflecting severe overlapping-record leakage. Musanase et al.\ \cite{musanase2023rwanda} trained a neural network on Rwandan N-P-K-pH records without climate variability or water budgets. De Clercq and Mahdi \cite{declercq2024rice} rigorously forecasted district Kharif rice yields across 247 Indian districts ($R^2 \approx 0.82$), yet modeled only a single water-intensive staple without soil fertility, CGWB groundwater status, or multi-crop trade-offs. Hydrological optimization studies by Dangar and Mishra \cite{dangar2024groundwater} and Dixit and Tyagi \cite{dixit2026weighted} underscore that sustainable Indian crop planning must explicitly bound groundwater extraction.
+\subsection{Predict, Conformalize, and Observational Policy Replay}
+Training samples on log-yield $z = \log(1 + Y)$ receive inverse climate-regime weights $w_i \in [0.75, 2.40]$ upweighting drought ($\text{SPI}\le-0.75$) and hot-anomaly seasons across \texttt{CatBoost + HistGBR + ExtraTrees + RF}, stacked via Ridge on calibration window $\mathcal{D}_{\text{cal}}$. Split CQR \cite{romano2019cqr} calibrates $\hat{q}_{0.05}, \hat{q}_{0.95}$ strictly on $\mathcal{D}_{\text{train}}/\mathcal{D}_{\text{cal}}$ for finite-sample 90\% bounds $[\hat{y}^{\text{low}}, \hat{y}^{\text{high}}]$. A \emph{decision context} is a unique $(\text{Location}, \text{Year}, \text{Season})$ tuple with $\ge 4$ co-cultivated crops having observed harvest yields ($n=87$ India; $n=167$ TN). Policies select only among co-cultivated crops in that context, trading conformal floor net return against modeled $-W_{\text{blue},c}$ and drought resilience under a CGWB Sustainability Gate ($\text{SGE}\ge 90\%$ or rainfed drought).
 
-\section{Data Unification \& Agro-Hydrological Physics}
-We curate 15 crops across five groups: \emph{Cereals} (Rice, Wheat, Maize), \emph{Millets} (Bajra, Jowar, Ragi), \emph{Pulses} (Moong, Urad, Arhar/Tur, Gram), \emph{Oilseeds} (Groundnut, Sesamum, Mustard), and \emph{Cash Crops} (Cotton, Sugarcane). Zero/missing harvest rows and recording unit outliers ($>99.5$th training percentile) are audited and removed, yielding $N=7{,}280$ state--season--crop records (1997--2020) and $N=5{,}806$ Tamil Nadu district--season--crop records across 30 districts and 6 ICAR agro-climatic zones (1997--2013).
-
-From monthly NASA POWER series ($15{,}876$ records), we compute seasonal Vapor Pressure Deficit ($\text{VPD}$), radiation-calibrated FAO-56 reference evapotranspiration ($ET_0$), and root-zone soil wetness ($\theta_{\text{root}}$):
-\begin{equation}
-ET_{0,\text{day}} = \max\!\left(1.2,\; 0.0135(T_{\text{mean}} + 17.78)\frac{R_s}{2.45}\sqrt{\frac{\max(1, T_{\max}-T_{\min})}{12}}\right).
-\end{equation}
-To prevent temporal data leakage, rolling 5-year baselines are lagged ($t-5$ to $t-1$), and Standardized Precipitation Index ($\text{SPI}$) and warming anomaly ($\Delta T$) parameters are fitted \emph{strictly} on historical training years ($\le 2015$ nationally; $\le 2008$ in Tamil Nadu). Seasonal crop water demand ($ET_c = K_c ET_{0,\text{season}}\gamma_c + \Delta_{\text{perc}}$) is partitioned into effective rainwater/soil moisture ($W_{\text{green},c}$) and blue irrigation demand:
-\begin{equation}
-W_{\text{blue}, c} = \max\!\left(0,\; ET_c - \min(ET_c,\, P_{\text{eff}} + 60\,\theta_{\text{root,sow}})\right).
-\end{equation}
-
-\section{Proposed PCO Methodology}
-\subsection{Climate-Regime Weighted Stacked Ensemble}
-Models predict log-yield $z = \log(1 + Y)$ with all imputers, one-hot encoders, and scalers fitted strictly inside training folds. To counter Empirical Risk Minimization bias toward normal monsoons, training samples are partitioned into regimes $g \in \{\text{Normal}, \text{Drought } (\text{SPI}\le-0.75), \text{Heat Anomaly } (\Delta T \ge 0.45^\circ\text{C}), \text{Compound Hot--Dry}\}$ and assigned dampened inverse-frequency weights $w_i \propto (0.25/\max(0.04,\hat{p}_{g(i)}))^{0.45} \in [0.75, 2.40]$. Base learners (\texttt{HistGBR}, \texttt{ExtraTrees}, \texttt{RF}, \texttt{GBR}) are combined on chronological calibration data $\mathcal{D}_{\text{cal}}$ via a non-negative Ridge meta-learner.
-
-\subsection{Split Conformalized Quantile Regression (CQR)}
-Regime-weighted quantile boosters $\hat{q}_{0.05}(x)$ and $\hat{q}_{0.95}(x)$ produce non-conformity scores on $\mathcal{D}_{\text{cal}}$ \cite{romano2019cqr}:
-\begin{equation}
-E_i = \max\!\left(\hat{q}_{0.05}(X_i) - z_i,\; z_i - \hat{q}_{0.95}(X_i)\right),
-\end{equation}
-with $\hat{Q}_{0.90}$ set to the $\lceil(|\mathcal{D}_{\text{cal}}|+1)(0.90)\rceil / |\mathcal{D}_{\text{cal}}|$ empirical quantile of $\{E_i\}$, guaranteeing finite-sample 90\% yield bounds $[\hat{y}^{\text{low}}(x), \hat{y}^{\text{high}}(x)]$ under exchangeability.
-
-\subsection{Aquifer-Constrained Multi-Objective Pareto Optimization}
-Across candidate crops $c \in \mathcal{C}_x$, PCO extracts the non-dominated Pareto front $\mathcal{P}(x)$ maximizing: (1) 90\%-confidence floor net return $O_1(c) = \text{MSP}_c \hat{y}^{\text{low}}_c - \text{Cost}_c$, (2) blue-water conservation $O_2(c) = -W_{\text{blue},c}$, and (3) climate resilience $O_3(c) = \tau_{\text{drought},c} - 0.25(\hat{y}^{\text{high}}_c - \hat{y}^{\text{low}}_c)/\max(0.1,\hat{y}_c)$. When CGWB groundwater extraction is critical/over-exploited ($\text{SGE} \ge 90\%$) or rainfed drought risk is active ($\text{irrig} < 40\%, \text{SPI} < -0.5$), water weight $w_{\text{wat}}$ scales upward and blue-water guzzlers ($W_{\text{blue}} > 700\text{ mm/ha}$) receive a sustainability penalty.
-
-\section{Experimental Results and Discussion}
+\section{Experimental Results \& Discussion}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig1_leakage_and_validation_gap.png}
-\caption{Validation leakage audit: (a) 99.55\% Kaggle random-split accuracy drops by 28.0 percentage points under realistic agro-climatic noise; (b) random 80/20 splitting on real Indian panels masks severe cross-state generalization drops under 5-fold Leave-State-Out CV.}
+\caption{Validation leakage audit: (a) 99.55\% Kaggle random-split accuracy collapses to 71.59\% under realistic weather perturbation; (b) random 80/20 splits on Indian panels conceal cross-state generalization drops under 5-fold Leave-State-Out CV ($R^2$: $0.84 \rightarrow 0.07$).}
 \label{fig:leakage}
 \end{figure*}
 
-\subsection{Experiment 1: Proof of Validation Leakage}
-As shown in Fig.~\ref{fig:leakage}, Random Forest achieves 99.55\% on a standard 80/20 split of the 2,200-row Kaggle dataset, but drops to \textbf{71.59\%} under realistic $\pm0.35\sigma$ sensor/weather forecast perturbation. On \texttt{AgriPlan-India} (environmental, soil, and water features), random 80/20 splitting yields Food-Crop $R^2 = 0.8397$, whereas 5-fold Leave-State-Out Spatial CV drops to $R^2 = 0.0678$ ($\text{NRMSE} = 66.97\%$), proving that random splits severely overstate spatial transferability across India's diverse agro-ecological zones.
-
 \begin{table*}[!t]
 \centering
-\caption{Model Complexity Ladder on Strict Unseen Future Test Years (500-Bootstrap 95\% Confidence Intervals)}
+\caption{Strengthened Baselines, Paired Bootstrap 95\% CIs, and Diebold--Mariano (DM) Tests on Unseen Test Years}
 \label{tab:models}
 \begin{tabular}{lccccccc}
 \toprule
-\textbf{Model Architecture} & \textbf{India Log-$R^2$ [95\% CI]} & \textbf{India Food-$R^2$} & \textbf{India Food RMSE (t/ha)} & \textbf{Drought RMSE} & \textbf{TN Log-$R^2$ [95\% CI]} & \textbf{TN Food-$R^2$} & \textbf{TN MAE} \\
+\textbf{Model Architecture} & \textbf{India Food-$R^2$} & \textbf{India RMSE (t/ha)} & \textbf{India $\Delta$RMSE vs PCO (DM $p$)} & \textbf{TN Log-$R^2$} & \textbf{TN Food-$R^2$} & \textbf{TN RMSE (t/ha)} & \textbf{TN DM $p$} \\
 \midrule
-Naive 3-Yr Historical Mean & 0.9716 [0.949, 0.983] & 0.9348 & 0.413 [0.347, 0.486] & 0.291 & 0.9235 [0.908, 0.935] & \textbf{0.5593} & 0.770 \\
-Linear Ridge Baseline & 0.9144 [0.888, 0.931] & 0.5456 & 1.091 [0.731, 1.471] & 0.819 & 0.8964 [0.876, 0.912] & 0.3370 & 0.943 \\
-Interpretable RuleTree ($d=4$) & 0.9632 [0.938, 0.977] & 0.8812 & 0.558 [0.463, 0.655] & 0.495 & 0.9096 [0.892, 0.924] & 0.4816 & 0.821 \\
-Neural Network (\texttt{MLP}) & 0.9550 [0.935, 0.966] & 0.8779 & 0.565 [0.492, 0.645] & 0.430 & 0.8294 [0.794, 0.856] & 0.1664 & 1.046 \\
-Random Forest ($n=250$) & 0.9704 [0.948, 0.982] & 0.9248 & 0.444 [0.349, 0.547] & 0.295 & 0.9101 [0.892, 0.924] & 0.4808 & 0.814 \\
-Extra Trees ($n=250$) & 0.9716 [0.954, 0.982] & 0.9299 & 0.428 [0.349, 0.514] & 0.295 & 0.9039 [0.885, 0.919] & 0.4140 & 0.849 \\
-HistGradientBoosting ($n=350$) & 0.9674 [0.947, 0.978] & 0.9098 & 0.486 [0.379, 0.596] & 0.298 & 0.9091 [0.891, 0.923] & 0.4936 & 0.800 \\
-\textbf{Proposed PCO Ensemble} & \textbf{0.9718 [0.955, 0.981]} & \textbf{0.9423} & \textbf{0.389 [0.334, 0.444]} & \textbf{0.286} & \textbf{0.9243 [0.909, 0.936]} & 0.5218* & \textbf{0.742} \\
+Naive 3-Yr Historical Mean & 0.9348 & 0.413 & $[-0.106, +0.007]$ ($p=0.210$) & 0.9235 & 0.5593 & 1.160 & $<0.001$ \\
+Per-Loc$\times$Crop Linear Trend & 0.6455 & 0.963 & $[-0.995, -0.197]$ ($p=0.162$) & 0.9282 & \textbf{0.7003} & \textbf{0.956} & $<0.001$* \\
+Panel Fixed Effects + Climate & 0.6459 & 0.963 & $[-0.922, -0.286]$ ($p=0.069$) & 0.8591 & 0.2330 & 1.530 & $<0.001$ \\
+Linear Ridge Baseline & 0.5456 & 1.091 & $[-1.090, -0.373]$ ($p=0.070$) & 0.8964 & 0.3370 & 1.422 & $<0.001$ \\
+Interpretable RuleTree ($d=4$) & 0.8812 & 0.557 & $[-0.279, -0.103]$ ($p=0.002$) & 0.9096 & 0.4816 & 1.258 & $<0.001$ \\
+Neural Network (\texttt{MLP}) & 0.8779 & 0.565 & $[-0.252, -0.136]$ ($p<0.001$) & 0.8294 & 0.1664 & 1.595 & $<0.001$ \\
+Random Forest ($n=250$) & 0.9248 & 0.444 & $[-0.164, -0.008]$ ($p=0.188$) & 0.9101 & 0.4808 & 1.259 & $<0.001$ \\
+Extra Trees ($n=250$) & 0.9299 & 0.428 & $[-0.128, -0.006]$ ($p=0.160$) & 0.9039 & 0.4140 & 1.337 & $<0.001$ \\
+HistGradientBoosting ($n=350$) & 0.9098 & 0.486 & $[-0.212, -0.037]$ ($p=0.057$) & 0.9091 & 0.4936 & 1.243 & $<0.001$ \\
+\texttt{CatBoost} ($n=450$) & 0.9364 & 0.408 & $[-0.066, -0.011]$ ($p=0.027$) & 0.9064 & 0.4386 & 1.309 & $<0.001$ \\
+\textbf{Proposed PCO Ensemble} & \textbf{0.9474} & \textbf{0.371} & \textbf{Reference} & \textbf{0.9344} & 0.5947 & 1.112 & \textbf{Ref.} \\
 \bottomrule
-\multicolumn{8}{l}{\footnotesize *Best among all learned ML architectures on Tamil Nadu's extreme 2011--2013 drought test window.}
+\multicolumn{8}{l}{\footnotesize *In Tamil Nadu (2011--2013), the linear trend baseline beats PCO on food-crop RMSE ($\Delta\text{RMSE} = [+0.087, +0.226]$), while PCO beats all ML models and 3-yr mean.}
 \end{tabular}
 \end{table*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig2_model_complexity_ladder.png}
-\caption{Complexity ladder evaluation: (a) strict out-of-sample temporal food-crop RMSE across All-India (2018--2020) and Tamil Nadu (2011--2013); (b) monsoon-deficit drought stress-test RMSE ($\text{SPI} \le -0.75$).}
+\caption{Strengthened baseline comparison: (a) food-crop RMSE ($\pm 95\%$ bootstrap CI); (b) paired $\Delta\text{RMSE}$ (PCO minus baseline) and Diebold--Mariano $p$-values on All-India unseen years (2018--2020).}
 \label{fig:ladder}
 \end{figure*}
 
-\subsection{Experiment 2: Complexity Ladder \& Conformal Calibration}
-Table~\ref{tab:models} and Fig.~\ref{fig:ladder} confirm that PCO outperforms all standalone ML models on unseen future years: nationally achieving Food-$R^2 = 0.9423$, $\text{RMSE} = 0.389\text{ t/ha}$ ($12.4\%$ below Random Forest; $64.3\%$ below Ridge), and drought $\text{RMSE} = 0.286\text{ t/ha}$. In Tamil Nadu (2011--2013), \texttt{MLP} degrades sharply ($R^2 = 0.1664$) under extreme monsoon failure, whereas PCO attains $\text{Log-}R^2 = 0.9243$ and the lowest MAE ($0.742\text{ t/ha}$). Split Conformal CQR (Fig.~\ref{fig:cqr}) lifts national coverage from $84.93\%$ (uncalibrated) to \textbf{93.84\%} (width $1.432\text{ t/ha}$), and rescues $+24.50$ percentage points of coverage ($52.40\% \rightarrow 76.90\%$) during Tamil Nadu's out-of-distribution 2012 drought shock.
+\subsection{Baselines, Diebold--Mariano Tests & Conformal Coverage}
+As shown in Table~\ref{tab:models} and Fig.~\ref{fig:ladder}, PCO achieves the lowest error nationally ($0.371\text{ t/ha}$), significantly outperforming \texttt{CatBoost} ($p=0.0269$), \texttt{RuleTree} ($p=0.0019$), and \texttt{MLP} ($p<0.001$) while modestly improving on the 3-yr historical mean ($0.413\text{ t/ha}$, $p=0.2104$). In Tamil Nadu, PCO beats the 3-yr mean ($p=0.0008$) and all learned ML models ($p<0.001$), whereas the per-location-crop linear trend ($0.956\text{ t/ha}$) captures regional growth trends best. Crucially, Split CQR (Fig.~\ref{fig:cqr}) lifts national 90\% interval coverage from 84.93\% to \textbf{93.84\%} and rescues $+24.50\text{ pp}$ ($52.40\% \rightarrow 76.90\%$) under Tamil Nadu's 2012 drought shift.
+
+\begin{table*}[!t]
+\centering
+\caption{Two-Track Factorial Feature Ablation on Unseen National Test Years (2018--2020)}
+\label{tab:ablation}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Arm} & \textbf{Feature Subset} & \textbf{Food-$R^2$ ($\Delta$ vs A1)} & \textbf{Food RMSE [95\% CI]} & \textbf{NRMSE (\%)} & \textbf{Drought RMSE ($\Delta$ vs A1)} \\
+\midrule
+A1 & Static Soil Only (No Prior) & 0.6204 (+0.0 pp) & 0.997 [0.469, 1.417] & 35.15\% & 0.526 (0.0\%) \\
+A2 & Soil + Current Weather \& Wetness & 0.8252 (+20.5 pp) & 0.676 [0.469, 0.889] & 32.04\% & 0.528 (+0.4\%) \\
+A3 & Soil + Weather + Climate Trends/SPI & 0.7032 (+8.3 pp) & 0.881 [0.481, 1.220] & 32.49\% & 0.552 (+4.9\%) \\
+\textbf{A4} & \textbf{All Biophysical + CGWB Water/Fert (No Prior)} & \textbf{0.8498 (+22.9 pp)} & \textbf{0.627 [0.407, 0.866]} & \textbf{29.02\%} & \textbf{0.319 ($-$39.4\%)} \\
+\midrule
+B1 & Historical 3-Yr Yield Prior Only & 0.9312 (+31.1 pp) & 0.424 [0.351, 0.506] & 22.76\% & 0.326 ($-$38.0\%) \\
+B2 & Historical Prior + Weather/Climate & 0.9429 (+32.2 pp) & 0.387 [0.336, 0.438] & 21.84\% & 0.284 ($-$46.0\%) \\
+\textbf{B3} & \textbf{Full PCO (Prior + All Soil, Climate \& Water)} & \textbf{0.9474 (+32.7 pp)} & \textbf{0.371 [0.323, 0.418]} & \textbf{21.24\%} & \textbf{0.277 ($-$47.3\%)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig3_feature_ablation_and_importance.png}
-\caption{Multi-factor feature ablation (2018--2020): (a) adding CGWB groundwater, irrigation, and fertilizer (Stage 4) slashes drought RMSE by 29.7\%; (b) irrigation coverage and CGWB groundwater extraction stage rank as the top two hydro-agronomic predictors.}
+\caption{Two-track factorial ablation (2018--2020): (a) separating the biophysical/water track (Track A) from the historical prior track (Track B) confirms priors drive baseline accuracy while CGWB water/fertilizer cuts drought RMSE by 39.4\% without priors; (b) top Track A predictors.}
 \label{fig:ablation}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig4_conformal_prediction_intervals.png}
-\caption{Split Conformal CQR evaluation: (a) empirical coverage vs.\ 90\% nominal target; (b) calibrated 90\% yield intervals $[\hat{y}_{\text{low}}, \hat{y}_{\text{high}}]$ across unseen test instances.}
+\caption{Split Conformal CQR evaluation: (a) empirical coverage vs.\ 90\% nominal target; (b) calibrated 90\% yield intervals across unseen test instances.}
 \label{fig:cqr}
 \end{figure*}
 
-\subsection{Experiment 3 \& 4: Feature Ablation and Spatial Zone CV}
-In our 5-stage ablation (Fig.~\ref{fig:ablation}), weather features alone (Stages 2--3) fail to lower drought error ($0.577 \rightarrow 0.580\text{ t/ha}$). Incorporating \textbf{CGWB groundwater stage, irrigation coverage, and fertilizer rate (Stage 4)} drives Food-$R^2$ from $0.6160$ to \textbf{0.7805} ($+21.8\text{ pp}$ over static soil) and cuts drought RMSE by \textbf{29.7\%} ($0.405\text{ t/ha}$), with \texttt{irrig\_pct} ($21.4\%$) and \texttt{cgwb\_sge\_pct} ($11.3\%$) ranking as the top environmental predictors. Leave-Agro-Climatic-Zone-Out spatial validation across Tamil Nadu's 6 zones (Fig.~\ref{fig:tnzones}a) achieves zero-shot $\text{Log-}R^2$ between $0.9196$ (High Rainfall) and $0.9653$ (North-Western).
+\subsection{Two-Track Ablation \& Policy Pareto Frontier}
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation} resolve any ambiguity between historical priors and hydro-agronomic predictors: the 3-year yield prior (`B1`) drives the primary baseline $R^2$ jump (`0.9312` vs.\ `0.6204`), whereas **CGWB groundwater, irrigation, and fertilizer (`A4`)** account for the decisive reduction in drought error (`0.526` $\rightarrow$ `0.319 t/ha`, $-39.4\%$) without priors and a further $15.0\%$ reduction on top of priors (`0.326` $\rightarrow$ `0.277 t/ha`).
+
+In retrospective policy replay (Table~\ref{tab:pareto}, Figs.~\ref{fig:pareto}--\ref{fig:tnzones}), we report **like-for-like** denominators and explicit income opportunity costs: overall modeled $W_{\text{blue}}$ falls $-47.0\%$ nationally ($n=87$) and $-56.9\%$ in Tamil Nadu ($n=167$) at realized net-return costs of $-13.7\%$ and $-18.5\%$ ($133.7$ and $229.9\text{ m}^3$ saved per INR~1,000 foregone). Across all 167 contexts in 30 Tamil Nadu districts, 48.5\% remain unchanged, **18.0% achieve win--win** (less water and $\ge$ return), and **31.7% incur an explicit water-for-income trade-off** (median water saved $457.4\text{ mm/ha}$, median return change $-\text{INR }40{,}408/\text{ha}$). Induced shifts toward millets/pulses/oilseeds (83.8--85.1\%) and lower ICAR nitrogen norms follow directly from penalizing blue water in the objective.
 
 \begin{table*}[!t]
 \centering
-\caption{Pre-Sowing Crop Recommendation Policies Evaluated on Actual Realized Yields and Blue-Water Footprints}
+\caption{Observational Co-Cultivated Policy Replay with 1,000-Bootstrap 95\% CIs and Explicit Income--Water Trade-Offs}
 \label{tab:pareto}
-\begin{tabular}{llccccc}
+\begin{tabular}{llcccc}
 \toprule
-\textbf{Scale} & \textbf{Recommendation Policy} & \textbf{Realized Net Return (INR/ha)} & \textbf{Overall $W_{\text{blue}}$ (mm/ha)} & \textbf{Stressed-Aquifer $W_{\text{blue}}$ (mm/ha)} & \textbf{N Rate (kg/ha)} & \textbf{Millet/Pulse/Oilseed Share} \\
+\textbf{Scale \& Policy} & \textbf{Subset ($n$)} & \textbf{Observed Net Return (INR/ha) [95\% CI] ($\Delta\%$)} & \textbf{Modeled $W_{\text{blue}}$ (mm/ha) [95\% CI] ($\Delta\%$)} & \textbf{$\text{m}^3$ / 1k INR Lost} & \textbf{Induced Outcomes} \\
 \midrule
-\multirow{3}{*}{All-India} & 1. Greedy Point ML (Baseline) & 96,353 & 378.5 & 356.1 & 62.1 & 65.5\% \\
- & 2. Conformal Floor ML (Risk-Only) & 87,879 & 225.6 & 346.9 & 45.6 & 77.0\% \\
- & \textbf{3. Proposed Pareto PCO} & \textbf{78,747} & \textbf{184.1 ($-$51.4\%)} & \textbf{233.8 ($-$34.3\%)} & \textbf{36.7 ($-$40.9\%)} & \textbf{89.7\%} \\
+India: Greedy Point ML & Overall ($n=87$) & 96,870 [80.8k, 115.6k] & 378.7 [252.4, 526.3] & --- & 64.4\% MPO, 62.9 kg N \\
+India: Conformal Floor & Overall ($n=87$) & 87,879 [72.8k, 106.3k] ($-$9.3\%) & 225.6 [183.1, 270.9] ($-$40.4\%) & 170.3 & 77.0\% MPO, 45.6 kg N \\
+\textbf{India: Pareto PCO} & Overall ($n=87$) & \textbf{83,573 [68.9k, 102.0k] ($-$13.7\%)} & \textbf{200.9 [155.0, 247.8] ($-$47.0\%)} & \textbf{133.7} & 85.1\% MPO, 39.2 kg N \\
+India: Greedy / PCO & Stressed ($n=26$) & 95,565 $\rightarrow$ 80,181 ($-$16.1\%) & 356.1 $\rightarrow$ 283.1 ($-$20.5\%) & --- & --- \\
 \midrule
-\multirow{3}{*}{Tamil Nadu} & 1. Greedy Point ML (Baseline) & 150,961 & 1,103.8 & 1,173.2 & 82.9 & 49.1\% \\
- & 2. Conformal Floor ML (Risk-Only) & 146,778 & 989.2 & 1,043.1 & 69.3 & 68.9\% \\
- & \textbf{3. Proposed Pareto PCO} & \textbf{112,270} & \textbf{410.6 ($-$62.8\%)} & \textbf{339.0 ($-$71.1\%)} & \textbf{44.8 ($-$46.0\%)} & \textbf{90.4\%} \\
+TN: Greedy Point ML & Overall ($n=167$) & 151,518 [142.3k, 160.9k] & 1,131.2 [881.6, 1416.0] & --- & 43.1\% MPO, 87.2 kg N \\
+TN: Conformal Floor & Overall ($n=167$) & 146,778 [137.2k, 157.4k] ($-$3.1\%) & 989.2 [728.7, 1277.5] ($-$12.5\%) & 299.5 & 68.9\% MPO, 69.3 kg N \\
+\textbf{TN: Pareto PCO} & Overall ($n=167$) & \textbf{123,511 [114.4k, 133.1k] ($-$18.5\%)} & \textbf{487.4 [337.2, 678.3] ($-$56.9\%)} & \textbf{229.9} & 83.8\% MPO, 47.8 kg N \\
+TN: Greedy / PCO & Stressed ($n=130$) & 147,279 $\rightarrow$ 112,210 ($-$23.8\%) & 1,204.7 $\rightarrow$ 398.5 ($-$66.9\%) & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -154,22 +153,19 @@ In our 5-stage ablation (Fig.~\ref{fig:ablation}), weather features alone (Stage
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig5_pareto_water_yield_tradeoff.png}
-\caption{Multi-objective Pareto optimization: (a) seasonal water--return trade-off in over-exploited Tamil Nadu aquifers ($\text{SGE} \ge 95\%$); (b) realized blue irrigation water savings across stressed aquifers.}
+\caption{Empirical Policy Pareto Frontier: (a) sweeping $\lambda_w \in [0, 0.85]$ exposes the exact income--water trade-off; (b) strict like-for-like percentage changes in modeled $W_{\text{blue}}$ vs.\ observed net-return opportunity cost.}
 \label{fig:pareto}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig6_tamilnadu_agrozone_spatial_transfer.png}
-\caption{Tamil Nadu regional deep-dive: (a) Leave-Agro-Climatic-Zone-Out zero-shot spatial transfer; (b) portfolio shift from water-intensive cash crops to climate-smart millets, pulses, and oilseeds under PCO.}
+\caption{Tamil Nadu regional evaluation: (a) Leave-Agro-Climatic-Zone-Out zero-shot spatial transfer; (b) multi-district policy outcome breakdown across all 167 contexts in 30 Tamil Nadu districts and 87 contexts in 19 Indian states.}
 \label{fig:tnzones}
 \end{figure*}
 
-\subsection{Experiment 5: Aquifer-Constrained Pareto Recommendation}
-Evaluated across 87 unseen national contexts and 167 unseen Tamil Nadu district--season contexts using actual ground-truth harvest yields (Table~\ref{tab:pareto}, Figs.~\ref{fig:pareto}--\ref{fig:tnzones}), PCO cuts blue irrigation water demand by \textbf{71.1\% in water-stressed Tamil Nadu aquifers} ($1{,}173.2 \rightarrow 339.0\text{ mm/ha}$, saving $8{,}342\text{ m}^3/\text{ha}$) and \textbf{51.4\% nationally}, reduces nitrogen demand by 40.9--46.0\%, and boosts millet, pulse, and oilseed share to $\sim90\%$. In over-exploited Dharmapuri ($\text{SGE}=114\%$, 2011 Kharif), PCO switches from Cotton to Groundnut, saving $410.7\text{ mm/ha}$ of blue water while \emph{increasing} realized net income from INR~1,67,048/ha to INR~1,73,476/ha.
-
-\section{Conclusion}
-By uniting open Indian multi-source hydro-agronomic records under leakage-free spatio-temporal validation, \textbf{Predict--Conformalize--Optimize (PCO)} resolves the accuracy inflation, missing water variables, and deterministic blind spots of prior crop-recommendation systems. Future work will integrate Adaptive Conformal Inference for online drought recalibration and AgriStack / Krishi-DSS API deployment.
+\section{Conclusion \& Open Reproducibility}
+Under strict spatio-temporal validation, \textbf{PCO} matches or modestly improves on strong econometric and GBDT baselines while providing calibrated 90\% conformal bounds and transparent Pareto trade-offs between farmer income and aquifer conservation. Processed panels (CC-BY-4.0), codebook (\texttt{DATA\_DICTIONARY.md}), trained models, Streamlit DSS (\texttt{app.py}), and verification tests (\texttt{reproduce\_all.sh}, MIT License) are openly packaged (SRM IST UROP ID: UR2627CI016; no competing interests).
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

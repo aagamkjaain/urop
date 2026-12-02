@@ -1,0 +1,5 @@
+- AgriPlan-India fuses crop, NASA climate, soil wetness & CGWB water data. (72 chars)
+- 99.5% Kaggle crop accuracy drops to 71.6% under realistic climate noise. (72 chars)
+- PCO matches or improves on GBDT/trend baselines with 93.8% CQR coverage. (72 chars)
+- CGWB water & fertilizer cut drought RMSE by 39.4% without yield priors. (71 chars)
+- Pareto policy trades -18.5% TN income for -56.9% modeled blue water. (68 chars)

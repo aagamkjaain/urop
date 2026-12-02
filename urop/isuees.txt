@@ -1,0 +1,51 @@
+A. Contradictions and stale content (fix first)
+Fig. 1's banner uses old numbers. It says "−51% India / −63% TN overall; −34% / −71% stressed". Table III says −47.0 / −56.9 overall and −20.5 / −66.9 stressed. Fig. 1 also still lists "GBR" in the stack (the text says CatBoost). It still shows "Group-DRO Regime Weights", "Causal Climate Normals", "Counterfactual Advisory", and "Finite-Sample" bounds.
+The "Conformal Floor" rows look stale. Their values are identical to the previous version (87,879 / 225.6 / 45.6 kg N / 77.0%, and 146,778 / 989.2 / 69.3 / 68.9%). The Greedy and PCO rows did change, and the stack now includes CatBoost, so these should have changed too. Please verify they were re-run with the current model.
+The NRMSE column in Table II doesn't scale with RMSE. The implied normalizer (RMSE ÷ NRMSE) is about 2.84 for A1 but 1.75 for B3. RMSE falls 63% between those arms, but NRMSE falls only 40%. Define NRMSE and use one normalizer, or drop it.
+Bootstrap CIs and DM p-values disagree in Table I. For per-loc trend, panel FE, Ridge, RF, ET, HistGBR and CatBoost, the ΔRMSE CI excludes 0, yet p = 0.162, 0.069, 0.070, 0.188, 0.160, 0.057 and 0.027. This points to iid bootstrap CIs being too narrow, since errors are clustered by year and location. Use a year/state-block bootstrap.
+The abstract omits the biggest negative result. In Tamil Nadu, the per-location linear trend (0.956 t/ha) has about 14% lower RMSE than PCO (1.112) and a much higher Food-R² (0.70 vs 0.59). The conclusion's "matches or modestly improves on strong baselines" is therefore false for TN. State this in the abstract and conclusion.
+Two other suspicious values. Per-Loc×Crop Trend and Panel FE have identical India RMSE (0.963) and near-identical R². Table II's A1 and A2 CIs share the same lower bound (0.469). Confirm neither is a copy error.
+B. Statistical claims
+"Significantly beating CatBoost (p = 0.027)" doesn't hold up. It is one of 10 unadjusted comparisons, and under Holm correction the threshold for that rank is about 0.006. CatBoost is also a component of PCO. Only MLP and RuleTree survive correction. The abstract should say "significantly beat the MLP and rule tree; not distinguishable from the 3-year mean, RF, ET, HistGBR or CatBoost".
+TN significance looks inflated. A 4% RMSE gain over the 3-yr mean gives p < 0.001 in TN, while a 10% gain nationally gives p = 0.21. That pattern suggests the TN DM test treats rows from 30 districts in 3 drought years as independent. Use a HAC or year-block DM, and report the n behind each test.
+The ablation claims are mis-attributed.
+"+22.9 pp from CGWB, irrigation, fertilizer" compares A1 (static soil) to A4, which also adds weather and climate. The water/fertilizer increment (A3→A4) is +14.7 pp.
+"15.0% on top of priors" is B1→B3, which also adds weather, climate and soil. The water/soil increment alone (B2→B3) is 2.5% (0.284 → 0.277).
+It isn't factorial (no prior + water without weather arm), so rename it "nested two-track ablation".
+A3 is worse than A2 on every metric, which is unexplained.
+The A-arm CIs all overlap, drought RMSE has no CI, and the drought-slice n is never stated.
+B1 (0.424) is worse than the naive 3-yr mean (0.413), so the ML adds little over the prior it uses.
+The audit claims (Fig. 2) are still weak, and now have no body text. Neither "Fig. 1" nor "Fig. 2" is cited anywhere. The Kaggle noise test and the LSO result appear only in the abstract, with no method or discussion. The earlier concerns also remain:
+Noise robustness isn't leakage.
+Fig. 2b shows strict temporal (0.87) above random (0.84).
+LSO is run on an env+soil+water model, not PCO, yet the title says "Spatio-Temporally Validated".
+Conformal results are over-framed.
+93.84% is over-coverage.
+TN's "rescued" 76.9% is still 13 pp below 90%, so "delivering 90% bounds" in the conclusion is not supported.
+Interval width and calibration/test sizes have been dropped.
+C. Policy replay (Table III)
+The national "aquifer-constrained" claim doesn't hold on my back-calculation. From Table III (rounding-sensitive), India's non-stressed contexts (n≈61) go from about 388 to 166 mm/ha (−57%), while stressed contexts go −20.5%. So the optimizer saves less water where aquifers are stressed. TN behaves as intended (stressed −66.9%, non-stressed about −8%). Show this split explicitly and explain it.
+The Δ% values have no CIs. The level CIs overlap heavily (e.g., India net return [80.8k, 115.6k] vs [68.9k, 102.0k]). Report paired-difference CIs for ΔWblue and Δreturn.
+Tuning and in-sample risk. λw, the 700 mm/ha gate, the "stressed" definition and the operating point (stars in Fig. 6a) are never defined. If they were chosen while looking at these same 87/167 contexts, the replay is in-sample. State how they were set.
+Heavy tail. The mean return loss (−INR 28,007/ha in TN) is far larger than the median trade-off loss (−40,408/ha for 31.7% of contexts). Together with the 18.0% win-win and 48.5% unchanged shares, this implies some contexts lose well over INR 80k/ha. Report the loss distribution (p90, worst case). The text also leaves out the remaining ~1.8% ("Other / Forecast Miss", visible only in Fig. 7b).
+"SDG 2" has no supporting metric. Shifting to millets, pulses and oilseeds is credited to food security with no yield, calorie or protein-per-ha numbers. Add them, or drop SDG 2 from the abstract. Also state clearly that Wblue is modeled and that no aquifer outcome is measured.
+Feature timing is unaddressed. A2 uses current-season weather, and A4 uses irrigation % and fertilizer rate. Say whether replay recommendations used realized in-season values (an oracle scenario) or forecasts and lagged data.
+D. Content lost in compression
+The paper dropped from six pages to four, and the following are now undefined or missing:
+the ET0 and Wblue equations (the text uses ET_c and W_green,c without defining them);
+the regime definitions and weights, the CQR equation (including the calibration correction Q), and the Pareto objectives O₁–O₃;
+the CGWB gate and SGE threshold, "stressed", "Greedy Point ML", "Conformal Floor", λw, SPI/drought slice, "ICAR nitrogen norms", the trend and panel-FE baselines, and the number of bootstrap draws;
+the related-work section, the data-sources paragraph, the Fig. 7a discussion, and any explanation of Table III's sub-figures.
+Restore these compactly (about half a column for the equations, one paragraph for the policy definitions).
+E. Formatting and references
+Citation order: the references are still alphabetical, not in order of first citation. Intro order is [2],[4],[6],[7],[10],[8],[3],[1],[9]. [5] is never cited. Figures are cited out of order (Fig. 5 before Fig. 4), and Figs. 1, 2 and 7a are never cited.
+Missing citations: DM test (Diebold & Mariano), CatBoost, conformal under distribution shift, spatial CV methodology, and the APY, NASA POWER, CGWB and SHC sources.
+Reference details: [3] still lists "Agric. Syst. / arXiv", and the claim that [4], [6], [7], [10] all use static random splits is too broad ([7] uses LSTM forecasts).
+Front matter and style: registration numbers and the UROP ID appear in the author block and again in the conclusion. Table captions should read "TABLE I" with the caption below the number and no colon. The * in Table I's TN DM column is undefined. TN has seven NARP zones, so say why six are used.
+Abstract: it is still about 300 words and number-dense. Aim for around 200–250.
+Suggested order
+Fix A (Fig. 1 numbers, the stale Conformal Floor rows, NRMSE, the CI/DM mismatch, and the TN trend result in the abstract).
+Rerun significance tests with a block bootstrap and multiplicity correction, and correct the ablation wording (B).
+Add the national stressed/non-stressed breakdown, paired CIs and the λw/gate definitions (C).
+Restore the missing method content and tidy the references (D, E).
+

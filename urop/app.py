@@ -23,6 +23,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from train_and_evaluate_pco import PCOYieldEnsemble, pareto_front_indices  # noqa: E402
+setattr(sys.modules["__main__"], "PCOYieldEnsemble", PCOYieldEnsemble)
 
 PROC_DIR = BASE_DIR / "data" / "processed"
 MODELS_DIR = BASE_DIR / "models"
@@ -343,8 +344,15 @@ def main() -> None:
         g6.image(str(FIG_DIR / "fig6_tamilnadu_agrozone_spatial_transfer.png"), caption="Tamil Nadu Agro-Climatic Zone Spatial Transfer")
 
     with tab3:
-        st.subheader("Actual Realized Harvest Counterfactuals in Tamil Nadu (Unseen 2011–2013 Drought Window)")
-        cf_df = pd.DataFrame(metrics["tamilnadu_pareto_optimization"]["sample_counterfactuals"])
+        st.subheader("All 167 Unseen Tamil Nadu District–Season Replay Contexts (2011–2013 Drought Window)")
+        dist_stats = metrics["tamilnadu_pareto_optimization"]["context_outcome_distribution"]
+        st.info(
+            f"**Multi-District Distribution ({dist_stats['n_unique_locations']} Tamil Nadu districts, "
+            f"n={dist_stats['n_total_contexts']} contexts):** {dist_stats['pct_unchanged_crop']}% Unchanged Crop | "
+            f"{dist_stats['pct_win_win_water_and_return']}% Win–Win (Less Water & >= Return) | "
+            f"{dist_stats['pct_tradeoff_water_saved_at_income_cost']}% Explicit Trade-Off (Less Water at Income Cost)"
+        )
+        cf_df = pd.DataFrame(metrics["tamilnadu_pareto_optimization"]["all_context_comparisons"])
         st.dataframe(cf_df, width="stretch")
 
 
