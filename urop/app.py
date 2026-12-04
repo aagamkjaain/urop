@@ -1,6 +1,6 @@
 """
 Interactive Streamlit Decision-Support Dashboard for the Predict-Conformalize-Optimize (PCO)
-Climate-Smart Crop Planning System (SDG 2 & SDG 13).
+Climate-Smart Crop Planning System.
 
 Launch command:
   .venv/bin/streamlit run app.py
@@ -129,15 +129,16 @@ def run_pco_simulation(
             1.0,
         )
     )
-    w_ret = 0.72 - 0.34 * water_stress
-    w_wat = 0.16 + 0.24 * water_stress
-    w_res = 0.12 + 0.10 * water_stress
+    lambda_w = 0.16 + 0.24 * water_stress
+    w_wat = lambda_w
+    w_res = 0.15 * lambda_w
+    w_ret = max(0.0, 1.0 - w_wat - w_res)
     pco_score = w_ret * o1 + w_wat * o2 + w_res * o3
-    if sge >= 90.0 or (irrig < 40.0 and spi < -0.5):
-        pco_score -= np.where(latest["blue_water_mm"].values > 700.0, 0.45, 0.0)
+    if lambda_w > 0.05 and (sge >= 90.0 or (irrig < 40.0 and spi < -0.5)):
+        pco_score -= np.where(latest["blue_water_mm"].values > 700.0, 0.45 * min(1.0, lambda_w / 0.35), 0.0)
 
     latest["pareto_optimal"] = pf_mask
-    latest["pco_score"] = np.where(pf_mask, pco_score, pco_score - 0.15)
+    latest["pco_score"] = np.where(pf_mask, pco_score, pco_score - 0.15 * min(1.0, lambda_w / 0.35))
     return latest.sort_values("pco_score", ascending=False).reset_index(drop=True)
 
 
@@ -148,7 +149,7 @@ def main() -> None:
     st.title("🌾 AgriPlan-India: Predict–Conformalize–Optimize (PCO) DSS")
     st.caption(
         "Aquifer-Constrained, Spatio-Temporally Validated Machine Learning for Climate-Smart Crop Planning "
-        "(SDG 2: Zero Hunger & SDG 13: Climate Action | UROP ID: UR2627CI016)"
+        "(Modeled FAO-56 W_blue vs. Conformal Floor Return | UROP ID: UR2627CI016)"
     )
 
     with st.sidebar:
@@ -224,9 +225,9 @@ def main() -> None:
             delta_color="off",
         )
         c3.metric(
-            "Blue Irrigation Demand",
-            f"{top1['blue_water_mm']:.0f} mm/ha",
-            f"{-water_saved:+.0f} mm/ha vs Greedy ({greedy1['Crop']})" if water_saved != 0 else "Matches Greedy Minimum",
+            "Blue Irrigation Depth",
+            f"{top1['blue_water_mm']:.0f} mm",
+            f"{-water_saved:+.0f} mm ({-water_saved*10:+,.0f} m³/ha) vs Greedy ({greedy1['Crop']})" if water_saved != 0 else "Matches Greedy Minimum",
             delta_color="inverse",
         )
         c4.metric(
@@ -241,7 +242,7 @@ def main() -> None:
                 f"**Actionable Counterfactual Advisory:** PCO recommends **{top1['Crop']} ({top1['crop_group']})** "
                 f"instead of revenue-greedy **{greedy1['Crop']}** because **{location}** has a CGWB groundwater "
                 f"extraction stage of **{sge:.1f}%** and seasonal **SPI = {spi_now:+.2f}**. Switching saves "
-                f"**{water_saved:,.0f} mm/ha ({water_saved*10:,.0f} m³/ha)** of blue groundwater irrigation and "
+                f"Switching saves **{water_saved:,.0f} mm ({water_saved*10:,.0f} m³/ha)** of modeled blue irrigation water and "
                 f"**{greedy1['n_req_kg_ha'] - top1['n_req_kg_ha']:+.0f} kg/ha** of synthetic nitrogen while protecting a "
                 f"90%-confidence floor yield of **{top1['conf90_low_t_ha']:.2f} t/ha**."
             )
@@ -334,23 +335,26 @@ def main() -> None:
         st.subheader("Reproducible Empirical Benchmarks (Unseen Temporal & Spatial Splits)")
         st.image(str(FIG_DIR / "fig0_pco_architecture.png"), caption="Proposed 4-Stage PCO System Architecture")
         g1, g2 = st.columns(2)
-        g1.image(str(FIG_DIR / "fig1_leakage_and_validation_gap.png"), caption="Experiment 1: Data Leakage & Spatial CV Audit")
-        g2.image(str(FIG_DIR / "fig2_model_complexity_ladder.png"), caption="Experiment 2: 8-Model Complexity Ladder")
+        g1.image(str(FIG_DIR / "fig1_leakage_and_validation_gap.png"), caption="Experiment 1: Perturbation Fragility & Spatial CV Audit")
+        g2.image(str(FIG_DIR / "fig2_model_complexity_ladder.png"), caption="Experiment 2: 10-Baseline Ladder & Holm-Adjusted Cluster-DM Tests")
         g3, g4 = st.columns(2)
-        g3.image(str(FIG_DIR / "fig3_feature_ablation_and_importance.png"), caption="Experiment 3: 5-Stage Multi-Factor Ablation")
-        g4.image(str(FIG_DIR / "fig4_conformal_prediction_intervals.png"), caption="Experiment 4: Split Conformal 90% Calibration")
+        g3.image(str(FIG_DIR / "fig3_feature_ablation_and_importance.png"), caption="Experiment 3: Nested Two-Track Feature Ablation")
+        g4.image(str(FIG_DIR / "fig4_conformal_prediction_intervals.png"), caption="Experiment 4: Split Conformal CQR Calibration")
         g5, g6 = st.columns(2)
-        g5.image(str(FIG_DIR / "fig5_pareto_water_yield_tradeoff.png"), caption="Experiment 5: Aquifer-Constrained Pareto Savings")
-        g6.image(str(FIG_DIR / "fig6_tamilnadu_agrozone_spatial_transfer.png"), caption="Tamil Nadu Agro-Climatic Zone Spatial Transfer")
+        g5.image(str(FIG_DIR / "fig5_pareto_water_yield_tradeoff.png"), caption="Experiment 5: Policy Frontier & Stratified Paired 95% CIs")
+        g6.image(str(FIG_DIR / "fig6_tamilnadu_agrozone_spatial_transfer.png"), caption="Tamil Nadu Agro-Climatic Zone Spatial Transfer & Outcome Shares")
 
     with tab3:
         st.subheader("All 167 Unseen Tamil Nadu District–Season Replay Contexts (2011–2013 Drought Window)")
         dist_stats = metrics["tamilnadu_pareto_optimization"]["context_outcome_distribution"]
+        tn_tail = metrics["policy_replay_extended"]["Tamil_Nadu"]["loss_distribution_all_contexts"]
         st.info(
             f"**Multi-District Distribution ({dist_stats['n_unique_locations']} Tamil Nadu districts, "
             f"n={dist_stats['n_total_contexts']} contexts):** {dist_stats['pct_unchanged_crop']}% Unchanged Crop | "
             f"{dist_stats['pct_win_win_water_and_return']}% Win–Win (Less Water & >= Return) | "
-            f"{dist_stats['pct_tradeoff_water_saved_at_income_cost']}% Explicit Trade-Off (Less Water at Income Cost)"
+            f"{dist_stats['pct_tradeoff_water_saved_at_income_cost']}% Explicit Trade-Off | "
+            f"{dist_stats['pct_other']}% Forecast Miss | "
+            f"Loss > ₹50k/ha: {tn_tail['share_loss_gt_50k_pct']}% (p90 loss ₹{tn_tail['p90_loss_inr']:,.0f}/ha, worst ₹{tn_tail['worst_case_loss_inr']:,.0f}/ha)"
         )
         cf_df = pd.DataFrame(metrics["tamilnadu_pareto_optimization"]["all_context_comparisons"])
         st.dataframe(cf_df, width="stretch")

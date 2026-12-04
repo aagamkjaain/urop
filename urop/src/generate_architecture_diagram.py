@@ -108,9 +108,9 @@ def main() -> None:
         "2. Predict: Regime Ensemble",
         [
             ("Leakage-Free Validation", "Strict Temporal & Leave-Zone-Out Splits"),
-            ("Causal Climate Normals", "Lagged 5-Yr Baselines, SPI & Warming"),
-            ("Group-DRO Regime Weights", "Upweights Drought & Hot-Dry Extremes"),
-            ("Heterogeneous Tree Stack", "HistGBR + ExtraTrees + RF + GBR -> Ridge"),
+            ("Lagged Climate Normals", "Lagged 5-Yr Baselines, SPI & Warming"),
+            ("Regime Sample Weighting", "Upweights Drought & Hot-Dry Extremes"),
+            ("Heterogeneous Tree Stack", "CatBoost + HistGBR + ET + RF -> Ridge"),
         ],
         header_color="#0F766E",
     )
@@ -121,7 +121,7 @@ def main() -> None:
         [
             ("Quantile Base Boosters", "Conditional Quantiles q_0.05 & q_0.95"),
             ("Chronological Calibration", "Non-Conformity Scores E_i on D_cal"),
-            ("90% Finite-Sample Bounds", "Distribution-Free [y_low, y_high] (t/ha)"),
+            ("Split CQR Bounds", "Distribution-Free [y_low, y_high] (t/ha)"),
             ("Downside Floor Return", "MSP * y_low - Cultivation Cost (INR/ha)"),
         ],
         header_color="#B45309",
@@ -129,12 +129,12 @@ def main() -> None:
 
     draw_box(
         ax, xs[3], y0, w, h,
-        "4. Optimize: Pareto & XAI",
+        "4. Optimize: Pareto & Replay",
         [
-            ("3-Objective Pareto Front", "Max Floor Return | Min W_blue | Resilience"),
-            ("CGWB Sustainability Gate", "Caps >700 mm Guzzlers if SGE >= 90%"),
-            ("Climate-Smart Portfolio", "High-Return, Drought-Safe & Balanced"),
-            ("Counterfactual Advisory", "Actionable Water & Yield Floor Reasoning"),
+            ("3-Objective Utility", "Floor Return | -Modeled W_blue | Resilience"),
+            ("CGWB Sustainability Gate", "Penalizes >700 mm if SGE>=90% / Dry Rainfed"),
+            ("Adaptive Water Weight", "Hand-Set Formula lambda_w = 0.16 + 0.24*s"),
+            ("Co-Cultivated Replay", "Oracle Timing: Modeled W_blue vs. Net Return"),
         ],
         header_color="#047857",
     )
@@ -143,7 +143,7 @@ def main() -> None:
     for i in range(3):
         draw_arrow(ax, xs[i] + w + 0.004, mid_y, xs[i + 1] - 0.004, mid_y)
 
-    # Bottom SDG alignment ribbon (strict like-for-like denominators & explicit income-water trade-off)
+    # Bottom summary ribbon (strict like-for-like denominators, modeled W_blue, no unsupported SDG 2 claim)
     ribbon = FancyBboxPatch(
         (0.015, 0.018), 0.97, 0.062,
         boxstyle="round,pad=0.006,rounding_size=0.012",
@@ -152,8 +152,8 @@ def main() -> None:
     ax.add_patch(ribbon)
     ax.text(
         0.50, 0.049,
-        "Zero-IoT Smallholder DSS  |  SDG 2 & 13: Explicit Income–Water Pareto Trade-Off (Modeled W_blue: -51% India / -63% TN Overall; -34% / -71% Stressed)",
-        ha="center", va="center", fontsize=7.6, fontweight="bold", color="#065F46"
+        "Zero-IoT Smallholder DSS  |  Modeled W_blue Change (PCO vs. Greedy): -47.0% India / -56.9% TN Overall; -20.5% / -66.9% Stressed; -57.3% / -8.3% Non-Stressed",
+        ha="center", va="center", fontsize=7.4, fontweight="bold", color="#065F46"
     )
 
     out_file = FIG_DIR / "fig0_pco_architecture.png"

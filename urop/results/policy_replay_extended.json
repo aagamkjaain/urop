@@ -1,0 +1,456 @@
+{
+  "All_India": {
+    "overall": {
+      "n": 87,
+      "n_locations": 19,
+      "greedy_mean_wblue_mm": 378.7,
+      "pco_mean_wblue_mm": 200.9,
+      "delta_wblue_saved_mm": [
+        177.8,
+        40.2,
+        385.2
+      ],
+      "delta_return_inr_ha": [
+        -13298.0,
+        -23988.0,
+        -5275.0
+      ],
+      "rel_wblue_pct": [
+        -47.0,
+        -66.1,
+        -15.9
+      ],
+      "rel_return_pct": [
+        -13.7,
+        -23.5,
+        -5.8
+      ]
+    },
+    "stressed": {
+      "n": 26,
+      "n_locations": 12,
+      "greedy_mean_wblue_mm": 356.1,
+      "pco_mean_wblue_mm": 283.1,
+      "delta_wblue_saved_mm": [
+        73.0,
+        17.8,
+        127.7
+      ],
+      "delta_return_inr_ha": [
+        -15383.0,
+        -31586.0,
+        -986.0
+      ],
+      "rel_wblue_pct": [
+        -20.5,
+        -37.5,
+        -5.4
+      ],
+      "rel_return_pct": [
+        -16.1,
+        -26.1,
+        -1.4
+      ]
+    },
+    "non_stressed": {
+      "n": 61,
+      "n_locations": 17,
+      "greedy_mean_wblue_mm": 388.3,
+      "pco_mean_wblue_mm": 165.8,
+      "delta_wblue_saved_mm": [
+        222.5,
+        18.2,
+        520.9
+      ],
+      "delta_return_inr_ha": [
+        -12409.0,
+        -25584.0,
+        -3073.0
+      ],
+      "rel_wblue_pct": [
+        -57.3,
+        -74.1,
+        -10.2
+      ],
+      "rel_return_pct": [
+        -12.7,
+        -25.7,
+        -3.1
+      ]
+    },
+    "aquifer_stressed_sge_ge_85": {
+      "n": 6,
+      "n_locations": 2,
+      "greedy_mean_wblue_mm": 417.6,
+      "pco_mean_wblue_mm": 217.0,
+      "delta_wblue_saved_mm": [
+        200.6,
+        200.6,
+        200.6
+      ],
+      "delta_return_inr_ha": [
+        -55113.0,
+        -55113.0,
+        -55113.0
+      ],
+      "rel_wblue_pct": [
+        -48.0,
+        -48.0,
+        -48.0
+      ],
+      "rel_return_pct": [
+        -33.0,
+        -33.0,
+        -33.0
+      ]
+    },
+    "rainfall_stressed_only_sge_lt_85": {
+      "n": 20,
+      "n_locations": 10,
+      "greedy_mean_wblue_mm": 337.7,
+      "pco_mean_wblue_mm": 302.9,
+      "delta_wblue_saved_mm": [
+        34.8,
+        0.0,
+        72.1
+      ],
+      "delta_return_inr_ha": [
+        -3465.0,
+        -11517.0,
+        2542.0
+      ],
+      "rel_wblue_pct": [
+        -10.3,
+        -21.7,
+        0.0
+      ],
+      "rel_return_pct": [
+        -4.7,
+        -14.3,
+        4.5
+      ]
+    },
+    "non_stressed_excl_sugarcane_greedy": {
+      "n": 55,
+      "n_locations": 16,
+      "greedy_mean_wblue_mm": 172.8,
+      "pco_mean_wblue_mm": 159.1,
+      "delta_wblue_saved_mm": [
+        13.7,
+        0.6,
+        33.4
+      ],
+      "delta_return_inr_ha": [
+        -4816.0,
+        -10089.0,
+        -993.0
+      ],
+      "rel_wblue_pct": [
+        -7.9,
+        -16.6,
+        -0.4
+      ],
+      "rel_return_pct": [
+        -5.2,
+        -11.6,
+        -1.1
+      ]
+    },
+    "non_stressed_sugarcane_greedy_only": {
+      "n": 6,
+      "n_locations": 3,
+      "greedy_mean_wblue_mm": 2364.0,
+      "pco_mean_wblue_mm": 227.3,
+      "delta_wblue_saved_mm": [
+        2136.7,
+        1392.6,
+        3577.8
+      ],
+      "delta_return_inr_ha": [
+        -82010.0,
+        -153776.0,
+        -5154.0
+      ],
+      "rel_wblue_pct": [
+        -90.4,
+        -100.0,
+        -86.1
+      ],
+      "rel_return_pct": [
+        -56.9,
+        -66.8,
+        -8.5
+      ]
+    },
+    "loss_distribution_all_contexts": {
+      "n": 87,
+      "share_gain_pct": 4.6,
+      "share_unchanged_pct": 74.7,
+      "share_loss_pct": 20.7,
+      "share_loss_gt_50k_pct": 9.2,
+      "share_loss_gt_80k_pct": 8.0,
+      "mean_change_inr": -13298.0,
+      "p10_change_inr": -43693.0,
+      "median_change_inr": 0.0,
+      "p90_loss_inr": 43693.0,
+      "p95_loss_inr": 111220.0,
+      "worst_case_loss_inr": 187905.0,
+      "mean_loss_given_loss_inr": 69143.0
+    },
+    "loss_distribution_switched_only": {
+      "n": 22,
+      "share_gain_pct": 18.2,
+      "share_unchanged_pct": 0.0,
+      "share_loss_pct": 81.8,
+      "share_loss_gt_50k_pct": 36.4,
+      "share_loss_gt_80k_pct": 31.8,
+      "mean_change_inr": -52586.0,
+      "p10_change_inr": -129417.0,
+      "median_change_inr": -32053.0,
+      "p90_loss_inr": 129417.0,
+      "p95_loss_inr": 164801.0,
+      "worst_case_loss_inr": 187905.0,
+      "mean_loss_given_loss_inr": 69143.0
+    },
+    "outcome_category_pct": {
+      "Unchanged_Crop": 74.7,
+      "TradeOff_WaterSaved_IncomeCost": 18.4,
+      "Win_Win_WaterSaved_HigherReturn": 3.4,
+      "ForecastMiss_LowerBoth": 2.3,
+      "HigherReturn_NoWaterSaved": 1.1
+    },
+    "outcome_category_counts": {
+      "Unchanged_Crop": 65,
+      "TradeOff_WaterSaved_IncomeCost": 16,
+      "Win_Win_WaterSaved_HigherReturn": 3,
+      "ForecastMiss_LowerBoth": 2,
+      "HigherReturn_NoWaterSaved": 1
+    }
+  },
+  "Tamil_Nadu": {
+    "overall": {
+      "n": 167,
+      "n_locations": 30,
+      "greedy_mean_wblue_mm": 1131.2,
+      "pco_mean_wblue_mm": 487.4,
+      "delta_wblue_saved_mm": [
+        643.8,
+        485.3,
+        803.4
+      ],
+      "delta_return_inr_ha": [
+        -28007.0,
+        -37929.0,
+        -18132.0
+      ],
+      "rel_wblue_pct": [
+        -56.9,
+        -68.7,
+        -44.3
+      ],
+      "rel_return_pct": [
+        -18.5,
+        -25.2,
+        -12.1
+      ]
+    },
+    "stressed": {
+      "n": 130,
+      "n_locations": 30,
+      "greedy_mean_wblue_mm": 1204.7,
+      "pco_mean_wblue_mm": 398.5,
+      "delta_wblue_saved_mm": [
+        806.2,
+        644.6,
+        946.2
+      ],
+      "delta_return_inr_ha": [
+        -35069.0,
+        -45504.0,
+        -23998.0
+      ],
+      "rel_wblue_pct": [
+        -66.9,
+        -77.7,
+        -54.4
+      ],
+      "rel_return_pct": [
+        -23.8,
+        -30.6,
+        -16.8
+      ]
+    },
+    "non_stressed": {
+      "n": 37,
+      "n_locations": 12,
+      "greedy_mean_wblue_mm": 872.8,
+      "pco_mean_wblue_mm": 800.0,
+      "delta_wblue_saved_mm": [
+        72.8,
+        11.9,
+        157.9
+      ],
+      "delta_return_inr_ha": [
+        -3192.0,
+        -11889.0,
+        6014.0
+      ],
+      "rel_wblue_pct": [
+        -8.3,
+        -16.4,
+        -1.6
+      ],
+      "rel_return_pct": [
+        -1.9,
+        -7.5,
+        3.6
+      ]
+    },
+    "aquifer_stressed_sge_ge_85": {
+      "n": 90,
+      "n_locations": 15,
+      "greedy_mean_wblue_mm": 1213.9,
+      "pco_mean_wblue_mm": 328.7,
+      "delta_wblue_saved_mm": [
+        885.2,
+        708.2,
+        1033.2
+      ],
+      "delta_return_inr_ha": [
+        -38560.0,
+        -50255.0,
+        -26441.0
+      ],
+      "rel_wblue_pct": [
+        -72.9,
+        -83.0,
+        -59.8
+      ],
+      "rel_return_pct": [
+        -25.0,
+        -31.8,
+        -17.5
+      ]
+    },
+    "rainfall_stressed_only_sge_lt_85": {
+      "n": 40,
+      "n_locations": 15,
+      "greedy_mean_wblue_mm": 1184.1,
+      "pco_mean_wblue_mm": 555.4,
+      "delta_wblue_saved_mm": [
+        628.7,
+        288.7,
+        921.2
+      ],
+      "delta_return_inr_ha": [
+        -27216.0,
+        -48944.0,
+        -4103.0
+      ],
+      "rel_wblue_pct": [
+        -53.1,
+        -80.2,
+        -27.5
+      ],
+      "rel_return_pct": [
+        -20.7,
+        -37.0,
+        -3.2
+      ]
+    },
+    "non_stressed_excl_sugarcane_greedy": {
+      "n": 31,
+      "n_locations": 12,
+      "greedy_mean_wblue_mm": 166.7,
+      "pco_mean_wblue_mm": 79.8,
+      "delta_wblue_saved_mm": [
+        86.9,
+        14.2,
+        190.4
+      ],
+      "delta_return_inr_ha": [
+        -3809.0,
+        -14140.0,
+        6914.0
+      ],
+      "rel_wblue_pct": [
+        -52.1,
+        -64.0,
+        -22.4
+      ],
+      "rel_return_pct": [
+        -2.5,
+        -9.9,
+        4.3
+      ]
+    },
+    "non_stressed_sugarcane_greedy_only": {
+      "n": 6,
+      "n_locations": 6,
+      "greedy_mean_wblue_mm": 4521.2,
+      "pco_mean_wblue_mm": 4521.2,
+      "delta_wblue_saved_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "delta_return_inr_ha": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rel_wblue_pct": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "rel_return_pct": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "loss_distribution_all_contexts": {
+      "n": 167,
+      "share_gain_pct": 18.0,
+      "share_unchanged_pct": 48.5,
+      "share_loss_pct": 33.5,
+      "share_loss_gt_50k_pct": 20.4,
+      "share_loss_gt_80k_pct": 15.0,
+      "mean_change_inr": -28007.0,
+      "p10_change_inr": -152673.0,
+      "median_change_inr": 0.0,
+      "p90_loss_inr": 152673.0,
+      "p95_loss_inr": 208751.0,
+      "worst_case_loss_inr": 282625.0,
+      "mean_loss_given_loss_inr": 103892.0
+    },
+    "loss_distribution_switched_only": {
+      "n": 86,
+      "share_gain_pct": 34.9,
+      "share_unchanged_pct": 0.0,
+      "share_loss_pct": 65.1,
+      "share_loss_gt_50k_pct": 39.5,
+      "share_loss_gt_80k_pct": 29.1,
+      "mean_change_inr": -54385.0,
+      "p10_change_inr": -208433.0,
+      "median_change_inr": -40408.0,
+      "p90_loss_inr": 208433.0,
+      "p95_loss_inr": 231678.0,
+      "worst_case_loss_inr": 282625.0,
+      "mean_loss_given_loss_inr": 103892.0
+    },
+    "outcome_category_pct": {
+      "Unchanged_Crop": 48.5,
+      "TradeOff_WaterSaved_IncomeCost": 31.7,
+      "Win_Win_WaterSaved_HigherReturn": 18.0,
+      "ForecastMiss_LowerBoth": 1.8
+    },
+    "outcome_category_counts": {
+      "Unchanged_Crop": 81,
+      "TradeOff_WaterSaved_IncomeCost": 53,
+      "Win_Win_WaterSaved_HigherReturn": 30,
+      "ForecastMiss_LowerBoth": 3
+    }
+  }
+}

@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use AgriPlan-India or the Predict-Conformalize-Optimize (PCO) framework, please cite it using this metadata."
-title: "Predict-Conformalize-Optimize (PCO): An Aquifer-Constrained, Spatio-Temporally Validated Machine Learning Framework for Climate-Smart Crop Planning in India"
+title: "Predict-Conformalize-Optimize (PCO): A Groundwater-Aware Machine Learning Framework with Spatio-Temporal Audit for Climate-Smart Crop Planning in India"
 type: software
 version: "1.0.0"
-date-released: "2026-12-01"
+date-released: "2026-12-04"
 license: MIT
 authors:
   - given-names: "Tanvi"
     family-names: "Nema"
-    affiliation: "Department of CSE (AI & ML), SRM Institute of Science and Technology"
+    affiliation: "Department of CSE (AI & ML), SRM Institute of Science and Technology (Reg. No. RA2411026010859)"
   - name: "Aagam"
-    affiliation: "Department of CSE, SRM Institute of Science and Technology"
-  - given-names: "Kavitha"
-    family-names: "D"
+    affiliation: "Department of CSE, SRM Institute of Science and Technology (Reg. No. RA2411003010868)"
+  - given-names: "D."
+    family-names: "Kavitha"
     affiliation: "Department of Computational Intelligence, SRM Institute of Science and Technology"
 keywords:
   - climate-smart agriculture

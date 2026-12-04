@@ -22,178 +22,234 @@
     {
       "panel": "All_India_2018_2020",
       "model": "Naive_3yr_Historical_Mean",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9716,
-      "log_r2_ci95": "[0.9499, 0.9828]",
+      "log_r2_ci95": "[0.9541, 0.9834]",
       "food_crop_r2": 0.9348,
       "food_rmse_t_ha": 0.4132,
-      "food_rmse_ci95": "[0.3438, 0.4883]",
+      "food_rmse_ci95": "[0.3366, 0.4949]",
       "food_mae_t_ha": 0.2249,
       "within_crop_nrmse_pct": 21.84,
       "drought_slice_rmse_t_ha": 0.2907,
       "paired_delta_food_rmse_vs_pco": -0.0421,
-      "paired_delta_food_ci95": "[-0.1062, +0.0074]",
-      "dm_food_p_value": 0.2104,
-      "dm_log_p_value": 0.7677
+      "paired_delta_food_ci95": "[-0.1122, +0.0109]",
+      "dm_food_p_value": 0.2252,
+      "dm_log_p_value": 0.7749,
+      "dm_food_holm_p": 0.4665,
+      "dm_log_holm_p": 1.0
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Per_Loc_Crop_Linear_Trend",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9424,
-      "log_r2_ci95": "[0.9177, 0.9588]",
+      "log_r2_ci95": "[0.9187, 0.9610]",
       "food_crop_r2": 0.6455,
       "food_rmse_t_ha": 0.9633,
-      "food_rmse_ci95": "[0.5515, 1.3648]",
+      "food_rmse_ci95": "[0.5440, 1.3794]",
       "food_mae_t_ha": 0.3857,
       "within_crop_nrmse_pct": 36.71,
       "drought_slice_rmse_t_ha": 0.5219,
       "paired_delta_food_rmse_vs_pco": -0.5922,
-      "paired_delta_food_ci95": "[-0.9948, -0.1965]",
-      "dm_food_p_value": 0.1621,
-      "dm_log_p_value": 0.0008
+      "paired_delta_food_ci95": "[-1.0205, -0.1840]",
+      "dm_food_p_value": 0.0812,
+      "dm_log_p_value": 0.0014,
+      "dm_food_holm_p": 0.3248,
+      "dm_log_holm_p": 0.0098
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Panel_Fixed_Effects_Climate",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9148,
-      "log_r2_ci95": "[0.8850, 0.9379]",
+      "log_r2_ci95": "[0.8836, 0.9417]",
       "food_crop_r2": 0.6459,
       "food_rmse_t_ha": 0.9627,
-      "food_rmse_ci95": "[0.6433, 1.2957]",
+      "food_rmse_ci95": "[0.6089, 1.3469]",
       "food_mae_t_ha": 0.4192,
       "within_crop_nrmse_pct": 41.38,
       "drought_slice_rmse_t_ha": 0.5667,
       "paired_delta_food_rmse_vs_pco": -0.5915,
-      "paired_delta_food_ci95": "[-0.9222, -0.2859]",
-      "dm_food_p_value": 0.0691,
-      "dm_log_p_value": 0.0003
+      "paired_delta_food_ci95": "[-0.9664, -0.2396]",
+      "dm_food_p_value": 0.0488,
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.2928,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Linear_Ridge_Baseline",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9144,
-      "log_r2_ci95": "[0.8871, 0.9320]",
+      "log_r2_ci95": "[0.8959, 0.9297]",
       "food_crop_r2": 0.5456,
       "food_rmse_t_ha": 1.0905,
-      "food_rmse_ci95": "[0.7272, 1.4675]",
+      "food_rmse_ci95": "[0.7441, 1.4706]",
       "food_mae_t_ha": 0.5243,
       "within_crop_nrmse_pct": 48.68,
       "drought_slice_rmse_t_ha": 0.8194,
       "paired_delta_food_rmse_vs_pco": -0.7194,
-      "paired_delta_food_ci95": "[-1.0896, -0.3725]",
-      "dm_food_p_value": 0.0702,
-      "dm_log_p_value": 0.0
+      "paired_delta_food_ci95": "[-1.0872, -0.3698]",
+      "dm_food_p_value": 0.0189,
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.1512,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Interpretable_RuleTree_Depth4",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9632,
-      "log_r2_ci95": "[0.9380, 0.9763]",
+      "log_r2_ci95": "[0.9429, 0.9763]",
       "food_crop_r2": 0.8812,
       "food_rmse_t_ha": 0.5575,
-      "food_rmse_ci95": "[0.4606, 0.6532]",
+      "food_rmse_ci95": "[0.4496, 0.6719]",
       "food_mae_t_ha": 0.2963,
       "within_crop_nrmse_pct": 26.37,
       "drought_slice_rmse_t_ha": 0.4953,
       "paired_delta_food_rmse_vs_pco": -0.1864,
-      "paired_delta_food_ci95": "[-0.2794, -0.1030]",
-      "dm_food_p_value": 0.0019,
-      "dm_log_p_value": 0.002
+      "paired_delta_food_ci95": "[-0.2850, -0.1038]",
+      "dm_food_p_value": 0.003,
+      "dm_log_p_value": 0.0063,
+      "dm_food_holm_p": 0.027,
+      "dm_log_holm_p": 0.0378
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Neural_Network_MLP",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.955,
-      "log_r2_ci95": "[0.9348, 0.9666]",
+      "log_r2_ci95": "[0.9428, 0.9645]",
       "food_crop_r2": 0.8779,
       "food_rmse_t_ha": 0.5654,
-      "food_rmse_ci95": "[0.4868, 0.6457]",
+      "food_rmse_ci95": "[0.4874, 0.6489]",
       "food_mae_t_ha": 0.3435,
       "within_crop_nrmse_pct": 30.89,
       "drought_slice_rmse_t_ha": 0.4297,
       "paired_delta_food_rmse_vs_pco": -0.1942,
-      "paired_delta_food_ci95": "[-0.2520, -0.1359]",
+      "paired_delta_food_ci95": "[-0.2607, -0.1294]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Random_Forest_250",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9704,
-      "log_r2_ci95": "[0.9493, 0.9817]",
+      "log_r2_ci95": "[0.9529, 0.9825]",
       "food_crop_r2": 0.9248,
       "food_rmse_t_ha": 0.4437,
-      "food_rmse_ci95": "[0.3495, 0.5473]",
+      "food_rmse_ci95": "[0.3466, 0.5546]",
       "food_mae_t_ha": 0.23,
       "within_crop_nrmse_pct": 23.09,
       "drought_slice_rmse_t_ha": 0.2952,
       "paired_delta_food_rmse_vs_pco": -0.0726,
-      "paired_delta_food_ci95": "[-0.1638, -0.0080]",
-      "dm_food_p_value": 0.1883,
-      "dm_log_p_value": 0.2789
+      "paired_delta_food_ci95": "[-0.1721, -0.0129]",
+      "dm_food_p_value": 0.1555,
+      "dm_log_p_value": 0.3213,
+      "dm_food_holm_p": 0.4665,
+      "dm_log_holm_p": 0.9639
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Extra_Trees_250",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9716,
-      "log_r2_ci95": "[0.9545, 0.9814]",
+      "log_r2_ci95": "[0.9584, 0.9815]",
       "food_crop_r2": 0.9299,
       "food_rmse_t_ha": 0.4283,
-      "food_rmse_ci95": "[0.3471, 0.5134]",
+      "food_rmse_ci95": "[0.3473, 0.5227]",
       "food_mae_t_ha": 0.2309,
       "within_crop_nrmse_pct": 22.7,
       "drought_slice_rmse_t_ha": 0.295,
       "paired_delta_food_rmse_vs_pco": -0.0571,
-      "paired_delta_food_ci95": "[-0.1283, -0.0055]",
-      "dm_food_p_value": 0.1604,
-      "dm_log_p_value": 0.4936
+      "paired_delta_food_ci95": "[-0.1325, -0.0029]",
+      "dm_food_p_value": 0.1672,
+      "dm_log_p_value": 0.5939,
+      "dm_food_holm_p": 0.4665,
+      "dm_log_holm_p": 1.0
     },
     {
       "panel": "All_India_2018_2020",
       "model": "HistGradientBoosting_350",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9674,
-      "log_r2_ci95": "[0.9485, 0.9783]",
+      "log_r2_ci95": "[0.9515, 0.9787]",
       "food_crop_r2": 0.9098,
       "food_rmse_t_ha": 0.4858,
-      "food_rmse_ci95": "[0.3798, 0.5956]",
+      "food_rmse_ci95": "[0.3778, 0.6024]",
       "food_mae_t_ha": 0.2491,
       "within_crop_nrmse_pct": 24.3,
       "drought_slice_rmse_t_ha": 0.2976,
       "paired_delta_food_rmse_vs_pco": -0.1147,
-      "paired_delta_food_ci95": "[-0.2115, -0.0372]",
-      "dm_food_p_value": 0.0566,
-      "dm_log_p_value": 0.0033
+      "paired_delta_food_ci95": "[-0.2157, -0.0333]",
+      "dm_food_p_value": 0.0622,
+      "dm_log_p_value": 0.0077,
+      "dm_food_holm_p": 0.311,
+      "dm_log_holm_p": 0.0385
     },
     {
       "panel": "All_India_2018_2020",
       "model": "CatBoost_450",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
       "log_r2": 0.9688,
-      "log_r2_ci95": "[0.9477, 0.9804]",
+      "log_r2_ci95": "[0.9512, 0.9807]",
       "food_crop_r2": 0.9364,
       "food_rmse_t_ha": 0.408,
-      "food_rmse_ci95": "[0.3473, 0.4684]",
+      "food_rmse_ci95": "[0.3428, 0.4644]",
       "food_mae_t_ha": 0.2313,
       "within_crop_nrmse_pct": 22.28,
       "drought_slice_rmse_t_ha": 0.3229,
       "paired_delta_food_rmse_vs_pco": -0.0369,
-      "paired_delta_food_ci95": "[-0.0656, -0.0107]",
-      "dm_food_p_value": 0.0269,
-      "dm_log_p_value": 0.0709
+      "paired_delta_food_ci95": "[-0.0666, -0.0123]",
+      "dm_food_p_value": 0.025,
+      "dm_log_p_value": 0.0889,
+      "dm_food_holm_p": 0.175,
+      "dm_log_holm_p": 0.3556
     },
     {
       "panel": "All_India_2018_2020",
       "model": "Proposed_PCO_RegimeEnsemble_CQR",
+      "n_test_all": 763,
+      "n_test_food": 726,
+      "n_clusters_food": 39,
+      "n_cal": 734,
       "log_r2": 0.9722,
-      "log_r2_ci95": "[0.9549, 0.9819]",
+      "log_r2_ci95": "[0.9581, 0.9827]",
       "food_crop_r2": 0.9474,
       "food_rmse_t_ha": 0.3711,
-      "food_rmse_ci95": "[0.3229, 0.4191]",
+      "food_rmse_ci95": "[0.3158, 0.4201]",
       "food_mae_t_ha": 0.2211,
       "within_crop_nrmse_pct": 21.22,
       "drought_slice_rmse_t_ha": 0.2767,
       "paired_delta_food_rmse_vs_pco": 0.0,
       "paired_delta_food_ci95": "[0.0000, 0.0000]",
       "dm_food_p_value": null,
+      "dm_food_holm_p": null,
       "dm_log_p_value": null,
+      "dm_log_holm_p": null,
       "raw_quantile_coverage_pct": 84.93,
       "conformal_90_coverage_pct": 93.84,
       "conformal_mean_width_food_t_ha": 1.432
@@ -202,202 +258,242 @@
   "national_paired_dm_tests": {
     "Naive_3yr_Historical_Mean": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0421,
         "delta_rmse_ci95": [
-          -0.1062,
-          0.0074
+          -0.1122,
+          0.0109
         ],
-        "dm_stat": -1.254,
-        "dm_p_value": 0.2104
+        "dm_stat": -1.233,
+        "dm_p_value": 0.2252
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0015,
         "delta_rmse_ci95": [
-          -0.0114,
-          0.0079
+          -0.0113,
+          0.0085
         ],
-        "dm_stat": -0.295,
-        "dm_p_value": 0.7677
+        "dm_stat": -0.288,
+        "dm_p_value": 0.7749
       }
     },
     "Per_Loc_Crop_Linear_Trend": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.5922,
         "delta_rmse_ci95": [
-          -0.9948,
-          -0.1965
+          -1.0205,
+          -0.184
         ],
-        "dm_stat": -1.399,
-        "dm_p_value": 0.1621
+        "dm_stat": -1.791,
+        "dm_p_value": 0.0812
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.062,
         "delta_rmse_ci95": [
-          -0.0913,
-          -0.0294
+          -0.0945,
+          -0.0403
         ],
-        "dm_stat": -3.377,
-        "dm_p_value": 0.0008
+        "dm_stat": -3.437,
+        "dm_p_value": 0.0014
       }
     },
     "Panel_Fixed_Effects_Climate": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.5915,
         "delta_rmse_ci95": [
-          -0.9222,
-          -0.2859
+          -0.9664,
+          -0.2396
         ],
-        "dm_stat": -1.821,
-        "dm_p_value": 0.0691
+        "dm_stat": -2.036,
+        "dm_p_value": 0.0488
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.106,
         "delta_rmse_ci95": [
-          -0.1428,
-          -0.0695
+          -0.131,
+          -0.0823
         ],
-        "dm_stat": -3.634,
-        "dm_p_value": 0.0003
+        "dm_stat": -5.305,
+        "dm_p_value": 0.0
       }
     },
     "Linear_Ridge_Baseline": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.7194,
         "delta_rmse_ci95": [
-          -1.0896,
-          -0.3725
+          -1.0872,
+          -0.3698
         ],
-        "dm_stat": -1.813,
-        "dm_p_value": 0.0702
+        "dm_stat": -2.453,
+        "dm_p_value": 0.0189
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.1065,
         "delta_rmse_ci95": [
-          -0.1327,
-          -0.0778
+          -0.1345,
+          -0.0804
         ],
-        "dm_stat": -6.907,
+        "dm_stat": -7.486,
         "dm_p_value": 0.0
       }
     },
     "Interpretable_RuleTree_Depth4": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.1864,
         "delta_rmse_ci95": [
-          -0.2794,
-          -0.103
+          -0.285,
+          -0.1038
         ],
-        "dm_stat": -3.111,
-        "dm_p_value": 0.0019
+        "dm_stat": -3.169,
+        "dm_p_value": 0.003
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0213,
         "delta_rmse_ci95": [
-          -0.0319,
-          -0.0109
+          -0.0327,
+          -0.0095
         ],
-        "dm_stat": -3.095,
-        "dm_p_value": 0.002
+        "dm_stat": -2.89,
+        "dm_p_value": 0.0063
       }
     },
     "Neural_Network_MLP": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.1942,
         "delta_rmse_ci95": [
-          -0.252,
-          -0.1359
+          -0.2607,
+          -0.1294
         ],
-        "dm_stat": -4.244,
+        "dm_stat": -4.641,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0383,
         "delta_rmse_ci95": [
-          -0.0507,
-          -0.0266
+          -0.056,
+          -0.0223
         ],
-        "dm_stat": -6.655,
+        "dm_stat": -5.131,
         "dm_p_value": 0.0
       }
     },
     "Random_Forest_250": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0726,
         "delta_rmse_ci95": [
-          -0.1638,
-          -0.008
+          -0.1721,
+          -0.0129
         ],
-        "dm_stat": -1.317,
-        "dm_p_value": 0.1883
+        "dm_stat": -1.449,
+        "dm_p_value": 0.1555
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0044,
         "delta_rmse_ci95": [
-          -0.0122,
-          0.0018
+          -0.0128,
+          0.0023
         ],
-        "dm_stat": -1.084,
-        "dm_p_value": 0.2789
+        "dm_stat": -1.005,
+        "dm_p_value": 0.3213
       }
     },
     "Extra_Trees_250": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0571,
         "delta_rmse_ci95": [
-          -0.1283,
-          -0.0055
+          -0.1325,
+          -0.0029
         ],
-        "dm_stat": -1.405,
-        "dm_p_value": 0.1604
+        "dm_stat": -1.408,
+        "dm_p_value": 0.1672
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0014,
         "delta_rmse_ci95": [
-          -0.0052,
-          0.0021
+          -0.0071,
+          0.0032
         ],
-        "dm_stat": -0.685,
-        "dm_p_value": 0.4936
+        "dm_stat": -0.538,
+        "dm_p_value": 0.5939
       }
     },
     "HistGradientBoosting_350": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.1147,
         "delta_rmse_ci95": [
-          -0.2115,
-          -0.0372
+          -0.2157,
+          -0.0333
         ],
-        "dm_stat": -1.91,
-        "dm_p_value": 0.0566
+        "dm_stat": -1.922,
+        "dm_p_value": 0.0622
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0115,
         "delta_rmse_ci95": [
-          -0.0186,
-          -0.0052
+          -0.0194,
+          -0.0044
         ],
-        "dm_stat": -2.95,
-        "dm_p_value": 0.0033
+        "dm_stat": -2.813,
+        "dm_p_value": 0.0077
       }
     },
     "CatBoost_450": {
       "food_t_ha": {
+        "n_obs": 726,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0369,
         "delta_rmse_ci95": [
-          -0.0656,
-          -0.0107
+          -0.0666,
+          -0.0123
         ],
-        "dm_stat": -2.218,
-        "dm_p_value": 0.0269
+        "dm_stat": -2.333,
+        "dm_p_value": 0.025
       },
       "all_crop_log": {
+        "n_obs": 763,
+        "n_clusters": 39,
         "delta_rmse_pco_minus_base": -0.0083,
         "delta_rmse_ci95": [
-          -0.016,
-          -0.001
+          -0.0164,
+          -0.0011
         ],
-        "dm_stat": -1.808,
-        "dm_p_value": 0.0709
+        "dm_stat": -1.746,
+        "dm_p_value": 0.0889
       }
     }
   },
@@ -405,178 +501,234 @@
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Naive_3yr_Historical_Mean",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9235,
-      "log_r2_ci95": "[0.9084, 0.9347]",
+      "log_r2_ci95": "[0.9123, 0.9334]",
       "food_crop_r2": 0.5593,
       "food_rmse_t_ha": 1.1597,
-      "food_rmse_ci95": "[1.0847, 1.2448]",
+      "food_rmse_ci95": "[1.0696, 1.2453]",
       "food_mae_t_ha": 0.7699,
       "within_crop_nrmse_pct": 39.9,
       "drought_slice_rmse_t_ha": 0.9601,
       "paired_delta_food_rmse_vs_pco": -0.0476,
-      "paired_delta_food_ci95": "[-0.0767, -0.0194]",
-      "dm_food_p_value": 0.0008,
-      "dm_log_p_value": 0.0
+      "paired_delta_food_ci95": "[-0.0732, -0.0235]",
+      "dm_food_p_value": 0.0005,
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.001,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Per_Loc_Crop_Linear_Trend",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9282,
-      "log_r2_ci95": "[0.9163, 0.9377]",
+      "log_r2_ci95": "[0.9205, 0.9362]",
       "food_crop_r2": 0.7003,
       "food_rmse_t_ha": 0.9563,
-      "food_rmse_ci95": "[0.9076, 1.0079]",
+      "food_rmse_ci95": "[0.9132, 1.0013]",
       "food_mae_t_ha": 0.6926,
       "within_crop_nrmse_pct": 38.56,
       "drought_slice_rmse_t_ha": 0.9181,
       "paired_delta_food_rmse_vs_pco": 0.1558,
-      "paired_delta_food_ci95": "[+0.0866, +0.2264]",
-      "dm_food_p_value": 0.0001,
-      "dm_log_p_value": 0.1017
+      "paired_delta_food_ci95": "[+0.0753, +0.2416]",
+      "dm_food_p_value": 0.0006,
+      "dm_log_p_value": 0.2058,
+      "dm_food_holm_p": 0.001,
+      "dm_log_holm_p": 0.2058
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Panel_Fixed_Effects_Climate",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.8591,
-      "log_r2_ci95": "[0.8313, 0.8795]",
+      "log_r2_ci95": "[0.8419, 0.8750]",
       "food_crop_r2": 0.233,
       "food_rmse_t_ha": 1.5299,
-      "food_rmse_ci95": "[1.4381, 1.6222]",
+      "food_rmse_ci95": "[1.4459, 1.6129]",
       "food_mae_t_ha": 1.0154,
       "within_crop_nrmse_pct": 49.87,
       "drought_slice_rmse_t_ha": 1.4164,
       "paired_delta_food_rmse_vs_pco": -0.4178,
-      "paired_delta_food_ci95": "[-0.4709, -0.3639]",
+      "paired_delta_food_ci95": "[-0.4797, -0.3534]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Linear_Ridge_Baseline",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.8964,
-      "log_r2_ci95": "[0.8761, 0.9115]",
+      "log_r2_ci95": "[0.8852, 0.9079]",
       "food_crop_r2": 0.337,
       "food_rmse_t_ha": 1.4224,
-      "food_rmse_ci95": "[1.3363, 1.5112]",
+      "food_rmse_ci95": "[1.3404, 1.5000]",
       "food_mae_t_ha": 0.9433,
       "within_crop_nrmse_pct": 40.69,
       "drought_slice_rmse_t_ha": 1.3415,
       "paired_delta_food_rmse_vs_pco": -0.3103,
-      "paired_delta_food_ci95": "[-0.3681, -0.2519]",
+      "paired_delta_food_ci95": "[-0.3829, -0.2350]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Interpretable_RuleTree_Depth4",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9096,
-      "log_r2_ci95": "[0.8917, 0.9239]",
+      "log_r2_ci95": "[0.8957, 0.9214]",
       "food_crop_r2": 0.4816,
       "food_rmse_t_ha": 1.2577,
-      "food_rmse_ci95": "[1.1736, 1.3484]",
+      "food_rmse_ci95": "[1.1587, 1.3483]",
       "food_mae_t_ha": 0.8211,
       "within_crop_nrmse_pct": 45.04,
       "drought_slice_rmse_t_ha": 1.0578,
       "paired_delta_food_rmse_vs_pco": -0.1457,
-      "paired_delta_food_ci95": "[-0.1738, -0.1181]",
+      "paired_delta_food_ci95": "[-0.1758, -0.1157]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Neural_Network_MLP",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.8294,
-      "log_r2_ci95": "[0.7960, 0.8552]",
+      "log_r2_ci95": "[0.8067, 0.8520]",
       "food_crop_r2": 0.1664,
       "food_rmse_t_ha": 1.5949,
-      "food_rmse_ci95": "[1.5036, 1.7018]",
+      "food_rmse_ci95": "[1.5053, 1.6784]",
       "food_mae_t_ha": 1.0457,
       "within_crop_nrmse_pct": 51.74,
       "drought_slice_rmse_t_ha": 1.4682,
       "paired_delta_food_rmse_vs_pco": -0.4828,
-      "paired_delta_food_ci95": "[-0.5360, -0.4283]",
+      "paired_delta_food_ci95": "[-0.5457, -0.4141]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Random_Forest_250",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9101,
-      "log_r2_ci95": "[0.8920, 0.9241]",
+      "log_r2_ci95": "[0.8958, 0.9230]",
       "food_crop_r2": 0.4808,
       "food_rmse_t_ha": 1.2587,
-      "food_rmse_ci95": "[1.1742, 1.3556]",
+      "food_rmse_ci95": "[1.1591, 1.3494]",
       "food_mae_t_ha": 0.8135,
       "within_crop_nrmse_pct": 41.79,
       "drought_slice_rmse_t_ha": 1.0507,
       "paired_delta_food_rmse_vs_pco": -0.1466,
-      "paired_delta_food_ci95": "[-0.1680, -0.1253]",
+      "paired_delta_food_ci95": "[-0.1712, -0.1182]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Extra_Trees_250",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9039,
-      "log_r2_ci95": "[0.8846, 0.9189]",
+      "log_r2_ci95": "[0.8886, 0.9166]",
       "food_crop_r2": 0.414,
       "food_rmse_t_ha": 1.3372,
-      "food_rmse_ci95": "[1.2475, 1.4409]",
+      "food_rmse_ci95": "[1.2367, 1.4285]",
       "food_mae_t_ha": 0.8491,
       "within_crop_nrmse_pct": 40.9,
       "drought_slice_rmse_t_ha": 1.1666,
       "paired_delta_food_rmse_vs_pco": -0.2252,
-      "paired_delta_food_ci95": "[-0.2543, -0.1977]",
+      "paired_delta_food_ci95": "[-0.2581, -0.1898]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "HistGradientBoosting_350",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9091,
-      "log_r2_ci95": "[0.8904, 0.9231]",
+      "log_r2_ci95": "[0.8919, 0.9218]",
       "food_crop_r2": 0.4936,
       "food_rmse_t_ha": 1.2431,
-      "food_rmse_ci95": "[1.1541, 1.3452]",
+      "food_rmse_ci95": "[1.1426, 1.3406]",
       "food_mae_t_ha": 0.8004,
       "within_crop_nrmse_pct": 43.83,
       "drought_slice_rmse_t_ha": 1.0064,
       "paired_delta_food_rmse_vs_pco": -0.131,
-      "paired_delta_food_ci95": "[-0.1461, -0.1160]",
+      "paired_delta_food_ci95": "[-0.1497, -0.1111]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "CatBoost_450",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
       "log_r2": 0.9064,
-      "log_r2_ci95": "[0.8877, 0.9198]",
+      "log_r2_ci95": "[0.8920, 0.9187]",
       "food_crop_r2": 0.4386,
       "food_rmse_t_ha": 1.3089,
-      "food_rmse_ci95": "[1.2214, 1.4045]",
+      "food_rmse_ci95": "[1.2139, 1.3984]",
       "food_mae_t_ha": 0.8468,
       "within_crop_nrmse_pct": 41.3,
       "drought_slice_rmse_t_ha": 1.1109,
       "paired_delta_food_rmse_vs_pco": -0.1968,
-      "paired_delta_food_ci95": "[-0.2265, -0.1691]",
+      "paired_delta_food_ci95": "[-0.2282, -0.1610]",
       "dm_food_p_value": 0.0,
-      "dm_log_p_value": 0.0
+      "dm_log_p_value": 0.0,
+      "dm_food_holm_p": 0.0,
+      "dm_log_holm_p": 0.0
     },
     {
       "panel": "Tamil_Nadu_2011_2013",
       "model": "Proposed_PCO_RegimeEnsemble_CQR",
+      "n_test_all": 1273,
+      "n_test_food": 1183,
+      "n_clusters_food": 90,
+      "n_cal": 642,
       "log_r2": 0.9344,
-      "log_r2_ci95": "[0.9209, 0.9445]",
+      "log_r2_ci95": "[0.9247, 0.9427]",
       "food_crop_r2": 0.5947,
       "food_rmse_t_ha": 1.1121,
-      "food_rmse_ci95": "[1.0298, 1.2074]",
+      "food_rmse_ci95": "[1.0220, 1.1933]",
       "food_mae_t_ha": 0.69,
       "within_crop_nrmse_pct": 41.15,
       "drought_slice_rmse_t_ha": 0.8871,
       "paired_delta_food_rmse_vs_pco": 0.0,
       "paired_delta_food_ci95": "[0.0000, 0.0000]",
       "dm_food_p_value": null,
+      "dm_food_holm_p": null,
       "dm_log_p_value": null,
+      "dm_log_holm_p": null,
       "raw_quantile_coverage_pct": 52.4,
       "conformal_90_coverage_pct": 76.9,
       "conformal_mean_width_food_t_ha": 2.131
@@ -585,201 +737,241 @@
   "tamilnadu_paired_dm_tests": {
     "Naive_3yr_Historical_Mean": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0476,
         "delta_rmse_ci95": [
-          -0.0767,
-          -0.0194
+          -0.0732,
+          -0.0235
         ],
-        "dm_stat": -3.357,
-        "dm_p_value": 0.0008
+        "dm_stat": -3.643,
+        "dm_p_value": 0.0005
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0211,
         "delta_rmse_ci95": [
-          -0.0287,
-          -0.0131
+          -0.0283,
+          -0.0141
         ],
-        "dm_stat": -5.243,
+        "dm_stat": -5.456,
         "dm_p_value": 0.0
       }
     },
     "Per_Loc_Crop_Linear_Trend": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": 0.1558,
         "delta_rmse_ci95": [
-          0.0866,
-          0.2264
+          0.0753,
+          0.2416
         ],
-        "dm_stat": 3.961,
-        "dm_p_value": 0.0001
+        "dm_stat": 3.547,
+        "dm_p_value": 0.0006
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0121,
         "delta_rmse_ci95": [
-          -0.0263,
-          0.0023
+          -0.0296,
+          0.0076
         ],
-        "dm_stat": -1.638,
-        "dm_p_value": 0.1017
+        "dm_stat": -1.275,
+        "dm_p_value": 0.2058
       }
     },
     "Panel_Fixed_Effects_Climate": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.4178,
         "delta_rmse_ci95": [
-          -0.4709,
-          -0.3639
+          -0.4797,
+          -0.3534
         ],
-        "dm_stat": -10.943,
+        "dm_stat": -11.718,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.1231,
         "delta_rmse_ci95": [
-          -0.1358,
-          -0.1108
+          -0.1364,
+          -0.1084
         ],
-        "dm_stat": -14.14,
+        "dm_stat": -15.06,
         "dm_p_value": 0.0
       }
     },
     "Linear_Ridge_Baseline": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.3103,
         "delta_rmse_ci95": [
-          -0.3681,
-          -0.2519
+          -0.3829,
+          -0.235
         ],
-        "dm_stat": -8.785,
+        "dm_stat": -8.278,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0679,
         "delta_rmse_ci95": [
-          -0.0794,
-          -0.0571
+          -0.0828,
+          -0.0527
         ],
-        "dm_stat": -10.988,
+        "dm_stat": -9.109,
         "dm_p_value": 0.0
       }
     },
     "Interpretable_RuleTree_Depth4": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.1457,
         "delta_rmse_ci95": [
-          -0.1738,
-          -0.1181
+          -0.1758,
+          -0.1157
         ],
-        "dm_stat": -8.118,
+        "dm_stat": -8.183,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.046,
         "delta_rmse_ci95": [
-          -0.0556,
-          -0.0375
+          -0.0552,
+          -0.037
         ],
-        "dm_stat": -9.097,
+        "dm_stat": -8.331,
         "dm_p_value": 0.0
       }
     },
     "Neural_Network_MLP": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.4828,
         "delta_rmse_ci95": [
-          -0.536,
-          -0.4283
+          -0.5457,
+          -0.4141
         ],
-        "dm_stat": -10.633,
+        "dm_stat": -12.739,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.162,
         "delta_rmse_ci95": [
-          -0.1758,
-          -0.1476
+          -0.1806,
+          -0.1423
         ],
-        "dm_stat": -12.983,
+        "dm_stat": -13.526,
         "dm_p_value": 0.0
       }
     },
     "Random_Forest_250": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.1466,
         "delta_rmse_ci95": [
-          -0.168,
-          -0.1253
+          -0.1712,
+          -0.1182
         ],
-        "dm_stat": -9.997,
+        "dm_stat": -8.747,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0451,
         "delta_rmse_ci95": [
-          -0.0511,
-          -0.0387
+          -0.0538,
+          -0.0349
         ],
-        "dm_stat": -12.359,
+        "dm_stat": -7.922,
         "dm_p_value": 0.0
       }
     },
     "Extra_Trees_250": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.2252,
         "delta_rmse_ci95": [
-          -0.2543,
-          -0.1977
+          -0.2581,
+          -0.1898
         ],
-        "dm_stat": -9.757,
+        "dm_stat": -10.488,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0555,
         "delta_rmse_ci95": [
-          -0.0626,
-          -0.0479
+          -0.064,
+          -0.0459
         ],
-        "dm_stat": -11.54,
+        "dm_stat": -10.201,
         "dm_p_value": 0.0
       }
     },
     "HistGradientBoosting_350": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.131,
         "delta_rmse_ci95": [
-          -0.1461,
-          -0.116
+          -0.1497,
+          -0.1111
         ],
-        "dm_stat": -12.057,
+        "dm_stat": -9.402,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0469,
         "delta_rmse_ci95": [
-          -0.0526,
-          -0.0415
+          -0.0559,
+          -0.0384
         ],
-        "dm_stat": -13.006,
+        "dm_stat": -8.12,
         "dm_p_value": 0.0
       }
     },
     "CatBoost_450": {
       "food_t_ha": {
+        "n_obs": 1183,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.1968,
         "delta_rmse_ci95": [
-          -0.2265,
-          -0.1691
+          -0.2282,
+          -0.161
         ],
-        "dm_stat": -10.223,
+        "dm_stat": -9.969,
         "dm_p_value": 0.0
       },
       "all_crop_log": {
+        "n_obs": 1273,
+        "n_clusters": 90,
         "delta_rmse_pco_minus_base": -0.0514,
         "delta_rmse_ci95": [
-          -0.0575,
-          -0.0449
+          -0.0595,
+          -0.0427
         ],
-        "dm_stat": -14.607,
+        "dm_stat": -10.435,
         "dm_p_value": 0.0
       }
     }
@@ -790,12 +982,15 @@
       "track": "No_Prior",
       "stage": "A1: Static Soil Only",
       "num_features": 8,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.96,
       "food_crop_r2": 0.6204,
       "food_rmse_t_ha": 0.9967,
-      "food_rmse_ci95": "[0.469, 1.417]",
+      "food_rmse_ci95": "[0.492, 1.511]",
       "within_crop_nrmse_pct": 34.84,
       "drought_rmse_t_ha": 0.526,
+      "drought_rmse_ci95": "[0.273, 0.742]",
       "delta_r2_vs_A1_pp": 0.0,
       "delta_r2_vs_prev_pp": null,
       "pct_drought_rmse_vs_A1": 0.0
@@ -805,12 +1000,15 @@
       "track": "No_Prior",
       "stage": "A2: Soil + Current Weather & Wetness",
       "num_features": 21,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.9603,
       "food_crop_r2": 0.8252,
       "food_rmse_t_ha": 0.6764,
-      "food_rmse_ci95": "[0.469, 0.889]",
+      "food_rmse_ci95": "[0.477, 0.928]",
       "within_crop_nrmse_pct": 30.01,
       "drought_rmse_t_ha": 0.5279,
+      "drought_rmse_ci95": "[0.296, 0.737]",
       "delta_r2_vs_A1_pp": 20.48,
       "delta_r2_vs_prev_pp": 20.48,
       "pct_drought_rmse_vs_A1": 0.36
@@ -820,12 +1018,15 @@
       "track": "No_Prior",
       "stage": "A3: Soil + Weather + Climate Trends/SPI",
       "num_features": 25,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.9597,
       "food_crop_r2": 0.7032,
       "food_rmse_t_ha": 0.8813,
-      "food_rmse_ci95": "[0.481, 1.220]",
+      "food_rmse_ci95": "[0.497, 1.286]",
       "within_crop_nrmse_pct": 32.99,
       "drought_rmse_t_ha": 0.552,
+      "drought_rmse_ci95": "[0.279, 0.773]",
       "delta_r2_vs_A1_pp": 8.28,
       "delta_r2_vs_prev_pp": -12.2,
       "pct_drought_rmse_vs_A1": 4.94
@@ -835,12 +1036,15 @@
       "track": "No_Prior",
       "stage": "A4: All Biophysical + CGWB Water/Fert (No Prior)",
       "num_features": 30,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.965,
       "food_crop_r2": 0.8498,
       "food_rmse_t_ha": 0.627,
-      "food_rmse_ci95": "[0.407, 0.866]",
+      "food_rmse_ci95": "[0.415, 0.900]",
       "within_crop_nrmse_pct": 28.21,
       "drought_rmse_t_ha": 0.3191,
+      "drought_rmse_ci95": "[0.233, 0.398]",
       "delta_r2_vs_A1_pp": 22.94,
       "delta_r2_vs_prev_pp": 14.66,
       "pct_drought_rmse_vs_A1": -39.33
@@ -850,12 +1054,15 @@
       "track": "With_Prior",
       "stage": "B1: Historical 3-Yr Prior Only",
       "num_features": 4,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.9718,
       "food_crop_r2": 0.9312,
       "food_rmse_t_ha": 0.4243,
-      "food_rmse_ci95": "[0.351, 0.506]",
+      "food_rmse_ci95": "[0.343, 0.513]",
       "within_crop_nrmse_pct": 23.02,
       "drought_rmse_t_ha": 0.3257,
+      "drought_rmse_ci95": "[0.255, 0.395]",
       "delta_r2_vs_A1_pp": 31.08,
       "delta_r2_vs_prev_pp": null,
       "pct_drought_rmse_vs_A1": -38.08
@@ -865,12 +1072,15 @@
       "track": "With_Prior",
       "stage": "B2: Historical Prior + Weather/Climate",
       "num_features": 21,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.9714,
       "food_crop_r2": 0.9429,
       "food_rmse_t_ha": 0.3866,
-      "food_rmse_ci95": "[0.336, 0.438]",
+      "food_rmse_ci95": "[0.329, 0.437]",
       "within_crop_nrmse_pct": 21.67,
       "drought_rmse_t_ha": 0.2844,
+      "drought_rmse_ci95": "[0.223, 0.365]",
       "delta_r2_vs_A1_pp": 32.25,
       "delta_r2_vs_prev_pp": 1.17,
       "pct_drought_rmse_vs_A1": -45.93
@@ -880,12 +1090,15 @@
       "track": "With_Prior",
       "stage": "B3: Full PCO (Prior + All Soil, Climate & Water)",
       "num_features": 31,
+      "n_food": 726,
+      "n_drought": 111,
       "log_r2": 0.9722,
       "food_crop_r2": 0.9474,
       "food_rmse_t_ha": 0.3711,
-      "food_rmse_ci95": "[0.323, 0.418]",
+      "food_rmse_ci95": "[0.319, 0.421]",
       "within_crop_nrmse_pct": 21.22,
       "drought_rmse_t_ha": 0.2767,
+      "drought_rmse_ci95": "[0.209, 0.356]",
       "delta_r2_vs_A1_pp": 32.7,
       "delta_r2_vs_prev_pp": 0.45,
       "pct_drought_rmse_vs_A1": -47.4
@@ -898,7 +1111,7 @@
       "n_districts": 6,
       "log_r2": 0.9634,
       "food_crop_r2": 0.7428,
-      "within_crop_nrmse_pct": 44.34
+      "within_crop_nrmse_pct": 44.33
     },
     {
       "held_out_agro_zone": "High_Rainfall",
@@ -5578,5 +5791,461 @@
       "clean_feature": "crop_group_Pulse",
       "importance": 0.001544032197741611
     }
-  ]
+  ],
+  "policy_replay_extended": {
+    "All_India": {
+      "overall": {
+        "n": 87,
+        "n_locations": 19,
+        "greedy_mean_wblue_mm": 378.7,
+        "pco_mean_wblue_mm": 200.9,
+        "delta_wblue_saved_mm": [
+          177.8,
+          40.2,
+          385.2
+        ],
+        "delta_return_inr_ha": [
+          -13298.0,
+          -23988.0,
+          -5275.0
+        ],
+        "rel_wblue_pct": [
+          -47.0,
+          -66.1,
+          -15.9
+        ],
+        "rel_return_pct": [
+          -13.7,
+          -23.5,
+          -5.8
+        ]
+      },
+      "stressed": {
+        "n": 26,
+        "n_locations": 12,
+        "greedy_mean_wblue_mm": 356.1,
+        "pco_mean_wblue_mm": 283.1,
+        "delta_wblue_saved_mm": [
+          73.0,
+          17.8,
+          127.7
+        ],
+        "delta_return_inr_ha": [
+          -15383.0,
+          -31586.0,
+          -986.0
+        ],
+        "rel_wblue_pct": [
+          -20.5,
+          -37.5,
+          -5.4
+        ],
+        "rel_return_pct": [
+          -16.1,
+          -26.1,
+          -1.4
+        ]
+      },
+      "non_stressed": {
+        "n": 61,
+        "n_locations": 17,
+        "greedy_mean_wblue_mm": 388.3,
+        "pco_mean_wblue_mm": 165.8,
+        "delta_wblue_saved_mm": [
+          222.5,
+          18.2,
+          520.9
+        ],
+        "delta_return_inr_ha": [
+          -12409.0,
+          -25584.0,
+          -3073.0
+        ],
+        "rel_wblue_pct": [
+          -57.3,
+          -74.1,
+          -10.2
+        ],
+        "rel_return_pct": [
+          -12.7,
+          -25.7,
+          -3.1
+        ]
+      },
+      "aquifer_stressed_sge_ge_85": {
+        "n": 6,
+        "n_locations": 2,
+        "greedy_mean_wblue_mm": 417.6,
+        "pco_mean_wblue_mm": 217.0,
+        "delta_wblue_saved_mm": [
+          200.6,
+          200.6,
+          200.6
+        ],
+        "delta_return_inr_ha": [
+          -55113.0,
+          -55113.0,
+          -55113.0
+        ],
+        "rel_wblue_pct": [
+          -48.0,
+          -48.0,
+          -48.0
+        ],
+        "rel_return_pct": [
+          -33.0,
+          -33.0,
+          -33.0
+        ]
+      },
+      "rainfall_stressed_only_sge_lt_85": {
+        "n": 20,
+        "n_locations": 10,
+        "greedy_mean_wblue_mm": 337.7,
+        "pco_mean_wblue_mm": 302.9,
+        "delta_wblue_saved_mm": [
+          34.8,
+          0.0,
+          72.1
+        ],
+        "delta_return_inr_ha": [
+          -3465.0,
+          -11517.0,
+          2542.0
+        ],
+        "rel_wblue_pct": [
+          -10.3,
+          -21.7,
+          0.0
+        ],
+        "rel_return_pct": [
+          -4.7,
+          -14.3,
+          4.5
+        ]
+      },
+      "non_stressed_excl_sugarcane_greedy": {
+        "n": 55,
+        "n_locations": 16,
+        "greedy_mean_wblue_mm": 172.8,
+        "pco_mean_wblue_mm": 159.1,
+        "delta_wblue_saved_mm": [
+          13.7,
+          0.6,
+          33.4
+        ],
+        "delta_return_inr_ha": [
+          -4816.0,
+          -10089.0,
+          -993.0
+        ],
+        "rel_wblue_pct": [
+          -7.9,
+          -16.6,
+          -0.4
+        ],
+        "rel_return_pct": [
+          -5.2,
+          -11.6,
+          -1.1
+        ]
+      },
+      "non_stressed_sugarcane_greedy_only": {
+        "n": 6,
+        "n_locations": 3,
+        "greedy_mean_wblue_mm": 2364.0,
+        "pco_mean_wblue_mm": 227.3,
+        "delta_wblue_saved_mm": [
+          2136.7,
+          1392.6,
+          3577.8
+        ],
+        "delta_return_inr_ha": [
+          -82010.0,
+          -153776.0,
+          -5154.0
+        ],
+        "rel_wblue_pct": [
+          -90.4,
+          -100.0,
+          -86.1
+        ],
+        "rel_return_pct": [
+          -56.9,
+          -66.8,
+          -8.5
+        ]
+      },
+      "loss_distribution_all_contexts": {
+        "n": 87,
+        "share_gain_pct": 4.6,
+        "share_unchanged_pct": 74.7,
+        "share_loss_pct": 20.7,
+        "share_loss_gt_50k_pct": 9.2,
+        "share_loss_gt_80k_pct": 8.0,
+        "mean_change_inr": -13298.0,
+        "p10_change_inr": -43693.0,
+        "median_change_inr": 0.0,
+        "p90_loss_inr": 43693.0,
+        "p95_loss_inr": 111220.0,
+        "worst_case_loss_inr": 187905.0,
+        "mean_loss_given_loss_inr": 69143.0
+      },
+      "loss_distribution_switched_only": {
+        "n": 22,
+        "share_gain_pct": 18.2,
+        "share_unchanged_pct": 0.0,
+        "share_loss_pct": 81.8,
+        "share_loss_gt_50k_pct": 36.4,
+        "share_loss_gt_80k_pct": 31.8,
+        "mean_change_inr": -52586.0,
+        "p10_change_inr": -129417.0,
+        "median_change_inr": -32053.0,
+        "p90_loss_inr": 129417.0,
+        "p95_loss_inr": 164801.0,
+        "worst_case_loss_inr": 187905.0,
+        "mean_loss_given_loss_inr": 69143.0
+      },
+      "outcome_category_pct": {
+        "Unchanged_Crop": 74.7,
+        "TradeOff_WaterSaved_IncomeCost": 18.4,
+        "Win_Win_WaterSaved_HigherReturn": 3.4,
+        "ForecastMiss_LowerBoth": 2.3,
+        "HigherReturn_NoWaterSaved": 1.1
+      },
+      "outcome_category_counts": {
+        "Unchanged_Crop": 65,
+        "TradeOff_WaterSaved_IncomeCost": 16,
+        "Win_Win_WaterSaved_HigherReturn": 3,
+        "ForecastMiss_LowerBoth": 2,
+        "HigherReturn_NoWaterSaved": 1
+      }
+    },
+    "Tamil_Nadu": {
+      "overall": {
+        "n": 167,
+        "n_locations": 30,
+        "greedy_mean_wblue_mm": 1131.2,
+        "pco_mean_wblue_mm": 487.4,
+        "delta_wblue_saved_mm": [
+          643.8,
+          485.3,
+          803.4
+        ],
+        "delta_return_inr_ha": [
+          -28007.0,
+          -37929.0,
+          -18132.0
+        ],
+        "rel_wblue_pct": [
+          -56.9,
+          -68.7,
+          -44.3
+        ],
+        "rel_return_pct": [
+          -18.5,
+          -25.2,
+          -12.1
+        ]
+      },
+      "stressed": {
+        "n": 130,
+        "n_locations": 30,
+        "greedy_mean_wblue_mm": 1204.7,
+        "pco_mean_wblue_mm": 398.5,
+        "delta_wblue_saved_mm": [
+          806.2,
+          644.6,
+          946.2
+        ],
+        "delta_return_inr_ha": [
+          -35069.0,
+          -45504.0,
+          -23998.0
+        ],
+        "rel_wblue_pct": [
+          -66.9,
+          -77.7,
+          -54.4
+        ],
+        "rel_return_pct": [
+          -23.8,
+          -30.6,
+          -16.8
+        ]
+      },
+      "non_stressed": {
+        "n": 37,
+        "n_locations": 12,
+        "greedy_mean_wblue_mm": 872.8,
+        "pco_mean_wblue_mm": 800.0,
+        "delta_wblue_saved_mm": [
+          72.8,
+          11.9,
+          157.9
+        ],
+        "delta_return_inr_ha": [
+          -3192.0,
+          -11889.0,
+          6014.0
+        ],
+        "rel_wblue_pct": [
+          -8.3,
+          -16.4,
+          -1.6
+        ],
+        "rel_return_pct": [
+          -1.9,
+          -7.5,
+          3.6
+        ]
+      },
+      "aquifer_stressed_sge_ge_85": {
+        "n": 90,
+        "n_locations": 15,
+        "greedy_mean_wblue_mm": 1213.9,
+        "pco_mean_wblue_mm": 328.7,
+        "delta_wblue_saved_mm": [
+          885.2,
+          708.2,
+          1033.2
+        ],
+        "delta_return_inr_ha": [
+          -38560.0,
+          -50255.0,
+          -26441.0
+        ],
+        "rel_wblue_pct": [
+          -72.9,
+          -83.0,
+          -59.8
+        ],
+        "rel_return_pct": [
+          -25.0,
+          -31.8,
+          -17.5
+        ]
+      },
+      "rainfall_stressed_only_sge_lt_85": {
+        "n": 40,
+        "n_locations": 15,
+        "greedy_mean_wblue_mm": 1184.1,
+        "pco_mean_wblue_mm": 555.4,
+        "delta_wblue_saved_mm": [
+          628.7,
+          288.7,
+          921.2
+        ],
+        "delta_return_inr_ha": [
+          -27216.0,
+          -48944.0,
+          -4103.0
+        ],
+        "rel_wblue_pct": [
+          -53.1,
+          -80.2,
+          -27.5
+        ],
+        "rel_return_pct": [
+          -20.7,
+          -37.0,
+          -3.2
+        ]
+      },
+      "non_stressed_excl_sugarcane_greedy": {
+        "n": 31,
+        "n_locations": 12,
+        "greedy_mean_wblue_mm": 166.7,
+        "pco_mean_wblue_mm": 79.8,
+        "delta_wblue_saved_mm": [
+          86.9,
+          14.2,
+          190.4
+        ],
+        "delta_return_inr_ha": [
+          -3809.0,
+          -14140.0,
+          6914.0
+        ],
+        "rel_wblue_pct": [
+          -52.1,
+          -64.0,
+          -22.4
+        ],
+        "rel_return_pct": [
+          -2.5,
+          -9.9,
+          4.3
+        ]
+      },
+      "non_stressed_sugarcane_greedy_only": {
+        "n": 6,
+        "n_locations": 6,
+        "greedy_mean_wblue_mm": 4521.2,
+        "pco_mean_wblue_mm": 4521.2,
+        "delta_wblue_saved_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_return_inr_ha": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rel_wblue_pct": [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "rel_return_pct": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "loss_distribution_all_contexts": {
+        "n": 167,
+        "share_gain_pct": 18.0,
+        "share_unchanged_pct": 48.5,
+        "share_loss_pct": 33.5,
+        "share_loss_gt_50k_pct": 20.4,
+        "share_loss_gt_80k_pct": 15.0,
+        "mean_change_inr": -28007.0,
+        "p10_change_inr": -152673.0,
+        "median_change_inr": 0.0,
+        "p90_loss_inr": 152673.0,
+        "p95_loss_inr": 208751.0,
+        "worst_case_loss_inr": 282625.0,
+        "mean_loss_given_loss_inr": 103892.0
+      },
+      "loss_distribution_switched_only": {
+        "n": 86,
+        "share_gain_pct": 34.9,
+        "share_unchanged_pct": 0.0,
+        "share_loss_pct": 65.1,
+        "share_loss_gt_50k_pct": 39.5,
+        "share_loss_gt_80k_pct": 29.1,
+        "mean_change_inr": -54385.0,
+        "p10_change_inr": -208433.0,
+        "median_change_inr": -40408.0,
+        "p90_loss_inr": 208433.0,
+        "p95_loss_inr": 231678.0,
+        "worst_case_loss_inr": 282625.0,
+        "mean_loss_given_loss_inr": 103892.0
+      },
+      "outcome_category_pct": {
+        "Unchanged_Crop": 48.5,
+        "TradeOff_WaterSaved_IncomeCost": 31.7,
+        "Win_Win_WaterSaved_HigherReturn": 18.0,
+        "ForecastMiss_LowerBoth": 1.8
+      },
+      "outcome_category_counts": {
+        "Unchanged_Crop": 81,
+        "TradeOff_WaterSaved_IncomeCost": 53,
+        "Win_Win_WaterSaved_HigherReturn": 30,
+        "ForecastMiss_LowerBoth": 3
+      }
+    }
+  }
 }

@@ -143,21 +143,21 @@ def plot_fig2_complexity_ladder(metrics: dict) -> None:
     d_pt = base_only["paired_delta_food_rmse_vs_pco"].values
     d_err = np.vstack([d_pt - d_ci[:, 0], d_ci[:, 1] - d_pt])
 
-    sig_colors = [PALETTE["emerald"] if (p is not None and p < 0.05 and d < 0) else PALETTE["slate"] for d, p in zip(d_pt, base_only["dm_food_p_value"])]
+    sig_colors = [PALETTE["emerald"] if (p is not None and p < 0.05 and d < 0) else PALETTE["slate"] for d, p in zip(d_pt, base_only["dm_food_holm_p"])]
     ax2.barh(yb, d_pt, xerr=d_err, height=0.55, color=sig_colors, capsize=2.5, error_kw=dict(lw=0.9), edgecolor="black", linewidth=0.5)
     ax2.axvline(0.0, color=PALETTE["crimson"], ls="--", lw=1.2, label="Zero Difference")
     ax2.set_yticks(yb)
     ax2.set_yticklabels(base_only["short"])
     ax2.invert_yaxis()
-    ax2.set_xlabel("$\\Delta$RMSE = RMSE(PCO) $-$ RMSE(Baseline) [Negative Favors PCO]")
-    ax2.set_title("(b) Paired Error Differences & Diebold–Mariano Tests (India)")
-    for i, (val, pval) in enumerate(zip(d_pt, base_only["dm_food_p_value"])):
+    ax2.set_xlabel("$\\Delta$RMSE = RMSE(PCO) $-$ RMSE(Baseline) [Cluster-Block 95% CI]")
+    ax2.set_title("(b) Paired Error Differences & Holm-Adjusted DM Tests")
+    for i, (val, pval) in enumerate(zip(d_pt, base_only["dm_food_holm_p"])):
         p_txt = f"p={pval:.3f}" if pval >= 0.001 else "p<0.001"
-        if val < -0.15:
+        if val < -0.45:
             ax2.text(val + 0.02, i, f"{val:+.3f} ({p_txt})", va="center", ha="left", fontsize=7.3, fontweight="bold", color="white")
         else:
             ax2.text(0.02, i, f"{val:+.3f} ({p_txt})", va="center", ha="left", fontsize=7.4, fontweight="bold", color="#0F172A")
-    ax2.set_xlim(min(d_ci[:, 0]) - 0.08, 0.36)
+    ax2.set_xlim(min(d_ci[:, 0]) - 0.08, 0.42)
     ax2.legend(loc="lower left", frameon=True)
 
     plt.tight_layout()
@@ -226,7 +226,7 @@ def plot_fig3_ablation_and_importance(metrics: dict) -> None:
     ax.set_xticklabels(short_labels, fontsize=8.0)
     ax.set_ylim(0, 1.28)
     ax.set_ylabel("Food-Crop Forecast RMSE (t/ha)")
-    ax.set_title("(a) Two-Track Factorial Ablation: Prior vs. Biophysical Arms")
+    ax.set_title("(a) Nested Two-Track Ablation: Prior vs. Biophysical Arms")
     ax.legend(loc="upper right", frameon=True, fontsize=7.6)
 
     # Panel B: Top Non-Prior Environmental & Hydro-Agronomic Predictors
@@ -292,73 +292,86 @@ def plot_fig4_conformal_intervals(metrics: dict) -> None:
 def plot_fig5_pareto_frontier_and_tradeoffs(metrics: dict) -> None:
     nat_opt = metrics["national_pareto_optimization"]
     tn_opt = metrics["tamilnadu_pareto_optimization"]
+    ext = metrics["policy_replay_extended"]
 
     nat_curve = pd.DataFrame(nat_opt["policy_pareto_frontier_curve"])
     tn_curve = pd.DataFrame(tn_opt["policy_pareto_frontier_curve"])
     nat_sum = nat_opt["summary"]
     tn_sum = tn_opt["summary"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(13.0, 4.8))
 
     # Panel A: Full Empirical Policy Pareto Frontier (Modeled Blue Water vs Observed Net Return)
     ax = axes[0]
-    ax.plot(tn_curve["overall_wblue_mm"], tn_curve["overall_net_inr"] / 1000.0, "-o", color=PALETTE["teal"], lw=2.0, ms=5.5, label="Tamil Nadu Policy Frontier ($n=167$, $\\lambda_w \\in [0, 0.85]$)")
-    ax.plot(nat_curve["overall_wblue_mm"], nat_curve["overall_net_inr"] / 1000.0, "-s", color=PALETTE["navy"], lw=2.0, ms=5.5, label="All-India Policy Frontier ($n=87$, $\\lambda_w \\in [0, 0.85]$)")
+    ax.plot(tn_curve["overall_wblue_mm"], tn_curve["overall_net_inr"] / 1000.0, "-o", color=PALETTE["teal"], lw=2.0, ms=5.5, label="Tamil Nadu $\\lambda_w$ Sweep ($n=167$, $\\lambda_w \\in [0, 0.85]$)")
+    ax.plot(nat_curve["overall_wblue_mm"], nat_curve["overall_net_inr"] / 1000.0, "-s", color=PALETTE["navy"], lw=2.0, ms=5.5, label="All-India $\\lambda_w$ Sweep ($n=87$, $\\lambda_w \\in [0, 0.85]$)")
 
-    # Highlight Greedy vs PCO operating points on both frontiers
+    # Highlight Greedy vs PCO formula operating points on both frontiers
     for lbl, sdict, mk, col in [
         ("TN Greedy", tn_sum["1_Greedy_Point_ML"], "^", PALETTE["crimson"]),
-        ("TN PCO", tn_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
+        ("TN PCO ($\\lambda_w(s)$)", tn_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
         ("India Greedy", nat_sum["1_Greedy_Point_ML"], "^", PALETTE["crimson"]),
-        ("India PCO", nat_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
+        ("India PCO ($\\lambda_w(s)$)", nat_sum["3_Proposed_Pareto_PCO"], "*", PALETTE["emerald"]),
     ]:
         wx = sdict["overall_modeled_wblue_mm"]
         ny = sdict["overall_net_inr_ha"] / 1000.0
-        ax.scatter([wx], [ny], marker=mk, s=130 if mk == "*" else 85, color=col, edgecolor="black", zorder=6)
-        offset = (-8, 7) if "PCO" in lbl else (-12, -13)
-        ax.annotate(lbl, (wx, ny), xytext=offset, textcoords="offset points", fontsize=8.0, fontweight="bold")
+        ax.scatter([wx], [ny], marker=mk, s=135 if mk == "*" else 85, color=col, edgecolor="black", zorder=6)
+        offset = (7, -11) if "India PCO" in lbl else ((-8, 7) if "PCO" in lbl else (-14, -13))
+        ax.annotate(lbl, (wx, ny), xytext=offset, textcoords="offset points", fontsize=7.8, fontweight="bold")
 
-    ax.set_xlabel("Mean Modeled Blue Water Demand $W_{blue}$ (mm/ha)")
+    ax.set_xlabel("Mean Modeled Blue Water Depth $W_{blue}$ (mm; 1 mm = 10 m$^3$/ha)")
     ax.set_ylabel("Mean Observed Net Return (Thousand INR/ha)")
-    ax.set_title("(a) Empirical Policy Pareto Frontier: Water vs. Income Cost")
+    ax.set_title("(a) Empirical Policy Frontier & Adaptive $\\lambda_w(s)$ Operating Point")
     ax.grid(alpha=0.25)
-    ax.legend(loc="lower right", frameon=True, fontsize=7.8)
+    ax.legend(loc="lower right", frameon=True, fontsize=7.6)
 
-    # Panel B: Strict Like-for-Like % Changes (PCO vs Greedy: Water Saved vs Income Cost)
+    # Panel B: Stratified Overall / Stressed / Non-Stressed % Changes with Location-Clustered 95% CIs
     ax2 = axes[1]
-    categories = [
-        f"India Overall\n(n={nat_sum['3_Proposed_Pareto_PCO']['n_overall']})",
-        f"India Stressed\n(n={nat_sum['3_Proposed_Pareto_PCO']['n_stressed']})",
-        f"TN Overall\n(n={tn_sum['3_Proposed_Pareto_PCO']['n_overall']})",
-        f"TN Stressed\n(n={tn_sum['3_Proposed_Pareto_PCO']['n_stressed']})",
+    strata = [
+        ("India\nOverall", ext["All_India"]["overall"]),
+        ("India\nStressed", ext["All_India"]["stressed"]),
+        ("India\nNon-Stress.", ext["All_India"]["non_stressed"]),
+        ("TN\nOverall", ext["Tamil_Nadu"]["overall"]),
+        ("TN\nStressed", ext["Tamil_Nadu"]["stressed"]),
+        ("TN\nNon-Stress.", ext["Tamil_Nadu"]["non_stressed"]),
     ]
-    w_chg = [
-        nat_sum["3_Proposed_Pareto_PCO"]["overall_pct_wblue_vs_greedy"],
-        nat_sum["3_Proposed_Pareto_PCO"]["stressed_pct_wblue_vs_greedy"],
-        tn_sum["3_Proposed_Pareto_PCO"]["overall_pct_wblue_vs_greedy"],
-        tn_sum["3_Proposed_Pareto_PCO"]["stressed_pct_wblue_vs_greedy"],
-    ]
-    r_chg = [
-        nat_sum["3_Proposed_Pareto_PCO"]["overall_pct_net_vs_greedy"],
-        nat_sum["3_Proposed_Pareto_PCO"]["stressed_pct_net_vs_greedy"],
-        tn_sum["3_Proposed_Pareto_PCO"]["overall_pct_net_vs_greedy"],
-        tn_sum["3_Proposed_Pareto_PCO"]["stressed_pct_net_vs_greedy"],
-    ]
-    x = np.arange(4)
-    w = 0.35
-    b1 = ax2.bar(x - w / 2, w_chg, width=w, color=PALETTE["teal"], edgecolor="black", linewidth=0.6, label="Modeled Blue Water $W_{blue}$ Change (%)")
-    b2 = ax2.bar(x + w / 2, r_chg, width=w, color=PALETTE["amber"], edgecolor="black", linewidth=0.6, label="Observed Net Return Change (%) [Opportunity Cost]")
+    categories = [f"{lbl}\n(n={d['n']})" for lbl, d in strata]
+    w_pts = np.array([d["rel_wblue_pct"][0] for _, d in strata])
+    w_lo = np.array([d["rel_wblue_pct"][1] for _, d in strata])
+    w_hi = np.array([d["rel_wblue_pct"][2] for _, d in strata])
+    r_pts = np.array([d["rel_return_pct"][0] for _, d in strata])
+    r_lo = np.array([d["rel_return_pct"][1] for _, d in strata])
+    r_hi = np.array([d["rel_return_pct"][2] for _, d in strata])
+
+    w_yerr = np.vstack([np.maximum(0.0, w_pts - w_lo), np.maximum(0.0, w_hi - w_pts)])
+    r_yerr = np.vstack([np.maximum(0.0, r_pts - r_lo), np.maximum(0.0, r_hi - r_pts)])
+
+    x = np.arange(len(strata))
+    w = 0.36
+    b1 = ax2.bar(
+        x - w / 2, w_pts, width=w, yerr=w_yerr, capsize=3.0,
+        error_kw={"lw": 1.0, "ecolor": "#0F172A"},
+        color=PALETTE["teal"], edgecolor="black", linewidth=0.6,
+        label="Modeled $W_{blue}$ Change (%) [95% Cluster CI]",
+    )
+    b2 = ax2.bar(
+        x + w / 2, r_pts, width=w, yerr=r_yerr, capsize=3.0,
+        error_kw={"lw": 1.0, "ecolor": "#0F172A"},
+        color=PALETTE["amber"], edgecolor="black", linewidth=0.6,
+        label="Observed Net Return Change (%) [95% Cluster CI]",
+    )
     ax2.axhline(0, color="black", lw=0.8)
-    for b in list(b1) + list(b2):
-        v = b.get_height()
-        y_txt = v - 4.8 if v < 0 else v + 1.5
-        ax2.text(b.get_x() + b.get_width() / 2, y_txt, f"{v:+.1f}%", ha="center", fontsize=8.0, fontweight="bold")
+    ax2.axvline(2.5, color="#475569", ls=":", lw=1.1)
+    for b, pt, lo_v in zip(b1, w_pts, w_lo):
+        ax2.text(b.get_x() + b.get_width() / 2, min(pt, lo_v) - 5.2, f"{pt:+.1f}%", ha="center", fontsize=7.2, fontweight="bold", color="#0F766E")
+    for b, pt, lo_v in zip(b2, r_pts, r_lo):
+        ax2.text(b.get_x() + b.get_width() / 2, min(pt, lo_v) - 5.2, f"{pt:+.1f}%", ha="center", fontsize=7.2, fontweight="bold", color="#92400E")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(categories, fontsize=8.3)
-    ax2.set_ylim(-85, 12)
-    ax2.set_ylabel("Percentage Change vs. Greedy Point ML (%)")
-    ax2.set_title("(b) Like-for-Like Water Savings vs. Income Opportunity Cost")
-    ax2.legend(loc="lower left", frameon=True, fontsize=7.8)
+    ax2.set_xticklabels(categories, fontsize=7.7)
+    ax2.set_ylim(-92, 14)
+    ax2.set_ylabel("Paired Change vs. Greedy Point ML (%)")
+    ax2.set_title("(b) Stratified Paired Changes (Overall, Stressed & Non-Stressed)")
+    ax2.legend(loc="lower left", frameon=True, fontsize=7.3)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig5_pareto_water_yield_tradeoff.png", bbox_inches="tight")

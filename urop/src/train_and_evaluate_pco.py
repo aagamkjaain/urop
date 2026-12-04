@@ -91,47 +91,91 @@ def vector_bootstrap_ci(arr: np.ndarray, n_boot: int = 1000, seed: int = 42) -> 
     return pt, float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))
 
 
-def paired_rmse_diff_and_dm_test(
+def block_bootstrap_ci(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    clusters: np.ndarray,
+    metric_fn,
+    n_boot: int = 800,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    """Cluster-block bootstrap resampling whole (Location x Year) or Location blocks."""
+    rng = np.random.default_rng(seed)
+    point = float(metric_fn(y_true, y_pred))
+    uniq, inv = np.unique(clusters, return_inverse=True)
+    n_cl = len(uniq)
+    if n_cl < 3:
+        return point, point, point
+    cl_indices = [np.where(inv == c)[0] for c in range(n_cl)]
+    vals = np.empty(n_boot, dtype=float)
+    for b in range(n_boot):
+        picked = rng.integers(0, n_cl, size=n_cl)
+        idx = np.concatenate([cl_indices[c] for c in picked])
+        vals[b] = metric_fn(y_true[idx], y_pred[idx])
+    return point, float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
+
+
+def paired_block_rmse_and_cluster_dm(
     y_true: np.ndarray,
     pred_pco: np.ndarray,
     pred_base: np.ndarray,
-    n_boot: int = 2000,
+    clusters: np.ndarray,
+    n_boot: int = 1000,
     seed: int = 42,
 ) -> dict:
     """
-    Compare PCO vs a baseline on identical test observations:
-    - delta_rmse = RMSE(PCO) - RMSE(baseline)  [negative means PCO has lower RMSE]
-    - 95% paired bootstrap CI on delta_rmse
-    - Two-sided Diebold-Mariano test on squared-error loss differential d_i = e_pco^2 - e_base^2
-      with Newey-West lag-1 heteroskedasticity & autocorrelation consistent (HAC) variance.
+    Cluster-block paired bootstrap 95% CI on delta_RMSE = RMSE(PCO) - RMSE(baseline)
+    AND Cluster-Robust Diebold-Mariano test aggregating squared-error loss differentials
+    at the cluster (e.g., Year x Location or Year x Season) level so spatially correlated
+    drought shocks are NOT treated as independent rows!
     """
     rng = np.random.default_rng(seed)
     n = len(y_true)
     delta_pt = rmse(y_true, pred_pco) - rmse(y_true, pred_base)
 
+    uniq, inv = np.unique(clusters, return_inverse=True)
+    n_cl = len(uniq)
+    cl_indices = [np.where(inv == c)[0] for c in range(n_cl)]
+
     diffs = np.empty(n_boot, dtype=float)
     for b in range(n_boot):
-        idx = rng.integers(0, n, size=n)
+        picked = rng.integers(0, n_cl, size=n_cl)
+        idx = np.concatenate([cl_indices[c] for c in picked])
         diffs[b] = rmse(y_true[idx], pred_pco[idx]) - rmse(y_true[idx], pred_base[idx])
 
-    # Diebold-Mariano squared error loss differential
-    e_pco = y_true - pred_pco
-    e_base = y_true - pred_base
-    d = (e_pco ** 2) - (e_base ** 2)
+    # Cluster-summed Diebold-Mariano loss differential
+    d = ((y_true - pred_pco) ** 2) - ((y_true - pred_base) ** 2)
     d_mean = float(np.mean(d))
-    d_centered = d - d_mean
-    gamma_0 = float(np.mean(d_centered ** 2))
-    gamma_1 = float(np.mean(d_centered[1:] * d_centered[:-1])) if n > 2 else 0.0
-    hac_var = max(1e-12, (gamma_0 + 2.0 * max(0.0, gamma_1)) / n)
-    dm_stat = float(d_mean / np.sqrt(hac_var))
-    dm_pval = float(2.0 * stats.t.sf(abs(dm_stat), df=max(1, n - 1)))
+    # Cluster-robust variance of sample mean: sum_g (sum_{i in g} (d_i - d_mean))^2 / n^2
+    # with small-sample G/(G-1) correction
+    cl_scores = np.array([np.sum(d[idx] - d_mean) for idx in cl_indices], dtype=float)
+    cl_var = max(1e-12, (n_cl / max(1, n_cl - 1)) * float(np.sum(cl_scores ** 2)) / (n ** 2))
+    dm_stat = float(d_mean / np.sqrt(cl_var))
+    dm_pval = float(2.0 * stats.t.sf(abs(dm_stat), df=max(1, n_cl - 1)))
 
     return {
+        "n_obs": int(n),
+        "n_clusters": int(n_cl),
         "delta_rmse_pco_minus_base": round(float(delta_pt), 4),
         "delta_rmse_ci95": [round(float(np.percentile(diffs, 2.5)), 4), round(float(np.percentile(diffs, 97.5)), 4)],
         "dm_stat": round(dm_stat, 3),
         "dm_p_value": round(dm_pval, 4),
     }
+
+
+def apply_holm_bonferroni(rows: list[dict], p_key: str, out_key: str) -> None:
+    """Apply Holm-Bonferroni step-down multiplicity correction across baseline comparisons."""
+    valid_idx = [i for i, r in enumerate(rows) if r.get(p_key) is not None]
+    m = len(valid_idx)
+    if m == 0:
+        return
+    sorted_idx = sorted(valid_idx, key=lambda i: rows[i][p_key])
+    prev_adj = 0.0
+    for rank, idx in enumerate(sorted_idx):
+        raw_p = float(rows[idx][p_key])
+        adj = min(1.0, max(prev_adj, raw_p * (m - rank)))
+        rows[idx][out_key] = round(adj, 4)
+        prev_adj = adj
 
 
 def within_crop_nrmse(df_eval: pd.DataFrame, pred_y: np.ndarray) -> float:
@@ -522,8 +566,11 @@ def run_model_comparison(
     non_sc = (df_te["Crop"] != "Sugarcane").values
     drought_mask = (df_te["spi_season"] <= -0.75).values & non_sc
     y_te_food = df_te.loc[non_sc, "Yield_t_ha"].values
+    # Cluster blocks: Location x Crop_Year (captures shared annual/regional monsoon shocks)
+    cl_all = (df_te[loc_col].astype(str) + "_" + df_te["Crop_Year"].astype(str)).values
+    cl_food = cl_all[non_sc]
 
-    # Fit PCO first so we can run exact paired bootstrap & Diebold-Mariano tests against every baseline!
+    # Fit PCO first so we can run exact cluster-block paired bootstrap & cluster-DM tests!
     pco = PCOYieldEnsemble(cat_cols, num_cols, use_regime_weights=True).fit(df_tr, df_cal)
     pco_pred_y, conf_lo, conf_hi, raw_lo, raw_hi = pco.predict_yield_with_intervals(df_te)
     pco_pred_log = np.log1p(pco_pred_y)
@@ -560,21 +607,24 @@ def run_model_comparison(
             pred_log = est.predict(X_te)
             pred_y = np.maximum(0.01, np.expm1(pred_log))
 
-        r2_pt, r2_lo, r2_hi = bootstrap_ci(y_te_log, pred_log, r2_score, n_boot=800)
-        food_rmse_pt, food_rmse_lo, food_rmse_hi = bootstrap_ci(y_te_food, pred_y[non_sc], rmse, n_boot=800)
+        r2_pt, r2_lo, r2_hi = block_bootstrap_ci(y_te_log, pred_log, cl_all, r2_score, n_boot=700)
+        food_rmse_pt, food_rmse_lo, food_rmse_hi = block_bootstrap_ci(y_te_food, pred_y[non_sc], cl_food, rmse, n_boot=700)
         food_r2 = float(r2_score(y_te_food, pred_y[non_sc]))
         drought_rmse = rmse(df_te.loc[drought_mask, "Yield_t_ha"].values, pred_y[drought_mask]) if drought_mask.sum() >= 5 else np.nan
         nrmse_val = within_crop_nrmse(df_te, pred_y)
 
-        # Paired Bootstrap & Diebold-Mariano vs PCO on both Food-Crop t/ha and All-Crop Log-Yield
-        dm_food = paired_rmse_diff_and_dm_test(y_te_food, pco_pred_y[non_sc], pred_y[non_sc])
-        dm_log = paired_rmse_diff_and_dm_test(y_te_log, pco_pred_log, pred_log)
+        # Cluster-Block Paired Bootstrap & Cluster-Robust DM vs PCO
+        dm_food = paired_block_rmse_and_cluster_dm(y_te_food, pco_pred_y[non_sc], pred_y[non_sc], cl_food)
+        dm_log = paired_block_rmse_and_cluster_dm(y_te_log, pco_pred_log, pred_log, cl_all)
         paired_tests[name] = {"food_t_ha": dm_food, "all_crop_log": dm_log}
 
         rows.append(
             {
                 "panel": panel_name,
                 "model": name,
+                "n_test_all": int(len(df_te)),
+                "n_test_food": int(non_sc.sum()),
+                "n_clusters_food": int(dm_food["n_clusters"]),
                 "log_r2": round(r2_pt, 4),
                 "log_r2_ci95": f"[{r2_lo:.4f}, {r2_hi:.4f}]",
                 "food_crop_r2": round(food_r2, 4),
@@ -590,9 +640,13 @@ def run_model_comparison(
             }
         )
 
+    # Apply Holm-Bonferroni multiplicity correction across all 10 baseline comparisons!
+    apply_holm_bonferroni(rows, "dm_food_p_value", "dm_food_holm_p")
+    apply_holm_bonferroni(rows, "dm_log_p_value", "dm_log_holm_p")
+
     # Append PCO Row
-    r2_pt, r2_lo, r2_hi = bootstrap_ci(y_te_log, pco_pred_log, r2_score, n_boot=800)
-    food_rmse_pt, food_rmse_lo, food_rmse_hi = bootstrap_ci(y_te_food, pco_pred_y[non_sc], rmse, n_boot=800)
+    r2_pt, r2_lo, r2_hi = block_bootstrap_ci(y_te_log, pco_pred_log, cl_all, r2_score, n_boot=700)
+    food_rmse_pt, food_rmse_lo, food_rmse_hi = block_bootstrap_ci(y_te_food, pco_pred_y[non_sc], cl_food, rmse, n_boot=700)
     food_r2 = float(r2_score(y_te_food, pco_pred_y[non_sc]))
     drought_rmse = rmse(df_te.loc[drought_mask, "Yield_t_ha"].values, pco_pred_y[drought_mask]) if drought_mask.sum() >= 5 else np.nan
     nrmse_val = within_crop_nrmse(df_te, pco_pred_y)
@@ -606,6 +660,10 @@ def run_model_comparison(
         {
             "panel": panel_name,
             "model": "Proposed_PCO_RegimeEnsemble_CQR",
+            "n_test_all": int(len(df_te)),
+            "n_test_food": int(non_sc.sum()),
+            "n_clusters_food": int(len(np.unique(cl_food))),
+            "n_cal": int(len(df_cal)),
             "log_r2": round(r2_pt, 4),
             "log_r2_ci95": f"[{r2_lo:.4f}, {r2_hi:.4f}]",
             "food_crop_r2": round(food_r2, 4),
@@ -617,7 +675,9 @@ def run_model_comparison(
             "paired_delta_food_rmse_vs_pco": 0.0,
             "paired_delta_food_ci95": "[0.0000, 0.0000]",
             "dm_food_p_value": None,
+            "dm_food_holm_p": None,
             "dm_log_p_value": None,
+            "dm_log_holm_p": None,
             "raw_quantile_coverage_pct": round(raw_cov, 2),
             "conformal_90_coverage_pct": round(conf_cov, 2),
             "conformal_mean_width_food_t_ha": round(conf_width_food, 3),
@@ -626,8 +686,9 @@ def run_model_comparison(
 
     for r in rows:
         print(
-            f"  {r['model']:<33} | Log-R2={r['log_r2']:.4f} | Food-R2={r['food_crop_r2']:.4f} | "
-            f"Food-RMSE={r['food_rmse_t_ha']:.3f} | dRMSE={r['paired_delta_food_ci95']} (DM p={r['dm_food_p_value']})"
+            f"  {r['model']:<33} | Food-R2={r['food_crop_r2']:.4f} | "
+            f"Food-RMSE={r['food_rmse_t_ha']:.3f} {r['food_rmse_ci95']} | "
+            f"dRMSE={r['paired_delta_food_ci95']} (DM p={r['dm_food_p_value']}, Holm p={r['dm_food_holm_p']})"
         )
     print(f"  [Conformal ({panel_name})] Raw 90% PI = {raw_cov:.2f}% -> Split CQR = {conf_cov:.2f}% (Width={conf_width_food:.3f} t/ha)")
 
@@ -673,30 +734,36 @@ def run_two_track_ablation(nat_df: pd.DataFrame) -> list[dict]:
 
     df_tr = nat_df[nat_df["Crop_Year"] <= 2015]
     df_cal = nat_df[(nat_df["Crop_Year"] > 2015) & (nat_df["Crop_Year"] <= 2017)]
-    df_te = nat_df[nat_df["Crop_Year"] >= 2018]
+    df_te = nat_df[nat_df["Crop_Year"] >= 2018].copy().reset_index(drop=True)
     non_sc = (df_te["Crop"] != "Sugarcane").values
     drought_mask = (df_te["spi_season"] <= -0.75).values & non_sc
     y_food = df_te.loc[non_sc, "Yield_t_ha"].values
     y_drought = df_te.loc[drought_mask, "Yield_t_ha"].values
+    cl_food = (df_te.loc[non_sc, "State"].astype(str) + "_" + df_te.loc[non_sc, "Crop_Year"].astype(str)).values
+    cl_drought = (df_te.loc[drought_mask, "State"].astype(str) + "_" + df_te.loc[drought_mask, "Crop_Year"].astype(str)).values
 
     ablation_rows = []
     for code, track, label, cols in arms:
         m = PCOYieldEnsemble(cat_cols, cols, use_regime_weights=True).fit(df_tr, df_cal)
         pred_y, _, _, _, _ = m.predict_yield_with_intervals(df_te)
         pred_log = np.log1p(pred_y)
-        f_rmse, f_lo, f_hi = bootstrap_ci(y_food, pred_y[non_sc], rmse, n_boot=600)
+        f_rmse, f_lo, f_hi = block_bootstrap_ci(y_food, pred_y[non_sc], cl_food, rmse, n_boot=600)
+        d_rmse, d_lo, d_hi = block_bootstrap_ci(y_drought, pred_y[drought_mask], cl_drought, rmse, n_boot=600)
         ablation_rows.append(
             {
                 "code": code,
                 "track": track,
                 "stage": label,
                 "num_features": len(cols) + len(cat_cols),
+                "n_food": int(non_sc.sum()),
+                "n_drought": int(drought_mask.sum()),
                 "log_r2": round(float(r2_score(df_te["log_yield"].values, pred_log)), 4),
                 "food_crop_r2": round(float(r2_score(y_food, pred_y[non_sc])), 4),
                 "food_rmse_t_ha": round(f_rmse, 4),
                 "food_rmse_ci95": f"[{f_lo:.3f}, {f_hi:.3f}]",
                 "within_crop_nrmse_pct": round(within_crop_nrmse(df_te, pred_y), 2),
-                "drought_rmse_t_ha": round(rmse(y_drought, pred_y[drought_mask]), 4),
+                "drought_rmse_t_ha": round(d_rmse, 4),
+                "drought_rmse_ci95": f"[{d_lo:.3f}, {d_hi:.3f}]",
             }
         )
 

@@ -89,15 +89,16 @@ def generate_portfolio(scale: str, location: str, season: str, scenario: str = "
         np.clip((sge - 60.0) / 60.0, 0.0, 1.0) + (0.35 if spi <= -0.6 else 0.0) + (0.25 if irrig < 45.0 else 0.0),
         0.0, 1.0
     ))
-    w_ret = 0.72 - 0.34 * water_stress
-    w_wat = 0.16 + 0.24 * water_stress
-    w_res = 0.12 + 0.10 * water_stress
+    lambda_w = 0.16 + 0.24 * water_stress
+    w_wat = lambda_w
+    w_res = 0.15 * lambda_w
+    w_ret = max(0.0, 1.0 - w_wat - w_res)
     pco_score = w_ret * o1 + w_wat * o2 + w_res * o3
-    if sge >= 90.0 or (irrig < 40.0 and spi < -0.5):
-        pco_score -= np.where(latest["blue_water_mm"].values > 700.0, 0.45, 0.0)
+    if lambda_w > 0.05 and (sge >= 90.0 or (irrig < 40.0 and spi < -0.5)):
+        pco_score -= np.where(latest["blue_water_mm"].values > 700.0, 0.45 * min(1.0, lambda_w / 0.35), 0.0)
 
     latest["pareto_optimal"] = pf_mask
-    latest["pco_score"] = np.where(pf_mask, pco_score, pco_score - 0.15)
+    latest["pco_score"] = np.where(pf_mask, pco_score, pco_score - 0.15 * min(1.0, lambda_w / 0.35))
     latest = latest.sort_values("pco_score", ascending=False).reset_index(drop=True)
     return latest
 

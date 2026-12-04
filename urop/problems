@@ -1,0 +1,38 @@
+A. Numeric inconsistencies (likely real errors)
+Wblue-efficiency figures are 10× too high (p. 4 + Table III). The paper reports "133.7 and 229.9 m³ conserved per INR 1,000 foregone," and Table III's floor rows say "170.3 m³/kINR" (India) and "299.5 m³/kINR" (TN). But from the table's own numbers:
+India floor: 153.1 m³/ha ÷ 8.991 kINR/ha = 17.0, not 170.3
+TN floor: 142.0 ÷ 4.740 = 30.0, not 299.5
+India overall: 177.8 ÷ 13.298 = 13.4, not 133.7
+TN overall: 643.8 ÷ 28.007 = 23.0, not 229.9
+
+All four are exactly 10× off (a decimal slip when converting INR/ha → kINR/ha). Since 1 mm/ha = 1 m³/ha, the table values confirm it.
+
+All-India outcome shares don't reconcile with Table IV (p. 4). The text says "74.7% unchanged / 3.4% win–win / 18.4% trade-off / 3.4% other" (sums to 99.9%), but Table IV's India row only has unchanged 74.7 / gain 4.6 / loss 20.7. The TN breakdown (48.5/18.0/31.7/1.8) maps cleanly onto its gain/loss columns (18.0 = gain; 31.7+1.8 = 33.5 = loss), but the India win–win/trade-off/forecast-miss split isn't in the table and 3.4+18.4 = 21.8 ≠ 20.7. Either add the sub-split to Table IV or rewrite the text to use the table's categories.
+Triple identical Holm p-value in Table I (India column): Naive 3-Yr Mean, RF, and Extra Trees all show p=0.467 with different CIs ([−0.112, +0.011], [−0.172, −0.013], [−0.133, −0.003]). Three distinct statistics landing on the same adjusted p looks like a copy error — re-verify the two GBDT rows.
+B. Undefined symbols / abbreviations
+τdrought,c in O3 (eq. 5 region) is never defined.
+P in Pdom,c = 0.15 min(1,λw/0.35)·1[c∉P] is never defined (Pareto set?).
+irrig appears in the stress score and CGWB gate (irrig<45%, irrig<40%) without definition (irrigation coverage %?).
+Lc (crop duration in γc) and Kc are used without definition.
+γ is overloaded: γc is the water-scaling factor in eq. (2), and γt is the time fixed effect in the panel-FE equation — rename one.
+First-use expansions missing: CACP, MSP, ICAR, NARP (all p. 1). NARP especially — it's the basis for the 30-district/6-zone claim.
+C. Author block / metadata
+"Aagam" is a first name only — add the surname (second author).
+"Dr. Kavitha D" — IEEE author lines normally don't carry "Dr."; also "Kavitha D" looks name-truncated.
+The reg-no. line "RA2411026010859 (CSE–AI&ML), RA2411003010868 (CSE)" is ambiguous which belongs to which student — attach each number to the name.
+"(no competing interests)" → standard phrasing is "No competing interests."
+D. Language
+"Fig. 1 overviews the four-stage PCO pipeline" (p. 1) — "overviews" isn't standard; use "summarizes."
+"right-skewed income losses motivate direct ecosystem-service compensation" (Conclusion) — "direct" seems wrong; probably "targeted" or "differential."
+Title: "Spatio-Temporally Audited" is awkward — "Spatio-Temporally" vs. index term "spatio-temporal"; consider "Spatio-Temporally Validated" → or "with Spatio-Temporal Audit."
+Abstract: the triple em-dash clause "nationally—significantly beating… single GBDTs—and beating…" is hard to parse; split it.
+"−66.9% in Tamil Nadu (−23.8% return; 20.4% losing >INR 50,000/ha)" — the 20.4% is the all-TN figure (Table IV), not the stressed subset; the sentence ties it to the stressed claim, which reads as an inconsistency.
+p. 4: "six non-stressed TN sugarcane contexts at 4,521 mm/ha" — add "Wblue"; 4,521 also doesn't appear in any table (fine if it's in the figure, but worth a pointer).
+"+24.5 pp" (abstract) vs "+24.50 pp" (p. 3) — align precision.
+E. Worth double-checking
+Eq. (1): the Hargreaves–Samani–Prudicton form in FAO-56 uses (Tmax+17.78); the paper uses Tmean. If the code really uses Tmean, add a footnote saying so; if it uses Tmax, the equation is a typo.
+Ref. [8]: "Int. J. Adv. Signal Image Sci." — verify the journal's exact title (a signal/image journal for an ag-econ FGP case study is also unusual, so worth a citation check).
+Table IV "Mean | Loss" — specify the basis (mean over loss contexts vs. all contexts); the India row's mean (69,143) > p90 (43,693) is explainable but reads odd without it.
+TN stressed ΔWblue 806.3 vs 1,204.7−398.5 = 806.2 — harmless rounding, but pick one.
+
+Everything else I checked (R²/RMSE cross-references between abstract/Table I/II, the 42.2%/39.4%/2.5% ablation math, replay ΔWblue and % figures in Table III, the 20+6=26 stressed context split, CQR coverage deltas) reconciles correctly.
