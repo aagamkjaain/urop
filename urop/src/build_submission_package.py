@@ -31,25 +31,25 @@ ABSTRACT_TEXT = (
     "datasets using random splits while omitting groundwater limits and uncertainty. We build AgriPlan-India, "
     "an open panel fusing official production and input records, NASA POWER agro-climatology and root-zone "
     "wetness, FAO-56 evapotranspiration (ET0) water balances, Soil Health Card baselines, and CGWB "
-    "extraction stages across 19 Indian states (N=7,280, 1997–2020) and 30 Tamil Nadu "
-    "districts in six agro-climatic zones (N=5,806, 1997–2013) spanning 15 crops. We propose "
+    "extraction stages across 19 states (N=7,280, 1997–2020) and 30 Tamil Nadu "
+    "districts (six agro-climatic zones, N=5,806, 1997–2013) spanning 15 crops. We propose "
     "Predict–Conformalize–Optimize (PCO), uniting a climate-regime weighted ensemble (CatBoost, HistGBR, "
     "ExtraTrees, RF stacked via Ridge), Split Conformalized Quantile Regression (CQR), and a CGWB-gated "
-    "multi-objective utility rule. Audits show 99.55% Kaggle random-split accuracy falls to 71.59% under "
-    "weather noise, while biophysical Leave-State-Out validation drops from R²=0.84 to 0.07. On unseen years, "
-    "PCO attains Food-R²=0.9474 (RMSE=0.371 t/ha, n=726) nationally, significantly beating MLP and RuleTree "
-    "under Holm-adjusted cluster Diebold–Mariano tests while matching the 3-year mean and single GBDTs. In "
-    "Tamil Nadu (1.112 t/ha, n=1,183), PCO beats all ML baselines but trails a per-district-crop linear trend "
+    "multi-objective utility rule. In a 22-crop classification audit, 99.55% Kaggle random-split accuracy falls to 71.59% under "
+    "weather noise; in yield regression, biophysical Leave-State-Out Food-R² collapses from 0.84 (random split) to 0.07. On unseen years, "
+    "PCO attains national Food-RMSE=0.371 t/ha (Food-R²=0.9474, n=726), lowering error vs. MLP and RuleTree "
+    "(Holm-adjusted cluster Diebold–Mariano tests) with comparable RMSE to the 3-year mean and single GBDTs. In "
+    "Tamil Nadu (Food-RMSE=1.112 t/ha, n=1,183), PCO outperforms all ML baselines but trails a per-district-crop linear trend "
     "(0.956 t/ha). Split CQR achieves 93.84% national coverage and 76.90% under Tamil Nadu's 2012 drought "
     "shift (+24.5 pp over uncalibrated quantiles). Nested ablation shows yield priors drive baseline R², "
     "whereas CGWB water, irrigation, and fertilizer cut non-prior drought RMSE by 42.2%. In oracle-timing "
-    "replay using modeled blue-water depth (W_blue), PCO cuts stressed W_blue by -66.9% in Tamil Nadu at "
-    "-23.8% net return (all-TN: 20.4% lose >INR 50,000/ha), whereas national savings "
-    "(-47.0% overall, -20.5% stressed) concentrate in sugarcane and Punjab/Haryana contexts."
+    "replay, PCO cuts stressed modeled blue-water depth (W_blue) by -66.9% in Tamil Nadu at "
+    "-23.8% return (all-TN: 20.4% lose >INR 50,000/ha), while national savings "
+    "(-47.0% overall, -20.5% stressed) concentrate in sugarcane and Punjab/Haryana."
 )
 
 REFERENCES_ORDERED = [
-    '[1] S. Dangar and V. Mishra, "Groundwater sustainability in India through nonrice-dominated cropping pattern," PNAS Nexus, vol. 3, no. 12, p. pgae521, 2024.',
+    '[1] S. Dangar and V. Mishra, "Groundwater sustainability in India through nonrice-dominated cropping pattern," PNAS Nexus, vol. 3, no. 9, p. pgae378, 2024, doi: 10.1093/pnasnexus/pgae378.',
     '[2] B. Dey, J. Ferdous, and R. Ahmed, "Machine learning based recommendation of agricultural and horticultural crop farming in India under the regime of NPK, soil pH and three climatic variables," Heliyon, vol. 10, no. 3, p. e25112, 2024.',
     '[3] M. K. Senapaty, A. Ray, and N. Padhy, "A decision support system for crop recommendation using machine learning classification algorithms," Agriculture, vol. 14, no. 8, p. 1256, 2024.',
     '[4] C. Musanase et al., "Data-driven analysis and machine learning-based crop and fertilizer recommendation system for revolutionizing farming practices," Agriculture, vol. 13, no. 11, p. 2141, 2023.',
@@ -183,11 +183,8 @@ def build_word_docx() -> Path:
     ap = doc.add_paragraph()
     ap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     ar = ap.add_run(
-        "Tanvi Nema, Aagam, and D. Kavitha\n"
-        "Tanvi Nema (Dept. of CSE – AI & ML, Reg. No. RA2411026010859) | "
-        "Aagam (Dept. of CSE, Reg. No. RA2411003010868) | "
-        "D. Kavitha (Assistant Professor, Dept. of Computational Intelligence)\n"
-        "SRM Institute of Science and Technology, Kattankulathur, Tamil Nadu, India (UROP Project ID: UR2627CI016). No competing interests."
+        "Tanvi Nema, Aagam Jain, and D. Kavitha\n"
+        "SRM Institute of Science and Technology, Kattankulathur, Tamil Nadu, India"
     )
     ar.font.size = Pt(10)
 
@@ -337,8 +334,8 @@ def build_word_docx() -> Path:
     doc.add_heading("5. Policy Replay, Regional Zone Transfer & Heavy-Tail Loss", level=1)
     doc.add_paragraph(
         "Figure 6a–b and Tables III–IV evaluate policy replay with 2,000-draw location-clustered paired-difference 95% CIs. Overall modeled "
-        "W_blue falls -47.0% (177.8 mm = 1,778 m³/ha saved; 13.4 mm = 133.7 m³/ha per kINR/ha foregone) nationally and -56.9% (643.8 mm = "
-        "6,438 m³/ha saved; 23.0 mm = 229.9 m³/ha per kINR/ha foregone) in Tamil Nadu. Nationally, PCO saves less water in stressed (-20.5%) "
+        "W_blue falls -47.0% (177.8 mm = 1,778 m³/ha saved; 133.7 m³/kINR foregone) nationally and -56.9% (643.8 mm = "
+        "6,438 m³/ha saved; 229.9 m³/kINR foregone) in Tamil Nadu. Nationally, PCO saves less water in stressed (-20.5%) "
         "than non-stressed (-57.3%) contexts because 20/26 stressed contexts are rainfall-only (SGE < 85%, -10.3% saved) versus 6 Punjab/Haryana "
         "aquifer-stressed contexts (-48.0% at -33.0% return), while 6 sugarcane-greedy contexts drive the non-stressed drop (-90.4%, vs. -7.9% "
         "without them). In Tamil Nadu—where biophysical PCO transfers zero-shot across all six field-crop NARP zones with Leave-Zone-Out "
@@ -362,7 +359,7 @@ def build_word_docx() -> Path:
         "Stratified Observational Policy Replay with Location-Clustered Paired-Difference 95% CIs (2,000 Bootstrap Draws)",
         ["Panel / Stratum (Policy Comparison)", "n (Locs)", "W_blue (mm)‖", "dW_blue Saved (mm) [95% CI]", "Rel. W_blue [95% CI]", "dReturn INR/ha [95% CI]", "Rel. Return [95% CI]"],
         [
-            ["India: Conformal Floor vs Greedy", "87 (19)", "378.7 -> 225.6", "153.1 (17.0 mm = 170.3 m³/kINR)", "-40.4%", "-8,991 (96.9k->87.9k)", "-9.3%"],
+            ["India: Conformal Floor vs Greedy", "87 (19)", "378.7 -> 225.6", "153.1 (170.3 m³/kINR)", "-40.4%", "-8,991 (96.9k->87.9k)", "-9.3%"],
             ["India overall (Greedy -> PCO)", "87 (19)", "378.7 -> 200.9", "177.8 [40.2, 385.2]", "-47.0% [-66.1, -15.9]", "-13,298 [-23,988, -5,275]", "-13.7% [-23.5, -5.8]"],
             ["India stressed (SGE>=85 or SPI<=-0.6)", "26 (12)", "356.1 -> 283.1", "73.0 [17.8, 127.7]", "-20.5% [-37.5, -5.4]", "-15,383 [-31,586, -986]", "-16.1% [-26.1, -1.4]"],
             ["  -> Rainfall-only stressed (SGE<85)", "20 (10)", "337.7 -> 302.9", "34.8 [0.0, 72.1]", "-10.3% [-21.7, 0.0]", "-3,465 [-11,517, +2,542]", "-4.7% [-14.3, +4.5]"],
@@ -370,7 +367,7 @@ def build_word_docx() -> Path:
             ["India non-stressed", "61 (17)", "388.3 -> 165.8", "222.5 [18.2, 520.9]", "-57.3% [-74.1, -10.2]", "-12,409 [-25,584, -3,073]", "-12.7% [-25.7, -3.1]"],
             ["  -> Excl. 6 sugarcane-greedy contexts", "55 (16)", "172.8 -> 159.1", "13.7 [0.6, 33.4]", "-7.9% [-16.6, -0.4]", "-4,816 [-10,089, -993]", "-5.2% [-11.6, -1.1]"],
             ["  -> 6 sugarcane-greedy contexts only", "6 (3)", "2,364.0 -> 227.3", "2,136.7 [1,392.6, 3,577.8]", "-90.4% [-100.0, -86.1]", "-82,010 [-153,776, -5,154]", "-56.9% [-66.8, -8.5]"],
-            ["TN: Conformal Floor vs Greedy", "167 (30)", "1,131.2 -> 989.2", "142.0 (30.0 mm = 299.5 m³/kINR)", "-12.5%", "-4,740 (151.5k->146.8k)", "-3.1%"],
+            ["TN: Conformal Floor vs Greedy", "167 (30)", "1,131.2 -> 989.2", "142.0 (299.5 m³/kINR)", "-12.5%", "-4,740 (151.5k->146.8k)", "-3.1%"],
             ["TN overall (Greedy -> PCO)", "167 (30)", "1,131.2 -> 487.4", "643.8 [485.3, 803.4]", "-56.9% [-68.7, -44.3]", "-28,007 [-37,929, -18,132]", "-18.5% [-25.2, -12.1]"],
             ["TN stressed (SGE>=85 or SPI<=-0.6)", "130 (30)", "1,204.7 -> 398.5", "806.2 [644.6, 946.2]", "-66.9% [-77.7, -54.4]", "-35,069 [-45,504, -23,998]", "-23.8% [-30.6, -16.8]"],
             ["  -> Aquifer-stressed (SGE>=85)", "90 (15)", "1,213.9 -> 328.7", "885.2 [708.2, 1,033.2]", "-72.9% [-83.0, -59.8]", "-38,560 [-50,255, -26,441]", "-25.0% [-31.8, -17.5]"],
@@ -381,7 +378,7 @@ def build_word_docx() -> Path:
         ],
         footnote=(
             "‖W_blue is seasonal irrigation depth in mm; over 1 ha (10,000 m²), 1 mm = 10 m³/ha (so 177.8 mm = 1,778 m³/ha ÷ 13.298 kINR/ha = "
-            "133.7 m³/ha per kINR/ha, or 13.4 mm/kINR). †With only k=2 clustering states (Punjab, Haryana), the cluster-bootstrap interval is degenerate and omitted."
+            "133.7 m³/kINR, and 643.8 mm = 6,438 m³/ha ÷ 28.007 kINR/ha = 229.9 m³/kINR). †With only k=2 clustering states (Punjab, Haryana), the cluster-bootstrap interval is degenerate and omitted."
         ),
     )
     add_styled_table(
@@ -472,13 +469,13 @@ def build_ieee_html() -> Path:
 <body>
 <div class="header-block">
   <div class="paper-title">Predict–Conformalize–Optimize (PCO): A Groundwater-Aware Machine Learning Framework with Spatio-Temporal Audit for Climate-Smart Crop Planning in India</div>
-  <div class="authors">Tanvi Nema, Aagam, and D. Kavitha</div>
-  <div class="affil">SRM Institute of Science and Technology, Kattankulathur, Tamil Nadu, India (UROP Project ID: UR2627CI016)<br><i>Tanvi Nema (Dept. of CSE–AI&amp;ML, Reg. No. RA2411026010859) &nbsp;|&nbsp; Aagam (Dept. of CSE, Reg. No. RA2411003010868) &nbsp;|&nbsp; D. Kavitha (Assistant Professor, Dept. of Computational Intelligence). No competing interests.</i></div>
+  <div class="authors">Tanvi Nema, Aagam Jain, and D. Kavitha</div>
+  <div class="affil">SRM Institute of Science and Technology, Kattankulathur, Tamil Nadu, India</div>
 </div>
 
 <div class="two-col">
   <div class="abstract-box">
-    <p class="noindent"><b>Abstract—</b>Machine learning (ML) crop-recommendation studies often report &gt;97% accuracy on small static datasets using random splits while omitting groundwater limits and uncertainty. We build <b>AgriPlan-India</b>, an open panel fusing official production and input records, NASA POWER agro-climatology and root-zone wetness, FAO-56 evapotranspiration (<i>ET</i><sub>0</sub>) water balances, Soil Health Card baselines, and CGWB extraction stages across 19 Indian states (<i>N</i>=7,280, 1997–2020) and 30 Tamil Nadu districts in six agro-climatic zones (<i>N</i>=5,806, 1997–2013) spanning 15 crops. We propose <b>Predict–Conformalize–Optimize (PCO)</b>, uniting a climate-regime weighted ensemble (<i>CatBoost</i>, <i>HistGBR</i>, <i>ExtraTrees</i>, <i>RF</i> stacked via Ridge), Split Conformalized Quantile Regression (CQR), and a CGWB-gated multi-objective utility rule. Audits show 99.55% Kaggle random-split accuracy falls to 71.59% under weather noise, while biophysical Leave-State-Out validation drops from <i>R</i><sup>2</sup>=0.84 to 0.07. On unseen years, PCO attains Food-<i>R</i><sup>2</sup>=0.9474 (RMSE=0.371 t/ha, <i>n</i>=726) nationally, significantly beating <i>MLP</i> and <i>RuleTree</i> under Holm-adjusted cluster Diebold–Mariano tests while matching the 3-year mean and single GBDTs. In Tamil Nadu (1.112 t/ha, <i>n</i>=1,183), PCO beats all ML baselines but trails a per-district-crop linear trend (0.956 t/ha). Split CQR achieves 93.84% national coverage and 76.90% under Tamil Nadu's 2012 drought shift (+24.5 pp over uncalibrated quantiles). Nested ablation shows yield priors drive baseline <i>R</i><sup>2</sup>, whereas CGWB water, irrigation, and fertilizer cut non-prior drought RMSE by 42.2%. In oracle-timing replay using modeled blue-water depth (<i>W</i><sub>blue</sub>), PCO cuts stressed <i>W</i><sub>blue</sub> by &minus;66.9% in Tamil Nadu at &minus;23.8% net return (all-TN: 20.4% lose &gt;INR 50,000/ha), whereas national savings (&minus;47.0% overall, &minus;20.5% stressed) concentrate in sugarcane and Punjab/Haryana contexts.</p>
+    <p class="noindent"><b>Abstract—</b>Machine learning (ML) crop-recommendation studies often report &gt;97% accuracy on small static datasets using random splits while omitting groundwater limits and uncertainty. We build <b>AgriPlan-India</b>, an open panel fusing official production and input records, NASA POWER agro-climatology and root-zone wetness, FAO-56 evapotranspiration (<i>ET</i><sub>0</sub>) water balances, Soil Health Card baselines, and CGWB extraction stages across 19 states (<i>N</i>=7,280, 1997–2020) and 30 Tamil Nadu districts (six agro-climatic zones, <i>N</i>=5,806, 1997–2013) spanning 15 crops. We propose <b>Predict–Conformalize–Optimize (PCO)</b>, uniting a climate-regime weighted ensemble (<i>CatBoost</i>, <i>HistGBR</i>, <i>ExtraTrees</i>, <i>RF</i> stacked via Ridge), Split Conformalized Quantile Regression (CQR), and a CGWB-gated multi-objective utility rule. In a 22-crop classification audit, 99.55% Kaggle random-split accuracy falls to 71.59% under weather noise; in yield regression, biophysical Leave-State-Out Food-<i>R</i><sup>2</sup> collapses from 0.84 (random split) to 0.07. On unseen years, PCO attains national Food-RMSE=0.371 t/ha (Food-<i>R</i><sup>2</sup>=0.9474, <i>n</i>=726), lowering error vs. <i>MLP</i> and <i>RuleTree</i> (Holm-adjusted cluster Diebold–Mariano tests) with comparable RMSE to the 3-year mean and single GBDTs. In Tamil Nadu (Food-RMSE=1.112 t/ha, <i>n</i>=1,183), PCO outperforms all ML baselines but trails a per-district-crop linear trend (0.956 t/ha). Split CQR achieves 93.84% national coverage and 76.90% under Tamil Nadu's 2012 drought shift (+24.5 pp over uncalibrated quantiles). Nested ablation shows yield priors drive baseline <i>R</i><sup>2</sup>, whereas CGWB water, irrigation, and fertilizer cut non-prior drought RMSE by 42.2%. In oracle-timing replay, PCO cuts stressed modeled blue-water depth (<i>W</i><sub>blue</sub>) by &minus;66.9% in Tamil Nadu at &minus;23.8% return (all-TN: 20.4% lose &gt;INR 50,000/ha), while national savings (&minus;47.0% overall, &minus;20.5% stressed) concentrate in sugarcane and Punjab/Haryana.</p>
     <p class="noindent"><b><i>Index Terms</i>—</b>Climate-smart agriculture, conformal prediction, crop recommendation, Diebold–Mariano test, groundwater sustainability, Pareto optimization, spatio-temporal validation.</p>
   </div>
 
@@ -583,7 +580,7 @@ def build_ieee_html() -> Path:
   </div>
 
   <h3>C. Policy Replay, Regional Zone Transfer &amp; Heavy-Tail Loss</h3>
-  <p class="noindent">Sweeping &lambda;<sub><i>w</i></sub> &isin; [0, 0.85] (Fig. 6(a)) traces the empirical water–income frontier, while Fig. 6(b) and Table III report 2,000-draw location-clustered paired-difference 95% CIs (&Delta;<i>W</i><sub>blue</sub> = Greedy &minus; PCO saved; &Delta;Return = PCO &minus; Greedy). Overall modeled <i>W</i><sub>blue</sub> drops &minus;47.0% [&minus;66.1%, &minus;15.9%] nationally (<i>n</i>=87, saving 177.8 mm = 1,778 m<sup>3</sup>/ha) and &minus;56.9% [&minus;68.7%, &minus;44.3%] in Tamil Nadu (<i>n</i>=167, saving 643.8 mm = 6,438 m<sup>3</sup>/ha) at realized net-return costs of &minus;13.7% (&minus;INR 13,298/ha) and &minus;18.5% (&minus;INR 28,007/ha), corresponding to 13.4 mm (133.7 m<sup>3</sup>/ha) and 23.0 mm (229.9 m<sup>3</sup>/ha) conserved per INR 1,000/ha foregone. Higher millet/pulse/oilseed shares (83.8–85.1%) and lower fixed ICAR nitrogen norms follow by construction from penalizing <i>W</i><sub>blue</sub>.</p>
+  <p class="noindent">Sweeping &lambda;<sub><i>w</i></sub> &isin; [0, 0.85] (Fig. 6(a)) traces the empirical water–income frontier, while Fig. 6(b) and Table III report 2,000-draw location-clustered paired-difference 95% CIs (&Delta;<i>W</i><sub>blue</sub> = Greedy &minus; PCO saved; &Delta;Return = PCO &minus; Greedy). Overall modeled <i>W</i><sub>blue</sub> drops &minus;47.0% [&minus;66.1%, &minus;15.9%] nationally (<i>n</i>=87, saving 177.8 mm = 1,778 m<sup>3</sup>/ha) and &minus;56.9% [&minus;68.7%, &minus;44.3%] in Tamil Nadu (<i>n</i>=167, saving 643.8 mm = 6,438 m<sup>3</sup>/ha) at realized net-return costs of &minus;13.7% (&minus;INR 13,298/ha) and &minus;18.5% (&minus;INR 28,007/ha), corresponding to 133.7 m<sup>3</sup>/kINR and 229.9 m<sup>3</sup>/kINR conserved per INR 1,000/ha foregone. Higher millet/pulse/oilseed shares (83.8–85.1%) and lower fixed ICAR nitrogen norms follow by construction from penalizing <i>W</i><sub>blue</sub>.</p>
   <p>Nationally, PCO saves <i>less</i> water in stressed (&minus;20.5%) than non-stressed (&minus;57.3%) contexts because 20/26 stressed contexts are rainfall-only (SGE&lt;85%, &minus;10.3% saved) versus <i>n</i>=6 Punjab/Haryana aquifer-stressed contexts (SGE&ge;85%, &minus;48.0% at &minus;33.0% return), and six sugarcane-greedy contexts drive the non-stressed saving (&minus;90.4%, vs. &minus;7.9% without them). In Tamil Nadu—where biophysical PCO transfers zero-shot across all six field-crop NARP zones with Leave-Zone-Out Log-<i>R</i><sup>2</sup> &isin; [0.920, 0.965] from High Rainfall to North Western (Fig. 7(a))—stress targeting cuts <i>W</i><sub>blue</sub> by &minus;66.9% in stressed (806.2 mm saved; &minus;72.9% aquifer-stressed) vs. &minus;8.3% in non-stressed contexts, although six non-stressed TN sugarcane-greedy contexts (mean modeled <i>W</i><sub>blue</sub> = 4,521.2 mm, Table III) never trigger the stress gate. Across contexts (Fig. 7(b), Table IV), All-India (<i>n</i>=87) comprises 74.7% (65/87) unchanged, 4.6% (4/87) gain (3.4% win–win + 1.1% other gain), and 20.7% (18/87) loss (18.4% trade-off + 2.3% forecast miss), summing to 100.0%; Tamil Nadu (<i>n</i>=167) comprises 48.5% unchanged, 18.0% win–win gain, and 33.5% loss (31.7% trade-off + 1.8% forecast miss), with 20.4% of all 167 TN contexts losing &gt;INR 50,000/ha (<i>p</i><sub>90</sub> loss INR 152,673/ha, worst case INR 282,625/ha).</p>
 
   <div class="span-block">
@@ -592,7 +589,7 @@ def build_ieee_html() -> Path:
     <table class="ieee-tbl">
       <thead><tr><th>Panel / Stratum (Policy Comparison)</th><th><i>n</i> (Locs)</th><th><i>W</i><sub>blue</sub> (mm)&parallel;</th><th>&Delta;<i>W</i><sub>blue</sub> Saved (mm) [95% CI]</th><th>Rel. <i>W</i><sub>blue</sub> [95% CI]</th><th>&Delta;Return (INR/ha) [95% CI]</th><th>Rel. Return [95% CI]</th></tr></thead>
       <tbody>
-        <tr><td>India: Conformal Floor vs. Greedy (&lambda;<sub><i>w</i></sub>=0)</td><td>87 (19)</td><td>378.7 &rarr; 225.6</td><td>153.1 (17.0 mm = 170.3 m<sup>3</sup>/kINR)</td><td>&minus;40.4%</td><td>&minus;8,991 (96.9k&rarr;87.9k)</td><td>&minus;9.3%</td></tr>
+        <tr><td>India: Conformal Floor vs. Greedy (&lambda;<sub><i>w</i></sub>=0)</td><td>87 (19)</td><td>378.7 &rarr; 225.6</td><td>153.1 (170.3 m<sup>3</sup>/kINR)</td><td>&minus;40.4%</td><td>&minus;8,991 (96.9k&rarr;87.9k)</td><td>&minus;9.3%</td></tr>
         <tr class="highlight"><td>India overall (Greedy &rarr; PCO)</td><td>87 (19)</td><td>378.7 &rarr; 200.9</td><td>177.8 [40.2, 385.2]</td><td>&minus;47.0% [&minus;66.1, &minus;15.9]</td><td>&minus;13,298 [&minus;23,988, &minus;5,275]</td><td>&minus;13.7% [&minus;23.5, &minus;5.8]</td></tr>
         <tr><td>India stressed (SGE&ge;85 or SPI<sub><i>s</i></sub>&le;&minus;0.6)</td><td>26 (12)</td><td>356.1 &rarr; 283.1</td><td>73.0 [17.8, 127.7]</td><td>&minus;20.5% [&minus;37.5, &minus;5.4]</td><td>&minus;15,383 [&minus;31,586, &minus;986]</td><td>&minus;16.1% [&minus;26.1, &minus;1.4]</td></tr>
         <tr><td>&nbsp;&nbsp;&hookrightarrow; Rainfall-only stressed (SGE&lt;85)</td><td>20 (10)</td><td>337.7 &rarr; 302.9</td><td>34.8 [0.0, 72.1]</td><td>&minus;10.3% [&minus;21.7, 0.0]</td><td>&minus;3,465 [&minus;11,517, +2,542]</td><td>&minus;4.7% [&minus;14.3, +4.5]</td></tr>
@@ -600,7 +597,7 @@ def build_ieee_html() -> Path:
         <tr><td>India non-stressed</td><td>61 (17)</td><td>388.3 &rarr; 165.8</td><td>222.5 [18.2, 520.9]</td><td>&minus;57.3% [&minus;74.1, &minus;10.2]</td><td>&minus;12,409 [&minus;25,584, &minus;3,073]</td><td>&minus;12.7% [&minus;25.7, &minus;3.1]</td></tr>
         <tr><td>&nbsp;&nbsp;&hookrightarrow; Excl. 6 sugarcane-greedy contexts</td><td>55 (16)</td><td>172.8 &rarr; 159.1</td><td>13.7 [0.6, 33.4]</td><td>&minus;7.9% [&minus;16.6, &minus;0.4]</td><td>&minus;4,816 [&minus;10,089, &minus;993]</td><td>&minus;5.2% [&minus;11.6, &minus;1.1]</td></tr>
         <tr><td>&nbsp;&nbsp;&hookrightarrow; 6 sugarcane-greedy contexts only</td><td>6 (3)</td><td>2,364.0 &rarr; 227.3</td><td>2,136.7 [1,392.6, 3,577.8]</td><td>&minus;90.4% [&minus;100.0, &minus;86.1]</td><td>&minus;82,010 [&minus;153,776, &minus;5,154]</td><td>&minus;56.9% [&minus;66.8, &minus;8.5]</td></tr>
-        <tr><td>TN: Conformal Floor vs. Greedy (&lambda;<sub><i>w</i></sub>=0)</td><td>167 (30)</td><td>1,131.2 &rarr; 989.2</td><td>142.0 (30.0 mm = 299.5 m<sup>3</sup>/kINR)</td><td>&minus;12.5%</td><td>&minus;4,740 (151.5k&rarr;146.8k)</td><td>&minus;3.1%</td></tr>
+        <tr><td>TN: Conformal Floor vs. Greedy (&lambda;<sub><i>w</i></sub>=0)</td><td>167 (30)</td><td>1,131.2 &rarr; 989.2</td><td>142.0 (299.5 m<sup>3</sup>/kINR)</td><td>&minus;12.5%</td><td>&minus;4,740 (151.5k&rarr;146.8k)</td><td>&minus;3.1%</td></tr>
         <tr class="highlight"><td>TN overall (Greedy &rarr; PCO)</td><td>167 (30)</td><td>1,131.2 &rarr; 487.4</td><td>643.8 [485.3, 803.4]</td><td>&minus;56.9% [&minus;68.7, &minus;44.3]</td><td>&minus;28,007 [&minus;37,929, &minus;18,132]</td><td>&minus;18.5% [&minus;25.2, &minus;12.1]</td></tr>
         <tr><td>TN stressed (SGE&ge;85 or SPI<sub><i>s</i></sub>&le;&minus;0.6)</td><td>130 (30)</td><td>1,204.7 &rarr; 398.5</td><td>806.2 [644.6, 946.2]</td><td>&minus;66.9% [&minus;77.7, &minus;54.4]</td><td>&minus;35,069 [&minus;45,504, &minus;23,998]</td><td>&minus;23.8% [&minus;30.6, &minus;16.8]</td></tr>
         <tr><td>&nbsp;&nbsp;&hookrightarrow; Aquifer-stressed (SGE&ge;85)</td><td>90 (15)</td><td>1,213.9 &rarr; 328.7</td><td>885.2 [708.2, 1,033.2]</td><td>&minus;72.9% [&minus;83.0, &minus;59.8]</td><td>&minus;38,560 [&minus;50,255, &minus;26,441]</td><td>&minus;25.0% [&minus;31.8, &minus;17.5]</td></tr>
@@ -610,7 +607,7 @@ def build_ieee_html() -> Path:
         <tr><td>&nbsp;&nbsp;&hookrightarrow; 6 sugarcane-greedy contexts only</td><td>6 (6)</td><td>4,521.2 &rarr; 4,521.2</td><td>0.0 [0.0, 0.0]</td><td>0.0% [0.0, 0.0]</td><td>0 [0, 0]</td><td>0.0% [0.0, 0.0]</td></tr>
       </tbody>
     </table>
-    <div class="tbl-note">&parallel;<i>W</i><sub>blue</sub> is seasonal irrigation depth in mm; over 1 ha (10,000 m<sup>2</sup>), 1 mm = 10 m<sup>3</sup>/ha (so 177.8 mm = 1,778 m<sup>3</sup>/ha &divide; 13.298 kINR/ha = 133.7 m<sup>3</sup>/ha per kINR/ha, or 13.4 mm/kINR). &dagger;With only <i>k</i>=2 clustering states (Punjab, Haryana), the cluster-bootstrap interval is degenerate and omitted.</div>
+    <div class="tbl-note">&parallel;<i>W</i><sub>blue</sub> is seasonal irrigation depth in mm; over 1 ha (10,000 m<sup>2</sup>), 1 mm = 10 m<sup>3</sup>/ha (so 177.8 mm = 1,778 m<sup>3</sup>/ha &divide; 13.298 kINR/ha = 133.7 m<sup>3</sup>/kINR, and 643.8 mm = 6,438 m<sup>3</sup>/ha &divide; 28.007 kINR/ha = 229.9 m<sup>3</sup>/kINR). &dagger;With only <i>k</i>=2 clustering states (Punjab, Haryana), the cluster-bootstrap interval is degenerate and omitted.</div>
   </div>
 
   <div class="span-block">
@@ -644,6 +641,8 @@ def build_ieee_html() -> Path:
   <div class="refs">
 {refs_html}
   </div>
+  <h2>Author Notes &amp; Declarations</h2>
+  <p class="noindent" style="font-size:7.6pt;line-height:1.22;">Tanvi Nema (Dept. of CSE&ndash;AI&amp;ML, Reg. No. RA2411026010859) and Aagam Jain (Dept. of CSE, Reg. No. RA2411003010868) are undergraduate researchers mentored by D. Kavitha (Assistant Professor, Dept. of Computational Intelligence), SRM Institute of Science and Technology, Kattankulathur, Tamil Nadu, India (UROP Project ID: UR2627CI016). Competing interests: The authors declare no competing interests.</p>
 </div>
 </body>
 </html>
@@ -688,7 +687,7 @@ def build_highlights_and_cover_letter() -> None:
         "Dear Editor-in-Chief,",
         "We submit our original manuscript presenting AgriPlan-India (19 Indian states, N = 7,280; 30 Tamil Nadu districts across six field-crop NARP zones, N = 5,806) and the Predict–Conformalize–Optimize (PCO) framework. Rather than claiming inflated random-split accuracies, we benchmark against econometric linear trends, panel fixed effects, and CatBoost using Holm-adjusted cluster-robust Diebold–Mariano tests, separate historical yield priors from biophysical/CGWB water predictors in a nested two-track ablation, audit Split CQR bounds under temporal drought shift, and report stratified paired-difference 95% CIs and heavy-tail farmer loss distributions across all held-out contexts.",
         "All processed datasets, codebook, trained models, automated tests, and Streamlit DSS are openly packaged. We confirm this work is original and not under consideration elsewhere. No competing interests.",
-        "Sincerely,\nD. Kavitha, Tanvi Nema, and Aagam\nSRM Institute of Science and Technology, Kattankulathur, India",
+        "Sincerely,\nD. Kavitha, Tanvi Nema, and Aagam Jain\nSRM Institute of Science and Technology, Kattankulathur, India",
     ]
     for para in paras:
         p = cdoc.add_paragraph(para)
